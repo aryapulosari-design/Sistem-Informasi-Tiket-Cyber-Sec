@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-17",
+  "environment": "development Supabase; ordinary user tokens except fixture setup and scoped fault injection",
+  "results": [
+    {
+      "test": "anonymous and active account boundaries",
+      "ok": true
+    },
+    {
+      "test": "safe profile trigger and metadata role",
+      "ok": true
+    },
+    {
+      "test": "create validation and concurrent idempotency",
+      "ok": true
+    },
+    {
+      "test": "reporter ownership and direct write restrictions",
+      "ok": true
+    },
+    {
+      "test": "concurrent claim, owner and version guards",
+      "ok": true
+    },
+    {
+      "test": "event failure rolls back ticket mutation",
+      "ok": true
+    },
+    {
+      "test": "internal visibility, append-only messages and dedupe",
+      "ok": true
+    },
+    {
+      "test": "legal transitions, resolution and retained reopen history",
+      "ok": true
+    },
+    {
+      "test": "admin account lifecycle, active session revocation and last admin",
+      "ok": true
+    },
+    {
+      "test": "notification recipient isolation and private bucket",
+      "ok": true
+    }
+  ]
+}

@@ -15,3 +15,11 @@
 - Adaptasi async cookies/params/searchParams, proxy refresh, flat ESLint dan font sistem tanpa fetch build.
 - Kontrak validasi Zod, error aman, Vitest/Playwright serta preflight Auth/SMTP.
 - Lockfile install, lint, typecheck, 7 unit, production build dan smoke Chromium lulus. Belum ada klaim E2E akun/tiket.
+
+## 17 Oktober 2026 — Fase 02
+
+- Migrasi 0001/0002 mempertahankan tabel/riwayat, menambah pesan, lampiran, konfigurasi, audit, idempotensi dan version.
+- Operasi create/claim/assign/triase/transisi/pesan mengunci serta memvalidasi caller dan menulis event/notifikasi atomik.
+- RLS dan grants menutup direct business writes serta data anonim/lintas pelapor/internal.
+- Migrasi 0003 memetakan konflik ke PT409, menghindari waktu tunggu panjang pada respons serialization-error sebelumnya.
+- Fresh/legacy rollback tests, pemasangan development dan 10 kelompok integrasi lulus. SMTP belum lulus.

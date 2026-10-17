@@ -18,6 +18,7 @@ export interface Profile {
   nim_nip?: string;
   role: UserRole;
   created_at: string;
+  is_active?: boolean;
 }
 
 export interface Ticket {
@@ -28,7 +29,14 @@ export interface Ticket {
   title: string;
   category: IncidentCategory;
   description: string;
-  incident_time: string;
+  incident_time: string | null;
+  incident_time_unknown?: boolean;
+  version?: number;
+  resolution_type?: 'Ditangani' | 'Duplikat' | 'Tidak Valid' | 'Di Luar Cakupan' | null;
+  resolution_summary?: string | null;
+  duplicate_of?: string | null;
+  first_response_at?: string | null;
+  resolved_at?: string | null;
   evidence_url?: string;
   urgency: TicketUrgency;
   status: TicketStatus;
@@ -51,6 +59,22 @@ export interface TicketLog {
   action_note: string;
   created_at: string;
   changed_by_profile?: Profile;
+  visibility?: 'public' | 'internal';
+  details?: Record<string, unknown>;
+}
+
+export interface TicketMessage {
+  id: string; ticket_id: string; author_id: string; body: string;
+  visibility: 'public' | 'internal'; created_at: string;
+}
+export interface TicketAttachment {
+  id: string; ticket_id: string; message_id: string | null; uploader_id: string;
+  storage_path: string; mime_type: string; size_bytes: number;
+  state: 'pending' | 'finalized' | 'cleanup'; created_at: string;
+}
+export interface CampusSettings {
+  id: boolean; campus_name: string; app_name: string; timezone: string;
+  support_contact: string; service_hours: string; updated_at: string;
 }
 
 export interface Notification {
