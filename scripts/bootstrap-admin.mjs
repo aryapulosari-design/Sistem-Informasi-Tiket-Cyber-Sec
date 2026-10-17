@@ -23,7 +23,8 @@ try {
   await db.query("insert into public.audit_events(actor_id,action,target_id,details) values($1::uuid,'Bootstrap admin',$1::uuid::text,'{\"source\":\"trusted local CLI\"}')",[data.user.id]);
   await db.query('commit');
   const link=new URL('/auth/confirm',base.origin);link.searchParams.set('token_hash',data.properties.hashed_token);link.searchParams.set('type',type);link.searchParams.set('next','/auth/set-password');
-  const result=await transport.sendMail({from:process.env.EMAIL_FROM,to:email,subject:'Aktivasi Admin — UIN Maulana Malik Ibrahim',text:`Akun Admin Kampus telah disiapkan. Tetapkan sandi melalui tautan berikut:\n${link}\n\nTautan bersifat pribadi dan dibatasi masa berlaku oleh Supabase Auth.`});
+  const campus=(await db.query('select campus_name from public.campus_settings where id')).rows[0].campus_name;
+  const result=await transport.sendMail({from:process.env.EMAIL_FROM,to:email,subject:`Aktivasi Admin — ${campus}`,text:`${campus}\n\nAkun admin telah disiapkan. Tetapkan sandi melalui tautan berikut:\n${link}\n\nTautan bersifat pribadi dan dibatasi masa berlaku oleh Supabase Auth.`});
   if(!result.accepted?.length || result.rejected?.length) throw Object.assign(new Error('Delivery not accepted'),{code:'MAIL_NOT_ACCEPTED'});
   console.log(JSON.stringify({ok:true,accountReady:true,emailAccepted:true,password:'Chosen by owner through email; never printed or stored by bootstrap.'}));
 } catch(error) {if(connected) await db.query('rollback').catch(()=>{});safeDatabaseError(error);}

@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatDate(dateString: string | null) {
+export function formatDate(dateString: string | null, timeZone = 'Asia/Jakarta') {
   if (!dateString) return 'Tidak diketahui';
   const date = new Date(dateString);
   return new Intl.DateTimeFormat('id-ID', {
@@ -14,7 +14,7 @@ export function formatDate(dateString: string | null) {
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-    timeZone: 'Asia/Jakarta'
+    timeZone,
   }).format(date);
 }
 

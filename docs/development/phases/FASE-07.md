@@ -2,7 +2,7 @@
 
 - Status: Selesai
 - Tanggal: 18 Oktober 2026
-- Form mulai/selesai/reopen menerima operasi khusus, versi dan catatan 10?3.000 karakter; hasil/summary wajib; duplikat dicari dari nomor tiket yang dapat diakses. Tidak ada dropdown transisi bebas. Backend RPC tetap memeriksa state, role aktif dan penugasan saat eksekusi.
+- Form mulai/selesai/reopen menerima operasi khusus, versi dan catatan 10–3.000 karakter; hasil/summary wajib; duplikat dicari dari nomor tiket yang dapat diakses. Tidak ada dropdown transisi bebas. Backend RPC tetap memeriksa state, role aktif dan penugasan saat eksekusi.
 - Pesan append-only publik/internal memakai kunci idempotensi. Pelapor dapat menambah pesan setelah selesai tanpa mengubah status. Read pesan/history menggunakan RLS, sehingga catatan internal tidak pernah dimuat ke respons pelapor. Teks termasuk script ditampilkan sebagai teks React aman.
 - Migrasi 0010 mencatat first_response_at dari event publik pertama petugas selain pelapor; membuka halaman tidak memicu respons. Backfill memakai event nyata.
 - Migrasi 0011 mempertahankan jenis hasil, acuan duplikat, summary dan waktu siklus pada event, termasuk sesudah reopen. Timeline menampilkan summary setiap siklus.

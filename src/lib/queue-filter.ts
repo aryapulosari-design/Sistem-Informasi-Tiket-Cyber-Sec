@@ -8,4 +8,4 @@ export const queueFilter=z.object({
  assignee:z.union([z.literal(''),z.literal('unassigned'),z.uuid()]).default(''),
  from:z.union([z.literal(''),z.iso.date()]).default(''),to:z.union([z.literal(''),z.iso.date()]).default(''),
  sort:z.enum(['priority','oldest','newest']).default('priority'),
-});
+}).refine(f=>!f.from||!f.to||f.from<=f.to,{message:'Rentang tanggal tidak valid.',path:['to']});

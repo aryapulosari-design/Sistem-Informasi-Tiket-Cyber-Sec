@@ -11,6 +11,7 @@ import { auth } from '@/lib/supabase/auth';
 import { requireActor } from '@/lib/authorization';
 import { roleHome } from '@/lib/auth-links';
 import { verifyMail, sendAccountLink } from '@/lib/email';
+import {publicCampus} from '@/lib/campus';
 
 async function mailBudget(email: string) {
   const secret=process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -52,7 +53,7 @@ export async function requestResetAction(data: FormData): Promise<ActionResult> 
     const {data:link,error}=await getAdminSupabase().auth.admin.generateLink({type:'recovery',email:parsed.data});
     if(!error && link.properties?.hashed_token) {
       // Generic subject avoids using untrusted profile data in a public action.
-      await sendAccountLink(parsed.data,link.properties.hashed_token,'recovery','Layanan Tiket Insiden Siber');
+      await sendAccountLink(parsed.data,link.properties.hashed_token,'recovery',(await publicCampus()).campus_name);
     }
     return {ok:true,message:'Jika akun terdaftar, instruksi pemulihan dikirim ke email tersebut. Periksa kotak masuk dan spam.'};
   } catch(error) {return publicError(error);}
@@ -101,7 +102,7 @@ export async function resendAccountAction(data: FormData): Promise<ActionResult>
     await mailBudget(profile.email); await verifyMail();
     const {data:link,error:linkError}=await getAdminSupabase().auth.admin.generateLink({type:'recovery',email:profile.email});
     if(linkError || !link.properties?.hashed_token) throw new AppError('SERVICE','Tautan baru belum dapat dibuat.');
-    await sendAccountLink(profile.email,link.properties.hashed_token,'recovery','Layanan Tiket Insiden Siber');
+    await sendAccountLink(profile.email,link.properties.hashed_token,'recovery',(await publicCampus()).campus_name);
     const {error:auditError}=await client.rpc('record_account_invitation',{p_id:id});
     if(auditError) throw new AppError('SERVICE','Pengiriman berhasil, tetapi audit belum tersimpan.');
     return {ok:true,message:'Tautan pengaturan sandi dikirim ulang.'};

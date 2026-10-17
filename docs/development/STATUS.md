@@ -13,12 +13,12 @@ Tanggal: 17 Oktober 2026 (Asia/Jakarta). Target A disetujui pengguna: Fase 00–
 | 06 | Selesai | Antrean/filter/count, claim/triase dan pengalihan admin teruji |
 | 07 | Selesai | State machine, pesan privat/publik, dua siklus dan duplikat teruji |
 | 08 | Selesai | Hasil, notifikasi, polling, agregasi dan audit nyata teruji |
-| 09 | Dikerjakan | Konfigurasi identitas, UI responsif dan keyboard |
-| 10 | Belum dimulai | Verifikasi integrasi |
+| 09 | Selesai | Identitas persisten, waktu kampus, tiga ukuran layar/keyboard dan restart teruji |
+| 10 | Dikerjakan | Regresi keseluruhan, kegagalan dan build produksi lokal |
 | 11 | Belum dimulai | Demo dan paket bukti |
 
 Laporan terperinci berada di `phases/`. Checklist dokumen induk hanya dicentang setelah bukti tersedia. Fase yang prasyaratnya belum terpenuhi tidak dilewati untuk mengklaim selesai.
 
 ## Titik lanjut
 
-Fase 03 selesai setelah undangan dan reset pada alias sintetis benar-benar diterima inbox Gmail, dibuka melalui aplikasi, sandi ditetapkan, login berhasil, dan reuse ditolak. Admin awal manusia sudah dibuat aktif; pemilik menetapkan sandinya sendiri. Fase 04 selesai, termasuk restart dan sesi baru. Pengguna mengonfirmasi aktivasi admin dan sandi berhasil dibuat. Fase 05?08 selesai; lanjut Fase 09.
+Fase 03 selesai setelah undangan dan reset pada alias sintetis benar-benar diterima inbox Gmail, dibuka melalui aplikasi, sandi ditetapkan, login berhasil, dan reuse ditolak. Admin awal manusia sudah dibuat aktif; pemilik menetapkan sandinya sendiri. Fase 04 selesai, termasuk restart dan sesi baru. Pengguna mengonfirmasi aktivasi admin dan sandi berhasil dibuat. Fase 05–09 selesai; lanjut Fase 10.

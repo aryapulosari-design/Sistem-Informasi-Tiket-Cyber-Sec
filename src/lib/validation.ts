@@ -13,9 +13,9 @@ export const loginInput = z.object({
   password: z.string().min(1).max(256),
 }).strict();
 export const ticketInput = z.object({
-  title: z.string().trim().min(10).max(150),
+  title: z.string().trim().min(10,'Judul minimal 10 karakter setelah spasi dibuang.').max(150,'Judul maksimal 150 karakter.'),
   category: z.enum(categories),
-  description: z.string().trim().min(20).max(5000),
+  description: z.string().trim().min(20,'Deskripsi minimal 20 karakter setelah spasi dibuang.').max(5000,'Deskripsi maksimal 5.000 karakter.'),
   incident_time: z.iso.datetime({ offset: true }).nullable(),
   incident_time_unknown: z.boolean(),
   request_key: z.uuid(),

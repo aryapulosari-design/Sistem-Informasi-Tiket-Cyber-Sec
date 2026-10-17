@@ -72,3 +72,9 @@
 - Hasil/riwayat, notifikasi pemilik, polling aktif, agregasi dan audit nyata.
 - Target notifikasi snapshot privat serta dedupe event/penerima dalam transaksi; konflik alias SQL diperbaiki dan retest lulus.
 - Hasil browser, mark read, polling 60 detik dan integrasi penerima/replay lulus.
+
+## 18 Oktober 2026 — Fase 09
+
+- Identitas/zona/kontak kampus persisten, metadata/email/navigasi terhubung; nama pelaku dibatasi per tiket/visibilitas.
+- Mobile/desktop, keyboard, field errors, form pending/retry dan empty/error states dirapikan.
+- UI dua skenario serta restart konfigurasi/tiket lulus, screenshot diperiksa; konfigurasi asli dipulihkan.

@@ -1,6 +1,6 @@
 # Fase Pengembangan Aplikasi Tiket Insiden Keamanan Siber Kampus
 
-> Pelaksanaan 18 Oktober 2026: Fase 00?08 selesai; Fase 09 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
+> Pelaksanaan 18 Oktober 2026: Fase 00–09 selesai; Fase 10 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
 
 Dokumen tugas untuk AI pengembang. Disusun berdasarkan kode dan PRD yang diperiksa pada **17 Oktober 2026**. Seluruh checklist di bawah merupakan pekerjaan yang perlu dikerjakan atau diverifikasi kembali, bukan klaim implementasi telah selesai.
 
@@ -384,12 +384,12 @@ Urutan utama: **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 0
 
 ### Tugas AI
 
-- [ ] F09-01 Jadikan nama aplikasi/kampus, zona waktu, kontak bantuan, dan pengaturan inti sebagai konfigurasi satu kampus. Perubahan persisten hanya dilakukan admin; tidak ada pemilihan tenant atau role saat login.
-- [ ] F09-02 Ganti identitas kampus yang hardcoded pada header, sidebar, metadata, teks bantuan, dan pesan email yang dikelola aplikasi. Gunakan identitas umum sebagai default.
-- [ ] F09-03 Pastikan navigasi mengikuti role; tombol tindakan hanya muncul bila relevan. Backend tetap melakukan otorisasi meskipun tombol tidak tampil.
-- [ ] F09-04 Rapikan label, error dekat field, pesan sukses, tombol pending, konfirmasi penyelesaian, dan penyajian konflik versi. Status/urgensi tetap memiliki teks.
-- [ ] F09-05 Periksa alur inti pada lebar 360, 768, dan 1.280 piksel, navigasi keyboard, fokus, serta label input. Tabel boleh menggulir di kontainernya tanpa memotong tindakan utama.
-- [ ] F09-06 Hilangkan klaim, grafik, angka, dan audit palsu dari mode nyata. Jangan mengganti fungsi yang belum selesai dengan tampilan seolah berfungsi.
+- [x] F09-01 Jadikan nama aplikasi/kampus, zona waktu, kontak bantuan, dan pengaturan inti sebagai konfigurasi satu kampus. Perubahan persisten hanya dilakukan admin; tidak ada pemilihan tenant atau role saat login.
+- [x] F09-02 Ganti identitas kampus yang hardcoded pada header, sidebar, metadata, teks bantuan, dan pesan email yang dikelola aplikasi. Gunakan identitas umum sebagai default.
+- [x] F09-03 Pastikan navigasi mengikuti role; tombol tindakan hanya muncul bila relevan. Backend tetap melakukan otorisasi meskipun tombol tidak tampil.
+- [x] F09-04 Rapikan label, error dekat field, pesan sukses, tombol pending, konfirmasi penyelesaian, dan penyajian konflik versi. Status/urgensi tetap memiliki teks.
+- [x] F09-05 Periksa alur inti pada lebar 360, 768, dan 1.280 piksel, navigasi keyboard, fokus, serta label input. Tabel boleh menggulir di kontainernya tanpa memotong tindakan utama.
+- [x] F09-06 Hilangkan klaim, grafik, angka, dan audit palsu dari mode nyata. Jangan mengganti fungsi yang belum selesai dengan tampilan seolah berfungsi.
 
 **Keluaran:** UI yang konsisten dan dapat digunakan, konfigurasi kampus, serta bukti perbaikan sebelum/sesudah bila relevan.
 

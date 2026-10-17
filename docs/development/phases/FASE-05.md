@@ -1,7 +1,7 @@
 # Hasil Fase 05
 
 - Status: Selesai
-- Tanggal: 17?18 Oktober 2026 (Asia/Jakarta)
+- Tanggal: 17–18 Oktober 2026 (Asia/Jakarta)
 - Bucket evidence privat; inventaris awal 0 metadata dan 0 objek tanpa metadata.
 - Validator sharp 0.35.5 memeriksa signature, ekstensi/MIME, decode penuh, statis, <=5 MiB dan <=25 megapiksel; re-encode membuang metadata/payload tambahan.
 - Migrasi 0008: reservasi pending dengan path acak/digest/kunci uploader; kuota pending+finalized 10/50 MiB terkunci atomik; finalisasi memeriksa objek lalu update state dan event dalam transaksi. RPC validator hanya service_role dan memeriksa ulang aktor aktif/penugasan. Query/read pengguna tetap memakai token pengguna biasa.

@@ -36,6 +36,9 @@ export async function staffMembers():Promise<Profile[]> {
   const {data,error}=await (await getServerSupabase()).from('profiles').select('id,full_name,role,is_active').eq('role','tim_it').eq('is_active',true).order('full_name');
   databaseFailure(error);return data as Profile[];
 }
+export async function incidentPeople(id:string):Promise<Record<string,string>> {
+  const {data,error}=await (await getServerSupabase()).rpc('incident_people',{p_id:id});databaseFailure(error);return data;
+}
 export async function searchTickets(filter:z.infer<typeof queueFilter>,own=false):Promise<{tickets:Ticket[];total:number;stats:{total:number;waiting:number;processing:number;critical:number;resolved:number}}> {
   const tz=(await campusSettings()).timezone;
   const from=filter.from?localDateTimeToUtc(filter.from+'T00:00',tz):'';

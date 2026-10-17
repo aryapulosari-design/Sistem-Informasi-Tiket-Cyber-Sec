@@ -5,9 +5,11 @@ import type { UserRole } from '@/types';
 import { ActionForm } from '@/components/ui/action-form';
 import { loginAction } from '@/app/actions/auth';
 import Link from 'next/link';
+import {publicCampus,campusMark} from '@/lib/campus';
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const query=await searchParams;
+  const campus=await publicCampus();
 
   const handleDemoLogin = async (formData: FormData) => {
     'use server';
@@ -25,13 +27,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <div className="hidden w-1/2 flex-col bg-[#064E3B] p-12 text-white lg:flex">
         <div className="mb-8">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/20 backdrop-blur-sm">
-            <span className="text-3xl font-bold">UIN</span>
+            <span className="text-3xl font-bold">{campusMark(campus.campus_name)}</span>
           </div>
         </div>
         <h1 className="mb-4 text-4xl font-bold leading-tight">
           Portal Pelaporan & Respons Insiden Keamanan Siber Kampus
         </h1>
-        <p className="text-lg text-emerald-100">Sistem Tiket Insiden Keamanan Siber untuk Sivitas Akademika UIN Maulana Malik Ibrahim</p>
+        <p className="text-lg text-emerald-100">{campus.app_name} untuk sivitas akademika {campus.campus_name}</p>
         <div className="mt-12 rounded-xl bg-emerald-900/30 p-6">
           <h3 className="mb-2 text-sm font-semibold uppercase tracking-wider text-emerald-300">Fitur Utama</h3>
           <ul className="space-y-2 text-sm text-emerald-100">
@@ -49,16 +51,16 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             </li>
           </ul>
         </div>
-        <div className="mt-auto text-sm text-emerald-200/60">© 2026 UIN CSIRT</div>
+        <div className="mt-auto text-sm text-emerald-100">{campus.campus_name}</div>
       </div>
       
-      <div className="flex flex-1 items-center justify-center bg-[#F8FAFC] p-8">
+      <main tabIndex={-1} id="main" className="flex min-w-0 flex-1 items-center justify-center bg-[#F8FAFC] p-5 sm:p-8">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <div className="flex h-10 w-10 items-center justify-center rounded-md bg-emerald-600 text-white">
-              <span className="font-bold">UIN</span>
+              <span className="font-bold">{campusMark(campus.campus_name)}</span>
             </div>
-            <span className="text-lg font-semibold text-slate-900">CSIRT Ticketing</span>
+            <span className="text-lg font-semibold text-slate-900">{campus.app_name}</span>
           </div>
           
           <div className="mb-8 text-center lg:text-left">
@@ -102,8 +104,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <p className="text-center text-sm text-slate-600">
             Belum punya akun? <span className="font-medium text-emerald-600">Hubungi administrator kampus</span>
           </p>
+          <p className="mt-4 text-center text-sm text-slate-600">{campus.campus_name}</p>
+          {campus.support_contact&&<p className="mt-2 text-center text-sm">Bantuan: {campus.support_contact}</p>}
         </div>
-      </div>
+      </main>
     </div>
   );
 }
