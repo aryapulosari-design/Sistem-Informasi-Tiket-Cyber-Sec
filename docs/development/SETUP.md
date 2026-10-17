@@ -1,20 +1,126 @@
-# Setup development
+# Setup dari checkout bersih
 
-Target: akun dan database nyata untuk demo dengan data sintetis. Fase yang belum diuji tetap terbuka pada STATUS.md.
+Target A memakai Supabase nyata dan data sintetis. Status hasil ada pada STATUS.md; syarat penggunaan kampus nyata ada pada RELEASE-GAPS.md.
 
-1. Gunakan Node 24 LTS (baseline diuji Node 24; alat uji membutuhkan runtime modern). Pada PowerShell gunakan npm.cmd jika npm.ps1 diblokir.
-2. Jalankan `npm.cmd ci` dari package-lock; jangan memasang versi latest tanpa peninjauan.
-3. Salin `.env.local.example` menjadi `.env.local` dan isi URL serta publishable key. APP_MODE default real. Demo hanya eksplisit APP_MODE=demo pada development; build/produksi menolaknya.
-4. Isi DATABASE_URL lengkap dari dialog Connect project development. URL-encode karakter khusus password. ps_db berupa password saja tidak cukup untuk mengetahui host/pooler.
-5. Isi SUPABASE_SECRET_KEY atau legacy SUPABASE_SERVICE_ROLE_KEY. Jangan beri prefix NEXT_PUBLIC pada rahasia server.
-6. Isi EMAIL_HOST/PORT/USER/PASS/FROM untuk Nodemailer. Gunakan APP_URL dengan origin aplikasi yang terdaftar di redirect allowlist Supabase. Jangan menonaktifkan verifikasi sertifikat TLS.
-7. Pada Supabase Auth nonaktifkan public signup sesuai baseline undangan admin. Pengaturan ini tidak diubah diam-diam oleh frontend.
-8. `npm.cmd run check:services` memeriksa koneksi Auth dan SMTP tanpa mengirim email atau mencetak rahasia. Status verify SMTP tidak berarti email sudah diterima.
-9. `npm.cmd run dev` untuk development. `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd test`, `npm.cmd run build` untuk verifikasi. `npm.cmd start` untuk smoke test produksi lokal. Build tidak mengunduh font eksternal.
-10. Browser E2E: `npx.cmd playwright install chromium`, jalankan aplikasi real, lalu `npm.cmd run test:e2e`. Bukti skenario akun/database tambahan dibuat setelah fase terkait selesai.
+## Runtime dan instalasi
 
-Migrasi/fixture/bootstrap tersedia pada Fase 02–03. Jangan menjalankan schema.sql lama sebagai pengganti runner migrasi aman; file tersebut merupakan referensi historis dengan policy awal.
+Gunakan Node 24 LTS (teruji 24.21.0), npm, Git dan akses internet ke Supabase/SMTP. Dari root checkout:
 
-Migrasi/fixture kini tersedia: ikuti DATABASE-OPERATIONS.md. Bootstrap: `node scripts/bootstrap-admin.mjs --email alamat-admin` atau isi ADMIN_EMAIL/ADMIN_NAME. Jalankan setelah SMTP siap. Gmail memerlukan App Password yang valid dari akun EMAIL_USER; bentuk 16 huruf dengan spasi presentasi dinormalkan saat dibaca. Aktifkan pengamanan akun Google sesuai syarat penyedianya dan simpan sandi hanya di environment privat. Pendaftaran publik harus dinonaktifkan di Supabase Auth; mematikan tombol daftar pada UI tidak membatasi API Auth.
+```powershell
+npm.cmd ci
+Copy-Item .env.local.example .env.local
+```
 
-Error service tidak boleh diubah menjadi data demo/kosong. Log hanya tipe error dan ID korelasi; jangan menyalin error mentah SMTP/Auth yang dapat memuat payload sensitif.
+Perintah Copy-Item hanya untuk checkout baru yang belum mempunyai .env.local; jangan menimpa konfigurasi privat yang sudah ada. Lockfile wajib dipertahankan. Pada Windows gunakan npm.cmd/npx.cmd bila eksekusi npm.ps1 diblokir. Peringatan peer lint dan deprecation React 18 tercatat; instalasi lockfile pada Fase 01 berhasil. Tidak melakukan clean reinstall atas lingkungan yang sedang dipakai demo.
+
+## Konfigurasi privat dan Supabase
+
+Isi .env.local mengikuti contoh. Jangan menulis rahasia ke chat, screenshot, commit atau variabel NEXT_PUBLIC.
+
+| Variabel | Kegunaan |
+| --- | --- |
+| APP_MODE=real | Mode alur yang diuji; tidak ada fallback demo |
+| APP_URL | Origin aplikasi yang dibuka browser, misalnya http://localhost:3000 |
+| NEXT_PUBLIC_SUPABASE_URL | URL project development |
+| NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | Publishable key; alternatif lama NEXT_PUBLIC_SUPABASE_ANON_KEY |
+| SUPABASE_SECRET_KEY | Admin Auth dan validator upload terbatas; alternatif SUPABASE_SERVICE_ROLE_KEY |
+| DATABASE_URL | URI PostgreSQL lengkap untuk migrasi/bootstrap/fixture, bukan password saja |
+| DATABASE_CA_CERT | Opsional untuk CA provider lain; pooler Supabase memakai CA publik bundled |
+| EMAIL_HOST/PORT/USER/PASS/FROM | Nodemailer SMTP; Gmail memakai App Password dari akun pengirim yang benar |
+| ADMIN_EMAIL/ADMIN_NAME | Admin awal; pemilik memilih sandi melalui email |
+
+Aplikasi tidak memakai Prisma. Operasi bisnis memakai Supabase SDK/RPC; script migrasi memakai pg. Ambil URI PostgreSQL dari Supabase Connect, tab Direct connection atau session pooler. Tampilan ORM boleh menyediakan URI serupa; tidak perlu memasang ORM. Masukkan password database yang benar dengan URL encoding. Bila Direct memerlukan IPv6 yang tidak tersedia pada jaringan, gunakan endpoint session pooler yang disediakan project. Jangan menonaktifkan TLS; koneksi hosted memverifikasi sertifikat/hostname.
+
+Nonaktifkan public signup di Supabase Auth. Sesuaikan Site URL dan redirect allowlist dengan origin aplikasi dan callback /auth/confirm serta /auth/callback. localhost dan 127.0.0.1 merupakan origin berbeda untuk cookie. APP_URL harus sama dengan origin browser/TEST_BASE_URL pada proses yang diuji.
+
+```powershell
+node scripts/check-database.mjs
+npm.cmd run check:services
+node scripts/migrate.mjs
+```
+
+Runner menerapkan migrasi 0001–0015 berurutan, checksum ledger dan transaksi. Jangan menjalankan schema.sql historis sebagai setup dan jangan mengedit migrasi yang sudah terpasang. Migrasi ulang tanpa perubahan menjadi no-op. Detail operasi: DATABASE-OPERATIONS.md. test-migrations.mjs khusus database terpisah yang kosong; tidak digunakan pada database aktif dan tidak memerlukan reset database pengguna.
+
+## Admin dan fixture
+
+Setelah migrasi dan SMTP siap, pada instalasi baru:
+
+```powershell
+node scripts/bootstrap-admin.mjs
+node scripts/fixtures.mjs
+```
+
+Bootstrap membaca ADMIN_EMAIL/ADMIN_NAME. Alternatif --email berlaku bila ADMIN_EMAIL tidak diisi. Bootstrap adalah CLI terpercaya dengan hak admin; gunakan hanya untuk admin yang memang dituju. Pengulangan untuk email yang sudah ada membuat tautan recovery baru, sehingga tidak perlu dijalankan setiap startup. Pemilik membuka email saat APP_URL berjalan lalu menetapkan sandi sendiri. SMTP verify/accepted belum membuktikan penerimaan inbox; lakukan pemeriksaan inbox dan spam.
+
+Fixture berisi pelaporA/B, petugasA/B, admin, inactive dengan akun Auth nyata sintetis. Sandi acak hanya tersimpan pada .test-secrets/fixtures.json, ignored Git. Buka file privat itu secara lokal ketika demonstrasi; jangan salin ke laporan atau merekam layar sandi. Jangan menghapus manifest lalu membuat fixture ulang karena kehilangan hubungan dengan akun lama. Script menolak manifest project lain.
+
+## Menjalankan dan memeriksa
+
+Development:
+
+```powershell
+npm.cmd run dev
+```
+
+Produksi lokal, setelah menghentikan server lain pada port 3000:
+
+```powershell
+npm.cmd run build
+npm.cmd start
+```
+
+Buka http://localhost:3000. start.bat menjalankan development, bukan produksi. Konfigurasi publik hilang dan APP_MODE=demo pada produksi menyebabkan startup gagal. Kesiapan rahasia server/SMTP diperiksa melalui check:services; lihat batas pemeriksaan startup di RELEASE-GAPS.md.
+
+```powershell
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd test
+npx.cmd playwright install chromium
+npm.cmd run test:e2e
+```
+
+Runner browser menjalankan tahap berurutan dan berhenti pada kegagalan. Akun/integrasi harus disiapkan terlebih dahulu. Runner mereset budget login hanya enam fixture @example.invalid pada project manifest; tidak mereset budget admin manusia.
+
+Untuk port produksi alternatif, terminal server:
+
+```powershell
+$env:APP_URL='http://127.0.0.1:3102'
+node node_modules/next/dist/bin/next start --hostname 127.0.0.1 -p 3102
+```
+
+Terminal uji:
+
+```powershell
+$env:TEST_BASE_URL='http://127.0.0.1:3102'
+$env:EVIDENCE_PHASE='11'
+node scripts/test-e2e.mjs --core
+```
+
+--core melatih create/pagination, gambar, triase, penanganan dan hasil/polling secara berurutan. Selain tiket demo, tahap create menambah 12 tiket sintetis untuk pagination. Tahap individual: auth/create/evidence/triage/handling/results/safety/ui; --from handling melanjutkan dari sana. evidence membuat manifest tiket baru, sehingga triage dijalankan sesudah evidence, bukan pada tiket yang sudah diambil.
+
+Sesudah benar-benar stop/start server, jalankan node scripts/test-e2e.mjs restart. Script tidak merestart server secara otomatis. Snapshot hash opsional memakai snapshot-core-ticket.mjs sebelum stop dan --compare setelah start; laporan mengikuti EVIDENCE_PHASE (default fase-10). Jangan menjalankan pengujian browser dan integrasi fixture bersamaan karena keduanya mengubah penugasan/status akun.
+
+Integrasi development, jalankan satu per satu:
+
+```powershell
+node scripts/test-database.mjs
+node scripts/test-evidence.mjs
+node scripts/test-queue.mjs
+node scripts/test-notifications.mjs
+node scripts/test-login-budget.mjs
+node scripts/test-mail-budget.mjs
+node scripts/test-startup-config.mjs
+node scripts/check-secret-exposure.mjs
+```
+
+Fault injection dibatasi ke fixture/marker uji dan dipulihkan dalam finally. Jangan menjalankan script ini di produksi. Bukti rerun dapat menimpa nama file yang sama; arsipkan run lama bila perlu. Trace/video dimatikan untuk mencegah token/sandi masuk artefak. Pengujian tidak menghapus data pengguna dan tidak melakukan reset database.
+
+## Pemecahan masalah
+
+- SMTP 535/EAUTH: cocokkan EMAIL_USER dengan pemilik App Password; koreksi typo alamat, isi App Password privat, restart proses. check:services tidak mengirim email.
+- Login dibatasi: budget persisten aplikasi 10 percobaan/15 menit; tunggu jendela berakhir. Helper reset hanya untuk fixture uji, bukan bypass operator.
+- Callback kembali ke login: periksa APP_URL, origin localhost/127.0.0.1, redirect provider, masa berlaku dan reuse tautan; minta tautan baru.
+- Error query/migrasi: periksa koneksi, versi ledger dan grants; error tidak diganti data kosong. Tombol Coba lagi mengambil ulang data setelah layanan pulih.
+- Lampiran: satu JPEG/PNG/WebP statis per kirim, <=5 MiB dan <=25 MP; total 10/50 MiB per tiket. cleanup-evidence.mjs default inventaris read-only; --apply hanya setelah operator meninjau prosedur DATABASE-OPERATIONS.md.
+- Port dipakai: hentikan proses server yang memang milik tugas ini atau pilih port lain beserta APP_URL/TEST_BASE_URL yang sama.
+- Mode demo memori lama bukan cadangan untuk alur baru dan belum diregresi; gunakan build lokal dengan Supabase nyata. Backend remote tetap memerlukan internet.

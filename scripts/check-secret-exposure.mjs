@@ -13,5 +13,6 @@ walk('.next/static');
 const matches=[];
 for(const file of files){if(!existsSync(file))continue;const content=readFileSync(file);if(content.includes(0))continue;const s=content.toString('utf8');if([...values].some(secret=>s.includes(secret)))matches.push(file);}
 const result={executedAt:new Date().toISOString(),ok:matches.length===0,filesScanned:files.length,browserFiles,matchedPaths:matches};
-mkdirSync('docs/evidence/fase-10',{recursive:true});writeFileSync('docs/evidence/fase-10/secret-scan.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+const phase=process.env.EVIDENCE_PHASE||'10';if(!/^\d{2}$/.test(phase))throw new Error('Invalid evidence phase');const directory='docs/evidence/fase-'+phase;
+mkdirSync(directory,{recursive:true});writeFileSync(directory+'/secret-scan.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 if(matches.length)process.exitCode=1;

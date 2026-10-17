@@ -84,3 +84,10 @@
 - Regresi produksi lokal, fault/retry, sesi nonaktif dan hash persistensi setelah restart.
 - Error retry server dan label penugasan nonaktif diperbaiki; 23 + 4 browser, 28 kelompok integrasi, 15 unit lulus.
 - Runner bertahap dan laporan per run mempertahankan kegagalan awal beserta retest.
+
+## 18 Oktober 2026 — Fase 11
+
+- Setup dari checkout bersih, panduan demo satu tiket, pemetaan lengkap FR/NFR/AT dan batas produksi.
+- Latihan build final localhost:3000 lulus 6 alur + 4 restart + 1 login; screenshot dan hash tiket 0085 tersimpan.
+- Board sync dan retrospective teknis disiapkan tanpa mengarang kontribusi/IBM/stakeholder.
+- Perubahan hanya harness, pengarsipan bukti dan dokumentasi; source aplikasi tetap build final Fase 10.

@@ -17,5 +17,5 @@ test('previous ticket survives a server restart and a fresh login',async({page})
     await expect(page).toHaveTitle(`${campus.app_name} — ${campus.campus_name}`);await expect(page.locator('footer')).toContainText(campus.campus_name);
   }
   const phase=process.env.EVIDENCE_PHASE||'04';if(!/^\d{2}$/.test(phase))throw new Error('Invalid evidence phase');
-  const directory=`docs/evidence/fase-${phase}`;mkdirSync(directory,{recursive:true});await page.screenshot({path:directory+'/persistent-ticket.png',fullPage:true});
+  const directory=`docs/evidence/fase-${phase}`;mkdirSync(directory,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:directory+'/persistent-ticket.png',fullPage:true});
 });

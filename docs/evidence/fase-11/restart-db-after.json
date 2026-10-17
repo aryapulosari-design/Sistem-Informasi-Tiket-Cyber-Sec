@@ -1,0 +1,15 @@
+{
+  "executedAt": "2026-10-17T20:06:06.674Z",
+  "ticketId": "89fb69c8-cc8d-423e-b945-b3a846cb34a4",
+  "number": "INC-2026-0085",
+  "status": "Selesai",
+  "version": 10,
+  "counts": {
+    "ticket_logs": 16,
+    "ticket_messages": 4,
+    "ticket_attachments": 2,
+    "notifications": 31
+  },
+  "sha256": "372c51fdcc2ef9da8fad00d84f964bcf7794471a4662eef978bc9cb170ff9666",
+  "identical": true
+}

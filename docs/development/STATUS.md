@@ -15,10 +15,14 @@ Tanggal: 18 Oktober 2026 (Asia/Jakarta). Target A disetujui pengguna: Fase 00–
 | 08 | Selesai | Hasil, notifikasi, polling, agregasi dan audit nyata teruji |
 | 09 | Selesai | Identitas persisten, waktu kampus, tiga ukuran layar/keyboard dan restart teruji |
 | 10 | Selesai | 23 regresi + 4 restart browser, 28 kelompok integrasi, fault/retry dan build produksi lulus |
-| 11 | Dikerjakan | Setup, latihan demo final dan paket bukti |
+| 11 | Selesai | Setup/demo, 11 skenario latihan/restart, screenshot dan pemetaan gap PRD tersedia |
 
 Laporan terperinci berada di `phases/`. Checklist dokumen induk hanya dicentang setelah bukti tersedia. Fase yang prasyaratnya belum terpenuhi tidak dilewati untuk mengklaim selesai.
 
-## Titik lanjut
+## Hasil akhir Target A
 
-Fase 03 selesai setelah undangan dan reset pada alias sintetis benar-benar diterima inbox Gmail, dibuka melalui aplikasi, sandi ditetapkan, login berhasil, dan reuse ditolak. Admin awal manusia sudah dibuat aktif; pemilik menetapkan sandinya sendiri. Fase 04 selesai, termasuk restart dan sesi baru. Pengguna mengonfirmasi aktivasi admin dan sandi berhasil dibuat. Fase 05–10 selesai; lanjut Fase 11.
+Fase 00–11 selesai. Regresi produksi lokal Fase 10: 23 browser + 4 setelah restart, 28 kelompok integrasi, 15 unit; lint/typecheck/build lulus. Fase 11: 6 latihan alur + 4 restart + 1 login kosong lulus. Admin manusia sudah aktif; sandi dipilih pemilik dan tidak diubah oleh fixture.
+
+Aplikasi utama berjalan pada http://localhost:3000 dengan build produksi lokal dan Supabase nyata. Tiket demo INC-2026-0085, Selesai versi 10; panduan di DEMO.md. Setup, evidence, board sync dan retrospective teknis tersedia. Tidak ada deployment publik.
+
+Pekerjaan berikutnya adalah gerbang produksi sesuai RELEASE-GAPS.md: penyelarasan sisa P0, limit, audit/metrik/filter, backup/restore, beban, deployment/operasi dan validasi manusia. Board eksternal/IBM/refleksi/stakeholder belum diklaim selesai.

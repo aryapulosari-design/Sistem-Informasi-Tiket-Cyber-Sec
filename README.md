@@ -1,75 +1,56 @@
-# UIN-CSIRT Ticketing System
+# Sistem Tiket Insiden Siber Kampus
 
-Sistem Tiket Insiden Keamanan Siber - UIN Maulana Malik Ibrahim.
+Portal UIN Maulana Malik Ibrahim dengan akun Supabase nyata, database persisten, lampiran privat, dan email undangan/reset melalui Nodemailer.
 
-## Status pengembangan
+Target A Fase 00–11 selesai; alur inti, pengujian, demo dan paket dokumentasi tersedia. Status aktual: [STATUS](docs/development/STATUS.md). Demo memakai data sintetis; kesiapan produksi mengikuti [RELEASE-GAPS](docs/development/RELEASE-GAPS.md).
 
-Hasil terverifikasi dicatat di [STATUS.md](docs/development/STATUS.md), laporan tiap fase, dan [bukti pengujian](docs/evidence/). Fase 00-09 selesai; Fase 10 sedang dikerjakan. Undangan/reset telah diterima inbox nyata dan alur set sandi/login/reuse diuji. Alur tiket masih dalam pengerjaan.
+Alur yang diuji: login tiga role, buat laporan/gambar, antrean/filter/claim/triase, penugasan admin, pesan publik/internal, penyelesaian dan pembukaan kembali, hasil pelapor, notifikasi serta persistensi setelah restart. Identitas kampus, waktu dan kontak dapat dikonfigurasi admin.
 
-## Menjalankan
+## Mulai
 
-Gunakan Node 24 LTS, isi konfigurasi privat dari `.env.local.example`, lalu jalankan dari direktori repository:
+Gunakan Node 24, instal lockfile, lalu isi .env.local mengikuti .env.local.example tanpa menimpa konfigurasi yang sudah ada.
 
 ```powershell
 npm.cmd ci
+node scripts/check-database.mjs
+npm.cmd run check:services
+node scripts/migrate.mjs
 npm.cmd run dev
 ```
 
-Buka http://localhost:3000. Panduan lengkap: [SETUP.md](docs/development/SETUP.md). Launcher `start.bat` menjalankan development server setelah dependensi dan konfigurasi siap.
+Buka http://localhost:3000. Instalasi baru memerlukan bootstrap admin setelah migrasi dan SMTP siap; pemilik menetapkan sandi melalui email. Fixture sintetis dan sandinya hanya di .test-secrets yang diabaikan Git.
 
-## Mode operasi
+[Panduan setup lengkap](docs/development/SETUP.md) mencakup Supabase Connect/DATABASE_URL, signup nonaktif, Nodemailer, bootstrap, fixture, build produksi dan troubleshooting. Proyek memakai Supabase SDK/RPC dan pg untuk migrasi; tidak memerlukan Prisma.
 
-- `APP_MODE=real` adalah default. URL dan publishable/anon key wajib tersedia; konfigurasi hilang menimbulkan error.
-- `APP_MODE=demo` hanya untuk development dengan data memori sintetis. Tombol demo hanya muncul pada mode eksplisit ini. Build/produksi menolak demo.
-- Bukti akun/database nyata menggunakan mode real. Password/token fixture hanya dalam direktori ignored `.test-secrets`, bukan repository.
-
-## Stack dan pemeriksaan
-
-Next.js 16.4.2 App Router, React 18, TypeScript, Tailwind, Supabase PostgreSQL/Auth/private Storage, Nodemailer. Versi dan keterbatasan kompatibilitas tooling dicatat pada laporan Fase 01.
+## Verifikasi dan demo
 
 ```powershell
-npm.cmd run typecheck
 npm.cmd run lint
+npm.cmd run typecheck
 npm.cmd test
 npm.cmd run build
-npm.cmd run check:services
+npm.cmd start
 ```
 
-Browser: `npx.cmd playwright install chromium`, jalankan aplikasi, lalu `npm.cmd run test:e2e`. Untuk port berbeda, isi TEST_BASE_URL. Uji login/token menonaktifkan trace agar kredensial tidak direkam.
+Server development pada port yang sama perlu dihentikan sebelum npm.cmd start. Browser E2E: instal Chromium melalui npx.cmd playwright install chromium, lalu npm.cmd run test:e2e. APP_URL dan TEST_BASE_URL harus memakai origin yang sama. Jangan menjalankan integrasi fixture bersamaan dengan E2E.
 
-## Database dan akun
+- [Skenario demo](docs/development/DEMO.md)
+- [Matriks uji](docs/development/TEST-MATRIX.md) dan [bukti Fase 10](docs/evidence/fase-10/results.md)
+- [Operasi database/lampiran](docs/development/DATABASE-OPERATIONS.md)
+- [Isu](docs/development/ISSUES.md), [perubahan](docs/development/CHANGES.md), [sinkronisasi board](docs/development/BOARD-SYNC.md)
+- [Baseline dan retrospective teknis](docs/development/RETROSPECTIVE-TEKNIS.md)
 
-Gunakan project development khusus dan konfigurasi privat DATABASE_URL serta kunci administratif. Jalankan migrasi melalui runner transaksi:
+## Stack dan lingkup
 
-```powershell
-node scripts/check-database.mjs
-node scripts/migrate.mjs
-node scripts/fixtures.mjs
-node scripts/test-database.mjs
-```
+Next.js 16.4.2, React 18, TypeScript, Tailwind, Supabase Auth/PostgreSQL/private Storage, Nodemailer, Sharp; Vitest dan Playwright. APP_MODE=real adalah mode yang diuji. Konfigurasi tidak lengkap menimbulkan error, bukan fallback data demo. Mode demo memori lama hanya legacy development dan belum diregresi untuk seluruh alur baru; produksi menolaknya.
 
-Ikuti [DATABASE-OPERATIONS.md](docs/development/DATABASE-OPERATIONS.md). Schema historis `supabase-migrations/schema.sql` merupakan referensi migrasi; instalasi memakai migrasi berurutan di subdirektori `migrations`. Bucket evidence bersifat privat.
+Grafik/ekspor/realtime/email pembaruan/MFA lanjutan serta fitur P1/P2 lain ditunda. Batas FR/NFR/AT yang belum terpenuhi, termasuk rate limit PRD, audit lengkap, beban, restore dan deployment, tercatat pada RELEASE-GAPS. Nomor fase menunjukkan urutan pekerjaan, bukan durasi mingguan.
 
-Admin awal dibuat melalui CLI terbatas setelah SMTP siap. Isi ADMIN_EMAIL/ADMIN_NAME di environment atau gunakan `--email`. CLI mengirim tautan pengaturan sandi; tidak mencetak token/password:
+## Tim pada dokumen proyek
 
-```powershell
-node scripts/bootstrap-admin.mjs --email alamat-admin-anda
-```
+Daftar berikut mempertahankan identitas/peran yang sebelumnya ada pada repository; bukan bukti kontribusi aktual:
 
-Nonaktifkan public signup di Supabase Auth, gunakan email yang diundang, dan pastikan APP_URL sesuai origin aplikasi. Nodemailer memakai EMAIL_HOST/PORT/USER/PASS/FROM; Gmail membutuhkan App Password akun pengirim yang benar. SMTP accepted dan email diterima merupakan dua bukti yang berbeda.
-
-## Lingkup tahap berikutnya
-
-Form/antrean/detail tiket lama sedang dipindah ke RPC terotorisasi. Lampiran, triase/penugasan, penanganan, hasil pelapor/notifikasi, UI, uji menyeluruh dan paket demo dikerjakan pada Fase 04-11. Grafik/realtime/ekspor dan kesiapan produksi tetap mengikuti batas [dokumen fase](docs/FASE_PENGEMBANGAN_APLIKASI_TIKET_INSIDEN_SIBER.md) serta PRD.
-
-## 👥 Team
-
-- **Project Manager & Backend**: Arya Kharisudin Irfani (240605110227)
-- **System Analyst & Backend**: Rahmat Rafi Indrayni (240605110157)
-- **UI/UX Designer**: Najwarizqa Aryandri (24060511060)
-- **Frontend & QA Testing**: Aldza Salwatul Aisy (240605110228)
-
-
-## Rencana waktu
-
-PRD memakai rencana 12 minggu; nomor Fase 00-11 adalah urutan pekerjaan, bukan durasi mingguan. Bukti aktual, keputusan, isu, perubahan dan gap rilis berada di `docs/development/`.
+- Project Manager & Backend: Arya Kharisudin Irfani (240605110227)
+- System Analyst & Backend: Rahmat Rafi Indrayni (240605110157)
+- UI/UX Designer: Najwarizqa Aryandri (24060511060)
+- Frontend & QA Testing: Aldza Salwatul Aisy (240605110228)

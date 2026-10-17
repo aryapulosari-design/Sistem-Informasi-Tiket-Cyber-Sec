@@ -1,6 +1,6 @@
 # Fase Pengembangan Aplikasi Tiket Insiden Keamanan Siber Kampus
 
-> Pelaksanaan 18 Oktober 2026: Fase 00–10 selesai; Fase 11 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
+> Pelaksanaan 18 Oktober 2026: Fase 00–11 selesai untuk Target A (alur inti dan paket demo); gerbang produksi tetap terbuka. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
 
 Dokumen tugas untuk AI pengembang. Disusun berdasarkan kode dan PRD yang diperiksa pada **17 Oktober 2026**. Seluruh checklist di bawah merupakan pekerjaan yang perlu dikerjakan atau diverifikasi kembali, bukan klaim implementasi telah selesai.
 
@@ -452,14 +452,14 @@ Urutan utama: **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 0
 
 ### Tugas AI
 
-- [ ] F11-01 Tulis petunjuk setup dari checkout bersih: runtime, instalasi lockfile, environment, migrasi, bootstrap admin, fixture, perintah run/build/test, dan pemecahan masalah.
-- [ ] F11-02 Siapkan skenario demo berurutan memakai satu tiket yang dapat dilacak. Tentukan akun per role tanpa menulis sandi dalam laporan atau repository.
-- [ ] F11-03 Jalankan latihan demo pada build final. Jika lingkungan utama gagal, jelaskan cadangan lokal dengan backend nyata yang telah diuji; cadangan data memori dilabeli demo dan tidak menggantikan bukti persistensi.
-- [ ] F11-04 Simpan screenshot login, tiket baru, triase/penugasan, status Diproses, penyelesaian, serta tampilan hasil pelapor. Sertakan nomor tiket/data sintetis yang konsisten dan tanggal pengambilan sebenarnya.
-- [ ] F11-05 Ringkas progres terhadap baseline Minggu 2: kondisi awal yang terbukti, perubahan kode, isu, perbaikan, hasil retest, dan pekerjaan tersisa. Jika baseline historis tidak tersedia, nyatakan perbandingan memakai snapshot pemeriksaan terakhir.
-- [ ] F11-06 Perbarui board berdasarkan tugas yang benar-benar dikerjakan dan evidence. Jika board Excel berada di luar repository dan tidak dapat diedit, buat catatan sinkronisasi; jangan menyatakan file eksternal sudah diperbarui.
-- [ ] F11-07 Siapkan issue log, change log, laporan uji, status akhir teknis, dan bahan retrospective. Tandai refleksi pribadi, validasi stakeholder, dan bukti IBM yang harus disediakan manusia.
-- [ ] F11-08 Daftarkan semua selisih terhadap PRD dan syarat produksi pada `RELEASE-GAPS.md`. Jangan menandai keseluruhan P0 lulus hanya karena demo alur utama berhasil.
+- [x] F11-01 Tulis petunjuk setup dari checkout bersih: runtime, instalasi lockfile, environment, migrasi, bootstrap admin, fixture, perintah run/build/test, dan pemecahan masalah.
+- [x] F11-02 Siapkan skenario demo berurutan memakai satu tiket yang dapat dilacak. Tentukan akun per role tanpa menulis sandi dalam laporan atau repository.
+- [x] F11-03 Jalankan latihan demo pada build final. Jika lingkungan utama gagal, jelaskan cadangan lokal dengan backend nyata yang telah diuji; cadangan data memori dilabeli demo dan tidak menggantikan bukti persistensi.
+- [x] F11-04 Simpan screenshot login, tiket baru, triase/penugasan, status Diproses, penyelesaian, serta tampilan hasil pelapor. Sertakan nomor tiket/data sintetis yang konsisten dan tanggal pengambilan sebenarnya.
+- [x] F11-05 Ringkas progres terhadap baseline Minggu 2: kondisi awal yang terbukti, perubahan kode, isu, perbaikan, hasil retest, dan pekerjaan tersisa. Jika baseline historis tidak tersedia, nyatakan perbandingan memakai snapshot pemeriksaan terakhir.
+- [x] F11-06 Perbarui board berdasarkan tugas yang benar-benar dikerjakan dan evidence. Jika board Excel berada di luar repository dan tidak dapat diedit, buat catatan sinkronisasi; jangan menyatakan file eksternal sudah diperbarui.
+- [x] F11-07 Siapkan issue log, change log, laporan uji, status akhir teknis, dan bahan retrospective. Tandai refleksi pribadi, validasi stakeholder, dan bukti IBM yang harus disediakan manusia.
+- [x] F11-08 Daftarkan semua selisih terhadap PRD dan syarat produksi pada `RELEASE-GAPS.md`. Jangan menandai keseluruhan P0 lulus hanya karena demo alur utama berhasil.
 
 ### Urutan demo yang harus dapat dilakukan
 

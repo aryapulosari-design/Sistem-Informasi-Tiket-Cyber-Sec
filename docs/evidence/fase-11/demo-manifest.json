@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-10-17T20:07:46.055Z",
+  "campus": "UIN Maulana Malik Ibrahim",
+  "mode": "real",
+  "baseURL": "http://localhost:3000",
+  "buildId": "Yc1FDNUNBJEWldOa-oYjp",
+  "ticket": {
+    "id": "89fb69c8-cc8d-423e-b945-b3a846cb34a4",
+    "number": "INC-2026-0085",
+    "title": "Dugaan phishing email akun sintetis"
+  },
+  "browserScenarios": 11,
+  "reports": [
+    "e2e-core.json",
+    "e2e-restart.json",
+    "e2e-demo-login.json"
+  ],
+  "screenshots": [
+    "login.png",
+    "new-ticket.png",
+    "notifications.png",
+    "persistent-ticket.png",
+    "private-evidence.png",
+    "processing.png",
+    "reporter-result.png",
+    "resolved.png",
+    "restart-admin.png",
+    "restart-pelaporA.png",
+    "restart-petugasA.png",
+    "triage-assigned.png"
+  ],
+  "privateCredentials": "Ignored local fixture file only; not included"
+}
