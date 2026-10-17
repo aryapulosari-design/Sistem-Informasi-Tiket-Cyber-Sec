@@ -12,7 +12,9 @@
 | VIEW-01 | Query menelan error menjadi kosong/nol; total hanya halaman; filter UI belum terhubung | Terbuka; Fase 06/08 |
 | MSG-01 | Pesan ditimpa dan catatan tidak memiliki visibilitas | Terbuka; Fase 07 |
 | AUTH-02 | Settings Auth development menunjukkan pendaftaran publik masih aktif | Selesai setelah perbaikan pengguna; invite-only=true dan signup API terlarang lulus |
-| MAIL-01 | SMTP verify ditolak EAUTH SMTP 535 | Menghambat Fase 03; normalisasi format Gmail sudah dicoba, perlu kredensial pengirim yang valid |
+| MAIL-01 | SMTP verify ditolak EAUTH SMTP 535 | Selesai setelah pengguna mengoreksi alamat email; SMTP verify berhasil. Pengiriman sampai inbox dan bootstrap admin masih belum diuji |
 | TOOL-01 | Audit development dependencies 9 temuan; sebagian plugin lint belum mendeklarasikan ESLint 10 | Terbuka; pemeriksaan runtime 0 temuan dan lint aktual lulus; lihat laporan Fase 01 |
 | AUTH-03 | Sinyal redirect action tertangkap sebagai kegagalan form | Selesai; action mengembalikan tujuan internal, login/logout tiga role lulus ulang |
 | AUTH-04 | Guard trigger invite mengandalkan metadata yang belum tersedia pada initial insert Auth | Selesai lewat migrasi maju 0006; undangan/reset valid kembali lulus. Public signup tetap ditangani pengaturan provider |
+
+| AUTH-05 | Bootstrap audit gagal 42P08 pada parameter UUID/text | Selesai; cast eksplisit dan bootstrap/email accepted lulus retest |

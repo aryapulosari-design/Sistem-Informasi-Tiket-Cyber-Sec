@@ -32,3 +32,17 @@ Kegagalan awal: server development restart/cold compile, redirect action ditangk
 - Server dijalankan kembali di 127.0.0.1:3000; GET /login HTTP 200 dengan judul login benar.
 - Smoke Chromium login mode nyata: 1 passed; form tampil tanpa akses demo.
 - SMTP tetap EAUTH SMTP 535. Host/port, format EMAIL_USER dan bentuk App Password valid; sumber efektif .env.local tanpa override dari .env lain. Tidak mengubah nilai rahasia atau mengirim email.
+
+## Pemeriksaan terbaru setelah koreksi alamat email
+
+- scripts/check-services.mjs: exit 0; supabase-connectivity=true (HTTP 200), invite-only=true, smtp-config=true, smtp-connectivity=true.
+- Autentikasi SMTP berhasil setelah pengguna mengoreksi alamat email. Status EAUTH 535 di atas merupakan hasil pemeriksaan sebelumnya dan sudah terselesaikan.
+- Tidak ada email dikirim oleh pemeriksaan ini. Bootstrap admin awal serta penerimaan undangan/reset sampai inbox tetap belum diuji.
+
+## Penutupan siklus email nyata
+
+- Bootstrap admin: accountReady=true, emailAccepted=true; inbox Gmail terhubung memiliki email aktivasi admin.
+- UI admin mengundang alias sintetis milik inbox pengguna. Pesan aktivasi: label INBOX; complete-invite lulus set sandi, login, reuseDenied=true.
+- UI pemulihan mengirim email pada alias yang sama. Pesan pemulihan: label INBOX; complete-reset lulus sandi baru, login, reuseDenied=true.
+- scripts/test-login-budget.mjs: 10 allowed, 1 blocked, anonymousDenied=true, windowMinutes=15.
+- Tidak merekam isi tautan/sandi pada bukti. Sandi akun manusia tetap dipilih pengguna.

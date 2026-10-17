@@ -2,7 +2,8 @@ import { createClient } from '@supabase/supabase-js';
 import nodemailer from 'nodemailer';
 import { smtpOptions } from '../src/lib/mail-config.mjs';
 import { databaseClient, safeDatabaseError } from './database.mjs';
-const email=process.env.ADMIN_EMAIL || process.argv[process.argv.indexOf('--email')+1];
+const emailIndex=process.argv.indexOf('--email');
+const email=process.env.ADMIN_EMAIL || (emailIndex>=0?process.argv[emailIndex+1]:undefined);
 const name=process.env.ADMIN_NAME || 'Admin Kampus';
 const db=databaseClient();let connected=false;let transport;
 try {
@@ -19,7 +20,7 @@ try {
   if(error || !data.user || !data.properties?.hashed_token) throw Object.assign(new Error('Link generation failed'),{code:error?.code||'AUTH_LINK_FAILED'});
   await db.query('begin');
   await db.query("update public.profiles set role='admin',is_active=true where id=$1",[data.user.id]);
-  await db.query("insert into public.audit_events(actor_id,action,target_id,details) values($1,'Bootstrap admin',$1::text,'{\"source\":\"trusted local CLI\"}')",[data.user.id]);
+  await db.query("insert into public.audit_events(actor_id,action,target_id,details) values($1::uuid,'Bootstrap admin',$1::uuid::text,'{\"source\":\"trusted local CLI\"}')",[data.user.id]);
   await db.query('commit');
   const link=new URL('/auth/confirm',base.origin);link.searchParams.set('token_hash',data.properties.hashed_token);link.searchParams.set('type',type);link.searchParams.set('next','/auth/set-password');
   const result=await transport.sendMail({from:process.env.EMAIL_FROM,to:email,subject:'Aktivasi Admin — UIN Maulana Malik Ibrahim',text:`Akun Admin Kampus telah disiapkan. Tetapkan sandi melalui tautan berikut:\n${link}\n\nTautan bersifat pribadi dan dibatasi masa berlaku oleh Supabase Auth.`});

@@ -29,6 +29,12 @@ export async function loginAction(data: FormData): Promise<ActionResult> {
   try {
     const input=loginInput.safeParse({email:data.get('email'),password:data.get('password')});
     if(!input.success) return {ok:false,message:'Isi alamat email dan sandi dengan benar.'};
+    const secret=process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if(!secret) throw new AppError('SERVICE','Layanan akun belum tersedia.');
+    const subject=createHmac('sha256',secret).update(`login:${input.data.email}`).digest('hex');
+    const budget=await getAdminSupabase().rpc('consume_login_budget',{p_subject:subject});
+    if(budget.error) throw new AppError('SERVICE','Layanan akun belum tersedia.');
+    if(!budget.data) return {ok:false,message:'Terlalu banyak percobaan masuk. Tunggu 15 menit lalu coba kembali.'};
     const client=await getServerSupabase();
     const {error}=await client.auth.signInWithPassword(input.data);
     if(error) return {ok:false,message:error.status===429?'Terlalu banyak percobaan masuk. Tunggu beberapa menit.':'Email atau sandi tidak sesuai, atau akun belum dapat digunakan.'};

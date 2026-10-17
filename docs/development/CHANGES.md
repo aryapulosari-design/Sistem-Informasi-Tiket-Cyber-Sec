@@ -37,3 +37,9 @@
 - Menjalankan kembali server aplikasi dengan .env.local terbaru; /login HTTP 200.
 - Public signup kini nonaktif dan pengujian signup terlarang lulus (sebelumnya di-skip).
 - Supabase/PostgreSQL normal. SMTP masih EAUTH SMTP 535 meskipun format valid; tidak ada konflik file environment. Tidak mengubah atau menampilkan rahasia.
+
+## 17 Oktober 2026 ? Penutupan Fase 03
+
+- SMTP berhasil setelah koreksi email pengguna; bootstrap admin nyata dan audit diperbaiki/lulus.
+- Undangan serta pemulihan dari UI diterima inbox alias sintetis; aktivasi, perubahan sandi, login dan reuse diuji tanpa menyimpan token di laporan.
+- Budget login persisten 10/15 menit per hash email; uji batas serta penolakan anonim lulus.

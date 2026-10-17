@@ -1,6 +1,6 @@
 # Fase Pengembangan Aplikasi Tiket Insiden Keamanan Siber Kampus
 
-> Pelaksanaan 17 Oktober 2026: Fase 00–02 selesai; Fase 03 sebagian. Status, hasil uji, dan penghambat aktual dicatat di [development/STATUS.md](development/STATUS.md). Fase 04–11 belum dimulai karena prasyarat akun/email belum tuntas.
+> Pelaksanaan 17 Oktober 2026: Fase 00?03 selesai; Fase 04 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
 
 Dokumen tugas untuk AI pengembang. Disusun berdasarkan kode dan PRD yang diperiksa pada **17 Oktober 2026**. Seluruh checklist di bawah merupakan pekerjaan yang perlu dikerjakan atau diverifikasi kembali, bukan klaim implementasi telah selesai.
 
@@ -241,9 +241,9 @@ Urutan utama: **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 0
 - [x] F03-01 Ganti jalur login mode nyata dengan email dan sandi. Pertahankan demo hanya untuk lingkungan yang secara eksplisit mengizinkannya.
 - [x] F03-02 Verifikasi identitas menggunakan metode server yang sesuai SDK dan konfigurasi signing key. Role/status aktif dibaca dari sumber yang dilindungi; jangan memakai cookie role atau `getSession()` tanpa verifikasi sebagai dasar otorisasi server.
 - [x] F03-03 Terapkan refresh sesi, callback autentikasi, redirect yang aman, dan logout. Periksa proteksi route serta setiap Server Action; jangan mengandalkan pemeriksaan saat render halaman.
-- [ ] F03-04 Siapkan bootstrap admin awal melalui prosedur server yang terbatas dan dapat diulang tanpa mengganti akun sembarangan. Jangan menyediakan endpoint publik untuk menaikkan role.
-- [ ] F03-05 Buat alur admin mengundang pengguna, aktivasi/pengaturan sandi, undangan kedaluwarsa, reset sandi, penonaktifan, dan penggantian role. Lindungi admin aktif terakhir dan catat audit perubahan.
-- [ ] F03-06 Tampilkan error login yang jelas tanpa membocorkan keberadaan akun. Periksa pembatasan percobaan sesuai layanan; catat batas yang benar-benar diterapkan.
+- [x] F03-04 Siapkan bootstrap admin awal melalui prosedur server yang terbatas dan dapat diulang tanpa mengganti akun sembarangan. Jangan menyediakan endpoint publik untuk menaikkan role.
+- [x] F03-05 Buat alur admin mengundang pengguna, aktivasi/pengaturan sandi, undangan kedaluwarsa, reset sandi, penonaktifan, dan penggantian role. Lindungi admin aktif terakhir dan catat audit perubahan.
+- [x] F03-06 Tampilkan error login yang jelas tanpa membocorkan keberadaan akun. Periksa pembatasan percobaan sesuai layanan; catat batas yang benar-benar diterapkan.
 - [x] F03-07 Pastikan respons atau cache tidak mencampur data sesi dua pengguna. Akun nonaktif ditolak pada permintaan berikutnya, walaupun token belum kedaluwarsa.
 
 **Keluaran:** login nyata, pengelolaan akun minimum, callback, guard server, dan akun uji dengan akses sesuai role.
