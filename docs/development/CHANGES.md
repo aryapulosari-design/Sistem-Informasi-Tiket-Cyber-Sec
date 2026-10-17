@@ -66,3 +66,9 @@
 - State machine terotorisasi, hasil dan duplikat, pesan append-only publik/internal serta reopen terhubung UI.
 - Respons pertama dari event publik dan riwayat semua siklus dipertahankan. Generic writes lama dihapus.
 - Browser retest, 10 kelompok integrasi, 15 unit, lint/typecheck lulus.
+
+## 18 Oktober 2026 ? Fase 08
+
+- Hasil/riwayat, notifikasi pemilik, polling aktif, agregasi dan audit nyata.
+- Target notifikasi snapshot privat serta dedupe event/penerima dalam transaksi; konflik alias SQL diperbaiki dan retest lulus.
+- Hasil browser, mark read, polling 60 detik dan integrasi penerima/replay lulus.

@@ -3,6 +3,7 @@ import { Navbar } from '@/components/layout/navbar';
 import { Sidebar } from '@/components/layout/sidebar';
 import { getUnreadNotificationCount } from '@/lib/db/queries';
 import { auth } from '@/lib/supabase/client';
+import {ActiveRefresh} from '@/components/active-refresh';
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const profile = await auth.getProfile();
@@ -12,6 +13,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="flex min-h-screen w-full">
+      <ActiveRefresh/>
       {(profile.role === 'tim_it' || profile.role === 'admin') && <Sidebar role={profile.role} />}
       
       <div className="flex flex-1 flex-col">

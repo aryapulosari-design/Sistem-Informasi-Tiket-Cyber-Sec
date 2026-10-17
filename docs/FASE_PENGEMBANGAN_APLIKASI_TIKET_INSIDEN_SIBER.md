@@ -1,6 +1,6 @@
 # Fase Pengembangan Aplikasi Tiket Insiden Keamanan Siber Kampus
 
-> Pelaksanaan 18 Oktober 2026: Fase 00?07 selesai; Fase 08 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
+> Pelaksanaan 18 Oktober 2026: Fase 00?08 selesai; Fase 09 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
 
 Dokumen tugas untuk AI pengembang. Disusun berdasarkan kode dan PRD yang diperiksa pada **17 Oktober 2026**. Seluruh checklist di bawah merupakan pekerjaan yang perlu dikerjakan atau diverifikasi kembali, bukan klaim implementasi telah selesai.
 
@@ -360,13 +360,13 @@ Urutan utama: **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 0
 
 ### Tugas AI
 
-- [ ] F08-01 Tampilkan status, urgensi resmi, ringkasan penyelesaian, waktu, lampiran yang berhak dilihat, dan timeline publik dari database nyata.
-- [ ] F08-02 Pastikan halaman menampilkan perubahan terbaru setelah tindakan petugas dan setelah refresh/login ulang. Terapkan invalidasi cache sesuai versi framework tanpa membocorkan data antar pengguna.
-- [ ] F08-03 Implementasikan daftar notifikasi, tautan tiket, penghitung belum dibaca, dan penandaan satu/semua sebagai dibaca untuk penerima sendiri.
-- [ ] F08-04 Buat notifikasi dari event melalui transaksi yang sama atau outbox retry. Gunakan kunci unik event/penerima; jangan mengirim catatan internal kepada pelapor atau menduplikasi notifikasi pelaku.
-- [ ] F08-05 Gunakan refresh atau polling ringan maksimal 60 detik pada halaman aktif sesuai PRD; realtime/WebSocket tidak diperlukan untuk target ini.
-- [ ] F08-06 Hubungkan kartu dashboard dasar ke agregasi nyata dengan scope pengguna/filter konsisten. Ganti audit contoh pada aksi inti dengan event sebenarnya atau tandai modul yang belum diimplementasikan secara jelas.
-- [ ] F08-07 Tampilkan keadaan loading, kosong, tidak berhak, dan gagal memuat secara berbeda. Error database tidak boleh ditampilkan sebagai jumlah tiket nol.
+- [x] F08-01 Tampilkan status, urgensi resmi, ringkasan penyelesaian, waktu, lampiran yang berhak dilihat, dan timeline publik dari database nyata.
+- [x] F08-02 Pastikan halaman menampilkan perubahan terbaru setelah tindakan petugas dan setelah refresh/login ulang. Terapkan invalidasi cache sesuai versi framework tanpa membocorkan data antar pengguna.
+- [x] F08-03 Implementasikan daftar notifikasi, tautan tiket, penghitung belum dibaca, dan penandaan satu/semua sebagai dibaca untuk penerima sendiri.
+- [x] F08-04 Buat notifikasi dari event melalui transaksi yang sama atau outbox retry. Gunakan kunci unik event/penerima; jangan mengirim catatan internal kepada pelapor atau menduplikasi notifikasi pelaku.
+- [x] F08-05 Gunakan refresh atau polling ringan maksimal 60 detik pada halaman aktif sesuai PRD; realtime/WebSocket tidak diperlukan untuk target ini.
+- [x] F08-06 Hubungkan kartu dashboard dasar ke agregasi nyata dengan scope pengguna/filter konsisten. Ganti audit contoh pada aksi inti dengan event sebenarnya atau tandai modul yang belum diimplementasikan secara jelas.
+- [x] F08-07 Tampilkan keadaan loading, kosong, tidak berhak, dan gagal memuat secara berbeda. Error database tidak boleh ditampilkan sebagai jumlah tiket nol.
 
 **Keluaran:** detail hasil pelapor, riwayat publik, notifikasi, dan ringkasan dasar yang konsisten.
 

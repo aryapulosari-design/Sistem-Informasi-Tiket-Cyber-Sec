@@ -1,38 +1,7 @@
-import { redirect } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { auth } from '@/lib/supabase/client';
-import { cn } from '@/lib/utils';
-
-export default async function AdminStatistik() {
-  const profile = await auth.getProfile();
-  if (!profile) redirect('/login');
-  if (profile.role !== 'admin') redirect('/it/dashboard');
-
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">Statistik Insiden</h1>
-        <p className="text-slate-600 mt-1">Analisis insiden keamanan siber kampus</p>
-      </div>
-
-      <div className="grid gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Distribusi Insiden per Kategori</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-64 w-full rounded-lg bg-gradient-to-r from-emerald-500 to-emerald-700 opacity-80" />
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Tren Laporan per Bulan</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-64 w-full rounded-lg bg-gradient-to-r from-emerald-500 to-emerald-700 opacity-80" />
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
+import {requirePageActor} from '@/lib/authorization';
+import {searchTickets} from '@/lib/db/incidents';
+import {queueFilter} from '@/lib/queue-filter';
+export default async function Statistics() {
+ await requirePageActor('admin');const all=await searchTickets(queueFilter.parse({}));
+ return <div className="space-y-5"><h1 className="text-2xl font-bold">Ringkasan Insiden</h1><p>Seluruh tiket yang dapat diakses admin. Angka dihitung dari database.</p><dl className="grid grid-cols-2 gap-4">{Object.entries({Total:all.stats.total,'Belum ditriase':all.stats.waiting,Diproses:all.stats.processing,Selesai:all.stats.resolved,'Kritis aktif':all.stats.critical}).map(([k,v])=><div className="rounded border bg-white p-5" key={k}><dt>{k}</dt><dd className="text-3xl font-bold">{v}</dd></div>)}</dl><p>Grafik interaktif dan ekspor merupakan pengembangan lanjutan.</p></div>;
 }

@@ -1,5 +1,5 @@
 'use client';
-import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
+import { useState, useRef, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import type { ActionResult } from '@/lib/errors';
 const subscribe=()=>()=>{};
@@ -11,15 +11,21 @@ export function ActionForm({ action, children, submitLabel, className = '', conf
 }) {
   const [pending,setPending]=useState(false);
   const hydrated=useSyncExternalStore(subscribe,clientReady,serverReady);
+  const requestKey=useRef<string|null>(null);
   const router=useRouter();
   const [result,setResult]=useState<ActionResult | null>(null);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if(pending || (confirmMessage && !window.confirm(confirmMessage))) return;
     const data=new FormData(event.currentTarget);
+    if(data.has('request_key')) {
+      requestKey.current ||= String(data.get('request_key'));
+      data.set('request_key',requestKey.current);
+    }
     setPending(true);setResult(null);
     try {
       const response=await action(data);
+      if(response.ok)requestKey.current=crypto.randomUUID();
       if(response.ok && response.redirectTo) {
         if(!response.redirectTo.startsWith('/') || response.redirectTo.startsWith('//') || response.redirectTo.includes('\\')) throw new Error('Invalid redirect');
         // Full navigation drops any prefetched page belonging to the prior session.

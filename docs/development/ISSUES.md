@@ -18,3 +18,5 @@
 | AUTH-04 | Guard trigger invite mengandalkan metadata yang belum tersedia pada initial insert Auth | Selesai lewat migrasi maju 0006; undangan/reset valid kembali lulus. Public signup tetap ditangani pengaturan provider |
 
 | AUTH-05 | Bootstrap audit gagal 42P08 pada parameter UUID/text | Selesai; cast eksplisit dan bootstrap/email accepted lulus retest |
+
+| NOTIF-01 | SQL 42702 pada alias target notifikasi | Selesai; migrasi maju 0014 dan integrasi replay/penerima lulus |

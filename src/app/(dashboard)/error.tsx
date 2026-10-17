@@ -1,0 +1,2 @@
+'use client';
+export default function LoadError({reset}:{error:Error&{digest?:string};reset:()=>void}){return <div role="alert" className="rounded border border-red-200 bg-white p-6 space-y-3"><h1 className="font-semibold">Data belum dapat dimuat</h1><p>Periksa koneksi atau coba kembali setelah beberapa saat. Jika sesi berakhir, masuk kembali.</p><button className="rounded bg-emerald-700 p-2 text-white" onClick={reset}>Coba lagi</button></div>;}

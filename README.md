@@ -4,7 +4,7 @@ Sistem Tiket Insiden Keamanan Siber - UIN Maulana Malik Ibrahim.
 
 ## Status pengembangan
 
-Hasil terverifikasi dicatat di [STATUS.md](docs/development/STATUS.md), laporan tiap fase, dan [bukti pengujian](docs/evidence/). Fase 00-07 selesai; Fase 08 sedang dikerjakan. Undangan/reset telah diterima inbox nyata dan alur set sandi/login/reuse diuji. Alur tiket masih dalam pengerjaan.
+Hasil terverifikasi dicatat di [STATUS.md](docs/development/STATUS.md), laporan tiap fase, dan [bukti pengujian](docs/evidence/). Fase 00-08 selesai; Fase 09 sedang dikerjakan. Undangan/reset telah diterima inbox nyata dan alur set sandi/login/reuse diuji. Alur tiket masih dalam pengerjaan.
 
 ## Menjalankan
 

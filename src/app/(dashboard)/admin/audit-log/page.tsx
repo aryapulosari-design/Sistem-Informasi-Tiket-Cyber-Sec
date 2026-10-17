@@ -1,49 +1,12 @@
-import { redirect } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { auth } from '@/lib/supabase/client';
-import { formatDate } from '@/lib/utils';
-
-export default async function AdminAuditLog() {
-  const profile = await auth.getProfile();
-  if (!profile) redirect('/login');
-  if (profile.role !== 'admin') redirect('/it/dashboard');
-
-  // Demo audit logs
-  const logs = [
-    { user: 'Arya Kharisudin', action: 'Update Status', ticket: 'INC-2026-0001', note: 'Menetapkan urgensi tinggi', time: '2026-10-17 09:30' },
-    { user: 'Rahmat Rafi', action: 'Pembuatan Tiket', ticket: 'INC-2026-0002', note: 'Tiket baru dibuat', time: '2026-10-17 08:15' },
-    { user: 'Admin', action: 'Assign Petugas', ticket: 'INC-2026-0001', note: 'Menugaskan ke Tim IT', time: '2026-10-17 07:00' },
-  ];
-
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">Jejak Audit</h1>
-        <p className="text-slate-600 mt-1">Riwayat semua perubahan sistem</p>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Riwayat Perubahan</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {logs.map((log, i) => (
-              <div key={i} className="relative pl-6 border-l-2 border-slate-200">
-                <div className="absolute left-[-6px] top-0 h-3 w-3 rounded-full bg-slate-300" />
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-medium text-slate-900">{log.user}</span>
-                  <span className="text-xs text-slate-500 font-mono">{log.time}</span>
-                </div>
-                <p className="text-sm text-slate-700">
-                  <strong className="text-slate-900">{log.action}</strong> - {log.ticket}
-                </p>
-                {log.note && <div className="mt-2 rounded bg-slate-50 p-2 text-xs">{log.note}</div>}
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+import {requirePageActor} from '@/lib/authorization';
+import {getServerSupabase} from '@/lib/supabase/server';
+import {databaseFailure,pageNumber} from '@/lib/db/incidents';
+import {formatDate} from '@/lib/utils';
+import Link from 'next/link';
+export default async function Audit({searchParams}:{searchParams:Promise<{page?:string}>}) {
+ await requirePageActor('admin');const page=pageNumber((await searchParams).page);const client=await getServerSupabase();
+ const [accounts,tickets]=await Promise.all([client.from('audit_events').select('id,actor_id,action,target_id,details,created_at',{count:'exact'}).order('created_at',{ascending:false}).order('id').range((page-1)*20,page*20-1),client.from('ticket_logs').select('id,ticket_id,changed_by,action_type,action_note,visibility,created_at').order('created_at',{ascending:false}).limit(20)]);
+ databaseFailure(accounts.error);databaseFailure(tickets.error);
+ return <div className="space-y-6"><h1 className="text-2xl font-bold">Jejak Audit</h1><section className="space-y-3"><h2 className="font-semibold">Akun dan konfigurasi</h2>{accounts.data?.map(e=><article className="rounded border bg-white p-4 break-words" key={e.id}><h3>{e.action}</h3><p className="text-sm">{formatDate(e.created_at)} ? Aktor {e.actor_id?.slice(0,8)} ? Target {e.target_id}</p><pre className="whitespace-pre-wrap break-all text-xs">{JSON.stringify(e.details)}</pre></article>)}{!accounts.data?.length&&<p>Belum ada audit pada halaman ini.</p>}<nav className="flex gap-4">{page>1&&<Link className="underline" href={`?page=${page-1}`}>Sebelumnya</Link>}{page*20<(accounts.count||0)&&<Link className="underline" href={`?page=${page+1}`}>Berikutnya</Link>}</nav></section>
+ <section className="space-y-3"><h2 className="font-semibold">20 event tiket terbaru</h2>{tickets.data?.map(e=><article className="rounded border bg-white p-4" key={e.id}><Link className="underline" href={'/it/tiket/'+e.ticket_id}>{e.action_type} {e.visibility==='internal'?'(Internal)':''}</Link><p>{formatDate(e.created_at)} ? Aktor {e.changed_by.slice(0,8)}</p><p className="whitespace-pre-wrap break-words">{e.action_note}</p></article>)}</section></div>;
 }

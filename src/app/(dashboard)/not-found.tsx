@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <div className="rounded border bg-white p-6"><h1 className="font-semibold">Tiket tidak tersedia</h1><p>Tiket tidak ditemukan atau Anda tidak memiliki akses.</p><Link className="underline" href="/">Kembali ke beranda</Link></div>;}

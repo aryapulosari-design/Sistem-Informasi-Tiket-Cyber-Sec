@@ -37,8 +37,8 @@ export async function Navbar({ title, role, unreadCount = 0 }: NavbarProps) {
 
         <div className="flex items-center gap-3">
           {/* Notification bell for pelapor */}
-          {role === 'pelapor' && (
-            <Link href="/lapor/dashboard" className="relative p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">
+          {(
+            <Link href="/notifikasi" aria-label={`Notifikasi, ${unreadCount} belum dibaca`} className="relative p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">
               <Bell size={20} />
               {unreadCount > 0 && (
                 <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
