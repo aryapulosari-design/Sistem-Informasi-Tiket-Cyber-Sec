@@ -43,3 +43,9 @@
 - SMTP berhasil setelah koreksi email pengguna; bootstrap admin nyata dan audit diperbaiki/lulus.
 - Undangan serta pemulihan dari UI diterima inbox alias sintetis; aktivasi, perubahan sandi, login dan reuse diuji tanpa menyimpan token di laporan.
 - Budget login persisten 10/15 menit per hash email; uji batas serta penolakan anonim lulus.
+
+## 17 Oktober 2026 ? Fase 04
+
+- Create RPC terotorisasi mengganti direct writes; UTC menurut zona kampus, validasi, error dan idempotensi.
+- Daftar/detail pemilik dengan total exact serta pagination; tidak menelan error sebagai nol.
+- Create UI, isolasi, login ulang dan restart lulus; 10 integrasi database, 13 unit, lint/typecheck/build lulus.

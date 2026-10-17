@@ -1,6 +1,6 @@
 # Fase Pengembangan Aplikasi Tiket Insiden Keamanan Siber Kampus
 
-> Pelaksanaan 17 Oktober 2026: Fase 00?03 selesai; Fase 04 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
+> Pelaksanaan 17 Oktober 2026: Fase 00?04 selesai; Fase 05 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
 
 Dokumen tugas untuk AI pengembang. Disusun berdasarkan kode dan PRD yang diperiksa pada **17 Oktober 2026**. Seluruh checklist di bawah merupakan pekerjaan yang perlu dikerjakan atau diverifikasi kembali, bukan klaim implementasi telah selesai.
 
@@ -264,12 +264,12 @@ Urutan utama: **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 0
 
 ### Tugas AI
 
-- [ ] F04-01 Hubungkan form ke operasi create terotorisasi. Ambil `reporter_id` dari pengguna saat action berjalan; abaikan identitas dan field penanganan yang dipaksakan client.
-- [ ] F04-02 Terapkan validasi server: judul 10–150 karakter, deskripsi 20–5.000 karakter setelah trim, kategori dari allowlist, dan waktu valid bila diketahui. Pilihan Tidak diketahui menyimpan waktu kosong serta penandanya. Konversikan waktu input menurut zona waktu kampus menjadi timestamp UTC secara jelas; jangan menganggap `datetime-local` sudah membawa zona waktu.
-- [ ] F04-03 Buat nomor unik di database dengan format sesuai PRD. Tiket awal berstatus Diterima, urgensi Belum Ditentukan, dan petugas kosong.
-- [ ] F04-04 Simpan tiket, event awal, dan kunci idempotensi secara konsisten. Payload sama dengan kunci sama mengembalikan hasil yang sama; kunci sama dengan payload berbeda ditolak sebagai konflik.
-- [ ] F04-05 Tampilkan nomor tiket dan halaman detail setelah berhasil. Error validasi, jaringan, atau database tidak boleh menjadi sukses palsu; form tetap dapat diperbaiki.
-- [ ] F04-06 Buat daftar dan detail tiket milik pelapor dengan pagination; total bukan sekadar panjang halaman pertama. Validasi ID route dan batasi field respons.
+- [x] F04-01 Hubungkan form ke operasi create terotorisasi. Ambil `reporter_id` dari pengguna saat action berjalan; abaikan identitas dan field penanganan yang dipaksakan client.
+- [x] F04-02 Terapkan validasi server: judul 10–150 karakter, deskripsi 20–5.000 karakter setelah trim, kategori dari allowlist, dan waktu valid bila diketahui. Pilihan Tidak diketahui menyimpan waktu kosong serta penandanya. Konversikan waktu input menurut zona waktu kampus menjadi timestamp UTC secara jelas; jangan menganggap `datetime-local` sudah membawa zona waktu.
+- [x] F04-03 Buat nomor unik di database dengan format sesuai PRD. Tiket awal berstatus Diterima, urgensi Belum Ditentukan, dan petugas kosong.
+- [x] F04-04 Simpan tiket, event awal, dan kunci idempotensi secara konsisten. Payload sama dengan kunci sama mengembalikan hasil yang sama; kunci sama dengan payload berbeda ditolak sebagai konflik.
+- [x] F04-05 Tampilkan nomor tiket dan halaman detail setelah berhasil. Error validasi, jaringan, atau database tidak boleh menjadi sukses palsu; form tetap dapat diperbaiki.
+- [x] F04-06 Buat daftar dan detail tiket milik pelapor dengan pagination; total bukan sekadar panjang halaman pertama. Validasi ID route dan batasi field respons.
 
 **Keluaran:** alur pembuatan tiket tanpa lampiran, daftar/detail pemilik, dan transaksi create.
 

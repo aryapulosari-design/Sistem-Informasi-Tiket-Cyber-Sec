@@ -58,3 +58,5 @@ Catatan historis sebelum verifikasi email: F03-04/F03-05 belum dicentang. Fase 0
 - Migrasi 0007: budget login persisten per HMAC email, 10 permintaan/15 menit, semua percobaan termasuk login sukses dihitung. Uji 10 allowed, 1 blocked, akses anonim RPC ditolak. Pemanggilan Auth langsung tetap mengikuti batas provider. Dokumentasi provider: https://supabase.com/docs/guides/auth/rate-limits ; angka default provider bukan audit konfigurasi project.
 - Lint/typecheck, 13 unit, serta uji integrasi database 10 kelompok lulus setelah perubahan. Bukti email terperinci di docs/evidence/fase-03/results.md.
 - F03-01 sampai F03-07 dicentang; lanjut Fase 04.
+
+- Konfirmasi pengguna: email admin diterima dan sandi berhasil dibuat.
