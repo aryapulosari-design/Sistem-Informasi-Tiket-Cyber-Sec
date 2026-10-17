@@ -4,7 +4,7 @@
 - Tanggal: 17 Oktober 2026
 - Prasyarat: Fase 02 selesai; enam akun fixture nyata tersedia.
 - Tujuan: login/password, sesi/role aktif, undangan/aktivasi/reset, admin awal dan pengelolaan akun minimum.
-- Kendala akhir: SMTP verify EAUTH SMTP 535; public signup di Supabase masih aktif. Kehadiran konfigurasi tidak dianggap koneksi/pengiriman berhasil.
+- Kendala terakhir setelah pemeriksaan ulang: SMTP verify masih EAUTH SMTP 535. Public signup sudah dinonaktifkan pengguna dan uji API signup terlarang lulus. Kehadiran konfigurasi tidak dianggap koneksi/pengiriman berhasil.
 
 ## Pekerjaan yang diselesaikan
 
@@ -31,7 +31,15 @@
 ## Penghambat sebelum fase berikutnya
 
 1. Perbarui App Password dari akun Google yang sama dengan EMAIL_USER pada environment privat, lalu buktikan SMTP verify berhasil.
-2. Nonaktifkan public signup pada Supabase Auth. Uji pendaftaran tanpa undangan harus ditolak.
+2. **Selesai:** public signup pada Supabase Auth sudah nonaktif; uji pendaftaran tanpa undangan ditolak (1 passed).
 3. Jalankan bootstrap admin pada email yang ditetapkan pengguna, uji email undangan dan reset sampai diterima; owner memilih sandinya sendiri. SMTP accepted belum menjadi bukti inbox diterima.
 
 F03-04/F03-05 belum dicentang. Fase 04–11 belum dimulai; tidak melewati gerbang akun nyata yang belum terpenuhi. Persetujuan menjalankan fase berikutnya sudah tersedia, sehingga tidak perlu meminta izin implementasi lagi setelah prasyarat beres.
+
+## Pemeriksaan ulang setelah pengguna memperbaiki konfigurasi
+
+- Aplikasi dijalankan kembali pada 127.0.0.1:3000 memakai .env.local. Halaman /login HTTP 200.
+- Supabase HTTP 200, invite-only=true, PostgreSQL TLS berhasil (8 tabel public).
+- Uji tests/e2e/signup.spec.ts yang sebelumnya di-skip kini dijalankan dan lulus (1 passed).
+- SMTP tetap EAUTH SMTP 535. EMAIL_USER lolos format tanpa spasi luar, host Gmail/port valid, bentuk App Password valid. Tidak ada file .env lain yang menimpa; nilai efektif berasal dari .env.local. Nilai rahasia tidak dicetak dan tidak diubah.
+- Pengiriman email dan bootstrap admin belum diulang karena autentikasi SMTP belum berhasil.

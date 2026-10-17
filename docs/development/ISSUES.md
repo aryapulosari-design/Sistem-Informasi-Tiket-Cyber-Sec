@@ -11,7 +11,7 @@
 | FILE-01 | Bucket bukti publik dan helper mengembalikan URL publik | Bucket sudah privat Fase 02; helper/metadata/finalisasi UI menunggu Fase 05 |
 | VIEW-01 | Query menelan error menjadi kosong/nol; total hanya halaman; filter UI belum terhubung | Terbuka; Fase 06/08 |
 | MSG-01 | Pesan ditimpa dan catatan tidak memiliki visibilitas | Terbuka; Fase 07 |
-| AUTH-02 | Settings Auth development menunjukkan pendaftaran publik masih aktif | Terbuka; nonaktifkan sebelum validasi Fase 03 |
+| AUTH-02 | Settings Auth development menunjukkan pendaftaran publik masih aktif | Selesai setelah perbaikan pengguna; invite-only=true dan signup API terlarang lulus |
 | MAIL-01 | SMTP verify ditolak EAUTH SMTP 535 | Menghambat Fase 03; normalisasi format Gmail sudah dicoba, perlu kredensial pengirim yang valid |
 | TOOL-01 | Audit development dependencies 9 temuan; sebagian plugin lint belum mendeklarasikan ESLint 10 | Terbuka; pemeriksaan runtime 0 temuan dan lint aktual lulus; lihat laporan Fase 01 |
 | AUTH-03 | Sinyal redirect action tertangkap sebagai kegagalan form | Selesai; action mengembalikan tujuan internal, login/logout tiga role lulus ulang |

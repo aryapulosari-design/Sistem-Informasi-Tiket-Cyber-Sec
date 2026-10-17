@@ -24,3 +24,11 @@ Status: Sebagian. Lingkungan: development Supabase dan aplikasi lokal dengan mod
 Screenshot login.png merupakan form kosong; accounts.png berisi akun sintetis, tanpa sandi/token. Bukti token memakai trace/video off. Pengujian expiry memundurkan recovery_sent_at hanya pada akun fixture sementara lalu akun dibersihkan. Akun probe dari satu pengujian terinterupsi dibersihkan; enam fixture utama dan tiketnya dipertahankan.
 
 Kegagalan awal: server development restart/cold compile, redirect action ditangkap form, serta guard provisioning 0005 menolak invite. Semuanya dicatat/diperbaiki dan bagian terkait lulus retest. SMTP dan public signup tetap terbuka; tidak dihitung lulus dari screenshot atau pengujian token langsung.
+
+## Pembaruan setelah perbaikan pengguna
+
+- Invite-only settings: true; uji signup API terlarang kini 1 passed. Status skip/public signup aktif pada tabel di atas adalah hasil pemeriksaan sebelumnya dan sudah terselesaikan.
+- Supabase HTTP 200; PostgreSQL TLS terverifikasi, 8 tabel public.
+- Server dijalankan kembali di 127.0.0.1:3000; GET /login HTTP 200 dengan judul login benar.
+- Smoke Chromium login mode nyata: 1 passed; form tampil tanpa akses demo.
+- SMTP tetap EAUTH SMTP 535. Host/port, format EMAIL_USER dan bentuk App Password valid; sumber efektif .env.local tanpa override dari .env lain. Tidak mengubah nilai rahasia atau mengirim email.

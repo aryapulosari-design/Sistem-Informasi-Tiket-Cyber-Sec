@@ -31,3 +31,9 @@
 - Perbaikan navigasi action, normalisasi email, validasi status aktif dan format Gmail App Password.
 - Lint/typecheck, 11 unit dan production build lulus. Sembilan skenario akun development dan empat production smoke lulus; public signup acceptance di-skip karena setting belum siap.
 - SMTP EAUTH 535 tetap terbuka; tidak ada klaim email diterima/admin awal siap. Fase 04–11 menunggu penutupan Fase 03.
+
+## 17 Oktober 2026 — Pemeriksaan ulang konfigurasi
+
+- Menjalankan kembali server aplikasi dengan .env.local terbaru; /login HTTP 200.
+- Public signup kini nonaktif dan pengujian signup terlarang lulus (sebelumnya di-skip).
+- Supabase/PostgreSQL normal. SMTP masih EAUTH SMTP 535 meskipun format valid; tidak ada konflik file environment. Tidak mengubah atau menampilkan rahasia.
