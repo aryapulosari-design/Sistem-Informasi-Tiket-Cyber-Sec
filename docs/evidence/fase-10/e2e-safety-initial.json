@@ -1,0 +1,32 @@
+{
+  "executedAt": "2026-10-17T19:55:08.303Z",
+  "baseURL": "http://127.0.0.1:3102",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "handling",
+      "files": [
+        "handling.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 49
+    },
+    {
+      "stage": "results",
+      "files": [
+        "results.spec.ts",
+        "polling.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 23
+    },
+    {
+      "stage": "safety",
+      "files": [
+        "safety.spec.ts"
+      ],
+      "exitCode": 1,
+      "seconds": 61
+    }
+  ]
+}

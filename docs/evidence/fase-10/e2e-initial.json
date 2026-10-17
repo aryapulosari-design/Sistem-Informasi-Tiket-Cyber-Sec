@@ -1,0 +1,25 @@
+{
+  "executedAt": "2026-10-17T17:51:07.563Z",
+  "baseURL": "http://127.0.0.1:3102",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "auth",
+      "files": [
+        "login.spec.ts",
+        "auth.spec.ts",
+        "signup.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 68
+    },
+    {
+      "stage": "create",
+      "files": [
+        "create.spec.ts"
+      ],
+      "exitCode": 1,
+      "seconds": 34
+    }
+  ]
+}

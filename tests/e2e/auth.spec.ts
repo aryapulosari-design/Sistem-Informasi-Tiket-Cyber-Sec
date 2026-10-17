@@ -38,7 +38,7 @@ test('separate contexts never exchange sessions',async({browser,baseURL})=>{
   finally{await a.close();await b.close();}
 });
 test('invalid callback and external next cannot redirect outside the app',async({page})=>{
-  await page.goto('/auth/confirm?token_hash=invalid&type=invite&next=https://attacker.example');await expect(page).toHaveURL(/\/login\?reason=invalid-link$/);await expect(page.getByRole('alert')).toContainText('Tautan tidak valid');
+  await page.goto('/auth/confirm?token_hash=invalid&type=invite&next=https://attacker.example');await expect(page).toHaveURL(/\/login\?reason=invalid-link$/);await expect(page.getByRole('alert').filter({hasText:'Tautan tidak valid'})).toBeVisible();
   await page.goto('/auth/callback?code=invalid&next=//attacker.example');await expect(page).toHaveURL(/\/login\?reason=invalid-link$/);
 });
 test('admin can deactivate a fixture and next login is denied',async({page,browser,baseURL})=>{

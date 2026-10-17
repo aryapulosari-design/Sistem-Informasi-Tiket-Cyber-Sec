@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-10-17T19:54:54.098Z",
+  "source": "Summary of executed command exits and tool output; not a raw command log",
+  "build": {
+    "command": "npm.cmd run build",
+    "exitCode": 0,
+    "buildId": "Yc1FDNUNBJEWldOa-oYjp",
+    "mode": "production webpack"
+  },
+  "typecheck": {
+    "command": "npm.cmd run typecheck",
+    "exitCode": 0
+  },
+  "lint": {
+    "command": "npm.cmd run lint",
+    "exitCode": 0
+  },
+  "unit": {
+    "command": "npm.cmd test",
+    "exitCode": 0,
+    "files": 6,
+    "passed": 15
+  },
+  "runtimeAudit": {
+    "command": "npm.cmd audit --omit=dev --json",
+    "exitCode": 0,
+    "vulnerabilities": 0
+  },
+  "scope": "Source build includes retry error recovery and inactive assignee display fixes; later changes are test harness/docs only"
+}

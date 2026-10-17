@@ -1,0 +1,15 @@
+{
+  "executedAt": "2026-10-17T19:48:04.104Z",
+  "results": [
+    {
+      "name": "missing real configuration",
+      "exitCode": 1,
+      "refusedStartup": true
+    },
+    {
+      "name": "explicit demo in production",
+      "exitCode": 1,
+      "refusedStartup": true
+    }
+  ]
+}

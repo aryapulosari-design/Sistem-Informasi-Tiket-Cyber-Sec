@@ -1,0 +1,23 @@
+{
+  "executedAt": "2026-10-17T19:57:44.518Z",
+  "baseURL": "http://127.0.0.1:3102",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "safety",
+      "files": [
+        "safety.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 47
+    },
+    {
+      "stage": "ui",
+      "files": [
+        "ui.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 83
+    }
+  ]
+}

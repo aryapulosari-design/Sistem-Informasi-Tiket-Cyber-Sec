@@ -4,7 +4,7 @@ import type {Ticket,Profile} from '@/types';
 export function Handling({ticket:t,actor,staff}:{ticket:Ticket;actor:Profile;staff:Profile[]}) {
  const can=actor.role==='admin'||t.assigned_to===actor.id;
  const hidden=<><input type="hidden" name="ticket_id" value={t.id}/><input type="hidden" name="version" value={t.version}/></>;
- const active=staff.some(p=>p.id===t.assigned_to);
+ const active=staff.some(p=>p.id===t.assigned_to&&p.is_active);
  if(!can)return null;
  return <section className="rounded-xl border bg-white p-5 space-y-5"><h2 className="font-semibold">Penanganan</h2>
  {t.status==='Diterima'&&active&&t.urgency!=='Belum Ditentukan'&&<ActionForm action={handleIncidentAction} submitLabel="Mulai penanganan">{hidden}<input type="hidden" name="operation" value="start"/><label htmlFor="start-note">Catatan tindakan awal</label><textarea id="start-note" name="note" required minLength={10} maxLength={3000} className="w-full rounded border p-2"/></ActionForm>}

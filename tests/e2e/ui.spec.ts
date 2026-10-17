@@ -1,5 +1,6 @@
+import {evidenceDirectory} from './support';
 import {test,expect,type Page} from '@playwright/test';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {createClient} from '@supabase/supabase-js';
 const require=createRequire(process.cwd()+'/package.json');require('@next/env').loadEnvConfig(process.cwd());
@@ -23,7 +24,7 @@ test('admin identity changes reach login metadata and configuration is protected
  }
 });
 test('core pages fit 360 768 1280 and support keyboard role navigation',async({browser,baseURL})=>{
- test.setTimeout(300000);const t=JSON.parse(readFileSync('.test-secrets/core-ticket.json','utf8'));mkdirSync('docs/evidence/fase-09',{recursive:true});
+ test.setTimeout(300000);const t=JSON.parse(readFileSync('.test-secrets/core-ticket.json','utf8'));const directory=evidenceDirectory('09');
  for(const [name,paths] of [['pelaporA',['/lapor/dashboard','/lapor/buat','/lapor/tiket/'+t.id,'/notifikasi']],['petugasA',['/it/dashboard','/it/tiket/'+t.id]],['admin',['/admin/dashboard','/admin/pengaturan','/admin/pengguna']]] as const){
   const context=await browser.newContext({baseURL,viewport:{width:360,height:800}});try{
    const p=await context.newPage();await p.goto('/login');await p.keyboard.press('Tab');await expect(p.getByRole('link',{name:'Lewati ke konten utama'})).toBeFocused();await p.keyboard.press('Enter');await expect(p.locator('#main')).toBeFocused();await login(p,name);
@@ -31,7 +32,7 @@ test('core pages fit 360 768 1280 and support keyboard role navigation',async({b
    for(const width of [360,768,1280]){
     await p.setViewportSize({width,height:900});
     for(const route of paths){await p.goto(route);await p.locator('main h1').waitFor();expect(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),name+' '+width+' '+route).toBe(true);await expect(p.getByRole('button',{name:'Keluar'})).toBeVisible();}
-    await p.goto(paths[0]);await p.locator('main h1').waitFor();await p.screenshot({path:`docs/evidence/fase-09/${name}-${width}.png`,fullPage:true});
+    await p.goto(paths[0]);await p.locator('main h1').waitFor();await p.screenshot({path:`${directory}/${name}-${width}.png`,fullPage:true});
    }
   }finally{await context.close();}
  }

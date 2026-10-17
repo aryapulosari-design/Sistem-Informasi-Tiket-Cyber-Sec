@@ -12,7 +12,7 @@ import {Resolution} from '@/components/resolution';
 import {TicketHistory} from '@/components/ticket-history';
 export default async function StaffTicket({params}:{params:Promise<{id:string}>}) {
  const actor=await requirePageActor();if(actor.role==='pelapor')redirect('/lapor/dashboard');const {id}=await params;const ticket=await readTicket(id);if(!ticket)notFound();
- const history=await readHistory(id),staff=await staffMembers();
+ const history=await readHistory(id),staff=await staffMembers(false);
  const campus=await campusSettings();
  return <div className="mx-auto max-w-4xl space-y-5"><Link className="underline" href={actor.role==='admin'?'/admin/dashboard':'/it/dashboard'}>Kembali ke antrean</Link>
  <p className="font-mono" data-testid="ticket-number">{ticket.ticket_number}</p><h1 className="text-2xl font-bold break-words">{ticket.title}</h1><div><Badge value={ticket.status}>{ticket.status}</Badge> <Badge variant="urgency" value={ticket.urgency}>{ticket.urgency}</Badge></div>

@@ -1,29 +1,31 @@
-# Matriks uji
+# Matriks uji Target A
 
-Tanggal baseline: 17 Oktober 2026. Skenario alur tiket di bawah tetap **Belum diuji end-to-end** sampai laporan bukti menyatakan sebaliknya. Kontrak database terkait sudah diuji pada Fase 02; itu tidak menggantikan E2E UI. AUTH-01 sebagian terbukti pada Fase 03 melalui token langsung, tetapi pengiriman/penerimaan email masih terhambat. Kredensial fixture hanya konfigurasi privat.
+18 Oktober 2026, Asia/Jakarta. Next 16.4.2 build produksi lokal, Supabase development nyata, Chromium, data sintetis. Sesi/token pelapor A/B, TI A/B, admin, nonaktif dan anonim terpisah; kredensial fixture hanya pada direktori ignored.
 
-Identitas: pelapor A/B, tim TI A/B, admin, akun nonaktif, anonim. Browser context dan token masing-masing terpisah; service role hanya untuk setup fixture.
-
-| ID | Skenario | Lapisan |
+| ID | Hasil aktual | Bukti / pengujian |
 | --- | --- | --- |
-| E2E-01 | Pelapor login, buat laporan + gambar, logout | Browser, database, storage |
-| E2E-02 | Petugas temukan tiket sama, claim dan triase | Browser, RPC |
-| E2E-03 | Proses, pesan publik/internal, selesaikan | Browser, transaksi |
-| E2E-04 | Pelapor login ulang dan melihat hasil tanpa isi internal | Browser, payload |
-| E2E-05 | Pelapor B dan anonim ditolak pada tiket/berkas A | UI, API, RLS, storage |
-| E2E-06 | Admin alihkan dan buka kembali; riwayat siklus dipertahankan | Browser, database |
-| E2E-07 | Restart aplikasi; ketiga role menemukan data sebelumnya | Build produksi, database |
-| SEC-01 | Payload role/status/petugas palsu dan cookie demo ditolak | API, database |
-| SEC-02 | Nonaktifkan akun saat sesi masih aktif | API, database |
-| SEC-03 | Petugas B tidak mengubah tiket A | RPC |
-| DATA-01 | Dua create dengan kunci sama menghasilkan satu tiket/event | Konkurensi database |
-| DATA-02 | Dua claim/edit versi sama menghasilkan satu pemenang | Konkurensi database |
-| DATA-03 | Event gagal membatalkan mutasi terkait | Fault injection database |
-| FILE-01 | Validasi file, kuota, retry, finalisasi dan akses privat | Server, storage |
-| MSG-01 | Isi internal tidak ada di respons/notifikasi pelapor | API, database |
-| VIEW-01 | Total/filter/urutan/pagination dan statistik lintas halaman | Database, UI |
-| ENV-01 | Mode nyata tanpa konfigurasi gagal jelas; produksi menolak demo | Unit, build |
-| UI-01 | Layar 360/768/1280, keyboard dan fokus | Browser |
-| AUTH-01 | Undangan, aktivasi, reset, logout, link invalid/kedaluwarsa | Auth, SMTP, browser |
+| E2E-01 | Lulus: nomor unik, Diterima, gambar privat, login/logout nyata | create/evidence/auth, integrasi database/storage |
+| E2E-02 | Lulus: nomor sama ditemukan, claim dan triase | triage.spec.ts |
+| E2E-03 | Lulus: mulai, pesan publik/internal, hasil dan waktu selesai | handling.spec.ts; test-database |
+| E2E-04 | Lulus: sesi pelapor baru melihat hasil tanpa isi internal | handling/results.spec.ts; RLS |
+| E2E-05 | Lulus: B/anonim ditolak pada UI, API, RLS dan Storage | safety/evidence.spec.ts; test-database |
+| E2E-06 | Lulus: admin alihkan/buka kembali; riwayat semua siklus utuh | handling.spec.ts; test-database termasuk referensi duplikat |
+| E2E-07 | Lulus: proses server dihentikan/dimulai, ketiga role login baru; gambar 200 dan hash DB identik | restart 3 + persistence 1; restart-db-before/after.json |
+| SEC-01 | Lulus: metadata/role/payload istimewa dan cookie demo tidak memberi hak | auth/signup, test-database, unit validation |
+| SEC-02 | Lulus: sesi yang sudah login ditolak setelah nonaktif, termasuk query langsung | safety.spec.ts dan test-database; fixture dipulihkan |
+| SEC-03 | Lulus: TI bukan pemilik ditolak, admin sah dapat mengalihkan | test-database dan triage.spec.ts |
+| DATA-01 | Lulus: create bersamaan satu kunci menghasilkan satu tiket/event | test-database |
+| DATA-02 | Lulus: claim bersamaan/versi lama menghasilkan satu pemenang dan konflik | test-database |
+| DATA-03 | Lulus: fault event membatalkan mutasi tiket | test-database; finalisasi test-evidence |
+| FILE-01 | Lulus: decode, batas, reservasi konkuren, upload/finalisasi/retry, akses negatif | 7 kelompok test-evidence, unit image, evidence/safety |
+| MSG-01 | Lulus: internal tidak ada di HTML/payload/notifikasi pelapor; skrip teks tidak dieksekusi | handling/results, test-database/test-notifications |
+| VIEW-01 | Lulus: lebih dari satu halaman, exact total/filter/order dan statistik | create/triage, 6 kelompok test-queue |
+| ENV-01 | Lulus: startup real tanpa konfigurasi publik gagal, demo produksi ditolak tanpa fallback | startup.json, unit config, login produksi |
+| UI-01 | Lulus: 360/768/1280 tiga role; keyboard login/skip link/fokus; tanpa overflow halaman | ui.spec.ts dan screenshot fase-10 |
+| AUTH-01 | Lulus: undangan/reset inbox nyata, set sandi/login/reuse; expiry/invalid generated links | fase-03 dan 11 browser auth fase-10 |
+| RETRY-01 | Lulus: respons action hilang setelah commit, polling/retry tetap satu pesan dan input terjaga | safety.spec.ts |
+| ERROR-01 | Lulus: error query berbeda dari nol hasil; Coba lagi pulih setelah fault dicabut | safety.spec.ts |
 
-PRD AT01–AT19 tetap menjadi referensi penerimaan produksi, termasuk beban/restore yang tidak boleh dianggap lulus berdasarkan alur demo.
+Sumber hasil: ../evidence/fase-10/suite-summary.json dan laporan per tahap. Total cakupan regresi browser 23 skenario ditambah 4 setelah restart, bukan satu klaim bahwa semua percobaan awal lulus. Kegagalan awal beserta perbaikan/retest disimpan di findings.md dan laporan awal. Integrasi database 10, lampiran 7, antrean 6, notifikasi 5 kelompok lulus; budget login/email diuji terpisah.
+
+Kelulusan Target A tidak berarti seluruh FR/NFR/AT PRD lulus produksi. Lihat RELEASE-GAPS.md. Uji admin terakhir pada test-database bersifat kondisional bila hanya ada satu admin aktif; cabang ini tidak dijalankan pada regresi final karena tersedia admin manusia dan fixture.

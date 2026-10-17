@@ -1,6 +1,6 @@
 {
   "date": "2026-10-18",
-  "executedAt": "2026-10-17T17:20:08.279Z",
+  "executedAt": "2026-10-17T19:46:34.602Z",
   "environment": "development Supabase; ordinary user tokens except fixture setup and scoped fault injection",
   "results": [
     {

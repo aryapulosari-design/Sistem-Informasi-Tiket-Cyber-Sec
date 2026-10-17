@@ -32,8 +32,10 @@ export async function ownTickets(reporter:string,page:number) {
   databaseFailure(error);return {tickets:data as Ticket[],total:count||0};
 }
 export function pageNumber(value:unknown) {const parsed=z.coerce.number().int().min(1).max(100000).safeParse(value || 1);return parsed.success?parsed.data:1;}
-export async function staffMembers():Promise<Profile[]> {
-  const {data,error}=await (await getServerSupabase()).from('profiles').select('id,full_name,role,is_active').eq('role','tim_it').eq('is_active',true).order('full_name');
+export async function staffMembers(activeOnly=true):Promise<Profile[]> {
+  let query=(await getServerSupabase()).from('profiles').select('id,full_name,role,is_active').eq('role','tim_it').order('full_name');
+  if(activeOnly)query=query.eq('is_active',true);
+  const {data,error}=await query;
   databaseFailure(error);return data as Profile[];
 }
 export async function incidentPeople(id:string):Promise<Record<string,string>> {

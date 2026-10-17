@@ -1,0 +1,92 @@
+{
+  "recordedAt": "2026-10-17T20:00:03.441Z",
+  "browserRegressionScenarios": 23,
+  "afterRestartScenarios": 4,
+  "results": [
+    {
+      "stage": "auth",
+      "files": [
+        "login.spec.ts",
+        "auth.spec.ts",
+        "signup.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 62,
+      "sourceReport": "e2e-all.json"
+    },
+    {
+      "stage": "create",
+      "files": [
+        "create.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 29,
+      "sourceReport": "e2e-all.json"
+    },
+    {
+      "stage": "evidence",
+      "files": [
+        "evidence.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 24,
+      "sourceReport": "e2e-all.json"
+    },
+    {
+      "stage": "triage",
+      "files": [
+        "triage.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 36,
+      "sourceReport": "e2e-all.json"
+    },
+    {
+      "stage": "handling",
+      "files": [
+        "handling.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 49,
+      "sourceReport": "e2e-from-handling.json"
+    },
+    {
+      "stage": "results",
+      "files": [
+        "results.spec.ts",
+        "polling.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 23,
+      "sourceReport": "e2e-from-handling.json"
+    },
+    {
+      "stage": "safety",
+      "files": [
+        "safety.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 47,
+      "sourceReport": "e2e-from-safety.json"
+    },
+    {
+      "stage": "ui",
+      "files": [
+        "ui.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 83,
+      "sourceReport": "e2e-from-safety.json"
+    },
+    {
+      "stage": "restart",
+      "files": [
+        "restart.spec.ts",
+        "persistence.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 39,
+      "sourceReport": "e2e-restart.json"
+    }
+  ]
+}

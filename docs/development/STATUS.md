@@ -1,6 +1,6 @@
 # Status pengembangan
 
-Tanggal: 17 Oktober 2026 (Asia/Jakarta). Target A disetujui pengguna: Fase 00–11, data sintetis dan backend nyata. Dokumen ini merekam hasil aktual, bukan klaim kesiapan produksi.
+Tanggal: 18 Oktober 2026 (Asia/Jakarta). Target A disetujui pengguna: Fase 00–11, data sintetis dan backend nyata. Dokumen ini merekam hasil aktual, bukan klaim kesiapan produksi.
 
 | Fase | Status | Catatan |
 | --- | --- | --- |
@@ -14,11 +14,11 @@ Tanggal: 17 Oktober 2026 (Asia/Jakarta). Target A disetujui pengguna: Fase 00–
 | 07 | Selesai | State machine, pesan privat/publik, dua siklus dan duplikat teruji |
 | 08 | Selesai | Hasil, notifikasi, polling, agregasi dan audit nyata teruji |
 | 09 | Selesai | Identitas persisten, waktu kampus, tiga ukuran layar/keyboard dan restart teruji |
-| 10 | Dikerjakan | Regresi keseluruhan, kegagalan dan build produksi lokal |
-| 11 | Belum dimulai | Demo dan paket bukti |
+| 10 | Selesai | 23 regresi + 4 restart browser, 28 kelompok integrasi, fault/retry dan build produksi lulus |
+| 11 | Dikerjakan | Setup, latihan demo final dan paket bukti |
 
 Laporan terperinci berada di `phases/`. Checklist dokumen induk hanya dicentang setelah bukti tersedia. Fase yang prasyaratnya belum terpenuhi tidak dilewati untuk mengklaim selesai.
 
 ## Titik lanjut
 
-Fase 03 selesai setelah undangan dan reset pada alias sintetis benar-benar diterima inbox Gmail, dibuka melalui aplikasi, sandi ditetapkan, login berhasil, dan reuse ditolak. Admin awal manusia sudah dibuat aktif; pemilik menetapkan sandinya sendiri. Fase 04 selesai, termasuk restart dan sesi baru. Pengguna mengonfirmasi aktivasi admin dan sandi berhasil dibuat. Fase 05–09 selesai; lanjut Fase 10.
+Fase 03 selesai setelah undangan dan reset pada alias sintetis benar-benar diterima inbox Gmail, dibuka melalui aplikasi, sandi ditetapkan, login berhasil, dan reuse ditolak. Admin awal manusia sudah dibuat aktif; pemilik menetapkan sandinya sendiri. Fase 04 selesai, termasuk restart dan sesi baru. Pengguna mengonfirmasi aktivasi admin dan sandi berhasil dibuat. Fase 05–10 selesai; lanjut Fase 11.

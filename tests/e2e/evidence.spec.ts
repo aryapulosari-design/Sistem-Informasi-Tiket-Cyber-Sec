@@ -1,5 +1,6 @@
+import {evidenceDirectory} from './support';
 import {test,expect} from '@playwright/test';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {createClient} from '@supabase/supabase-js';
 import sharp from 'sharp';
@@ -25,6 +26,6 @@ test('initial and follow-up images are private through app and direct storage',a
  expect((await owner.storage.from('evidence').upload(id+'/unvalidated.png',bytes,{contentType:'image/png'})).error).not.toBeNull();
  const other=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,{auth:{persistSession:false}});await other.auth.signInWithPassword(f.accounts.pelaporB);expect((await other.storage.from('evidence').download(attachments.data![0].storage_path)).error).not.toBeNull();expect((await other.from('ticket_attachments').select('id').eq('ticket_id',id)).data).toHaveLength(0);
  const context=await browser.newContext({baseURL});try {expect((await context.request.get(link!)).status()).toBe(403);const publicUrl=owner.storage.from('evidence').getPublicUrl(attachments.data![0].storage_path).data.publicUrl;expect((await context.request.get(publicUrl)).ok()).toBe(false);}finally{await context.close();}
- mkdirSync('docs/evidence/fase-05',{recursive:true});await page.screenshot({path:'docs/evidence/fase-05/private-evidence.png',fullPage:true});
+ const directory=evidenceDirectory('05');await page.screenshot({path:directory+'/private-evidence.png',fullPage:true});
  writeFileSync('.test-secrets/core-ticket.json',JSON.stringify({id,number,title:'Dugaan phishing email akun sintetis',attachmentId:attachments.data![0].id,storagePath:attachments.data![0].storage_path}));
 });

@@ -1,0 +1,15 @@
+{
+  "executedAt": "2026-10-17T19:52:26.249Z",
+  "baseURL": "http://127.0.0.1:3102",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "handling",
+      "files": [
+        "handling.spec.ts"
+      ],
+      "exitCode": 1,
+      "seconds": 73
+    }
+  ]
+}

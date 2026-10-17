@@ -1,6 +1,6 @@
 # Fase Pengembangan Aplikasi Tiket Insiden Keamanan Siber Kampus
 
-> Pelaksanaan 18 Oktober 2026: Fase 00–09 selesai; Fase 10 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
+> Pelaksanaan 18 Oktober 2026: Fase 00–10 selesai; Fase 11 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
 
 Dokumen tugas untuk AI pengembang. Disusun berdasarkan kode dan PRD yang diperiksa pada **17 Oktober 2026**. Seluruh checklist di bawah merupakan pekerjaan yang perlu dikerjakan atau diverifikasi kembali, bukan klaim implementasi telah selesai.
 
@@ -407,13 +407,13 @@ Urutan utama: **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 0
 
 ### Tugas AI
 
-- [ ] F10-01 Buat/jalankan pengujian browser alur E2E-01 sampai E2E-07 di bawah. Gunakan browser context terpisah agar sesi tidak bercampur.
-- [ ] F10-02 Jalankan pengujian integrasi izin lewat jalur langsung, bukan hanya UI. Pakai token pengguna biasa untuk membaca, menulis, dan mengakses storage.
-- [ ] F10-03 Jalankan uji idempotensi, konkurensi claim, konflik versi, transaksi rollback, kegagalan upload/finalisasi, dan retry notifikasi dengan fault injection terkontrol di lingkungan uji.
-- [ ] F10-04 Cocokkan tiket, pesan, event, dan notifikasi di database dengan hasil yang tampil. Uji logout/login dan restart aplikasi tanpa menghapus data.
-- [ ] F10-05 Jalankan lint, typecheck, test, dan build yang sesuai versi final. Lakukan smoke test pada build produksi lokal/staging; jangan hanya mengandalkan development server.
-- [ ] F10-06 Catat setiap temuan dengan ID, dampak, langkah reproduksi, harapan/aktual, file/perbaikan, bukti, dan hasil retest. Prioritaskan akses terlarang, kehilangan data, dan alur utama yang terputus.
-- [ ] F10-07 Retest bagian yang berubah dan satu alur utama setelah perbaikan lintas modul. Tutup isu hanya jika hasil retest mendukungnya.
+- [x] F10-01 Buat/jalankan pengujian browser alur E2E-01 sampai E2E-07 di bawah. Gunakan browser context terpisah agar sesi tidak bercampur.
+- [x] F10-02 Jalankan pengujian integrasi izin lewat jalur langsung, bukan hanya UI. Pakai token pengguna biasa untuk membaca, menulis, dan mengakses storage.
+- [x] F10-03 Jalankan uji idempotensi, konkurensi claim, konflik versi, transaksi rollback, kegagalan upload/finalisasi, dan retry notifikasi dengan fault injection terkontrol di lingkungan uji.
+- [x] F10-04 Cocokkan tiket, pesan, event, dan notifikasi di database dengan hasil yang tampil. Uji logout/login dan restart aplikasi tanpa menghapus data.
+- [x] F10-05 Jalankan lint, typecheck, test, dan build yang sesuai versi final. Lakukan smoke test pada build produksi lokal/staging; jangan hanya mengandalkan development server.
+- [x] F10-06 Catat setiap temuan dengan ID, dampak, langkah reproduksi, harapan/aktual, file/perbaikan, bukti, dan hasil retest. Prioritaskan akses terlarang, kehilangan data, dan alur utama yang terputus.
+- [x] F10-07 Retest bagian yang berubah dan satu alur utama setelah perbaikan lintas modul. Tutup isu hanya jika hasil retest mendukungnya.
 
 ### Matriks bukti minimum
 

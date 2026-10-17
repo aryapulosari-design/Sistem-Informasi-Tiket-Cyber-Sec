@@ -9,8 +9,10 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test",
-    "check:services": "node scripts/check-services.mjs"
+    "test:e2e": "node scripts/test-e2e.mjs",
+    "check:services": "node scripts/check-services.mjs",
+    "test:database": "node scripts/test-database.mjs",
+    "test:evidence": "node scripts/test-evidence.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.0.2",

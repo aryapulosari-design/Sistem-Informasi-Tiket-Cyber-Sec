@@ -1,0 +1,45 @@
+{
+  "executedAt": "2026-10-17T19:47:22.134Z",
+  "results": [
+    {
+      "name": "test-database",
+      "exitCode": 0,
+      "output": "{\"test\":\"anonymous and active account boundaries\",\"ok\":true}\n{\"test\":\"safe profile trigger and metadata role\",\"ok\":true}\n{\"running\":\"create validation and concurrent idempotency\"}\n{\"test\":\"create validation and concurrent idempotency\",\"ok\":true}\n{\"test\":\"reporter ownership and direct write restrictions\",\"ok\":true}\n{\"test\":\"concurrent claim, owner and version guards\",\"ok\":true}\n{\"test\":\"event failure rolls back ticket mutation\",\"ok\":true}\n{\"test\":\"internal visibility, append-only messages and dedupe\",\"ok\":true}\n{\"test\":\"legal transitions, resolution and retained reopen history\",\"ok\":true}\n{\"test\":\"admin account lifecycle, active session revocation and last admin\",\"ok\":true}\n{\"test\":\"notification recipient isolation and private bucket\",\"ok\":true}\n"
+    },
+    {
+      "name": "test-evidence",
+      "exitCode": 0,
+      "output": "{\"ok\":true,\"checks\":[\"validator RPC denied to regular users\",\"retry and payload conflict\",\"missing upload rejected\",\"event failure rolls back finalization\",\"finalize retry emits once\",\"11 concurrent reservations: 10 allowed, total 50MiB\",\"private bucket\"]}\n"
+    },
+    {
+      "name": "test-queue",
+      "exitCode": 0,
+      "output": "{\"ok\":true,\"checks\":[\"priority ordering\",\"exact totals across pages\",\"status urgency category assignee dates search\",\"literal filter injection\",\"invalid page\",\"RLS reporter scope\"]}\n"
+    },
+    {
+      "name": "test-notifications",
+      "exitCode": 0,
+      "output": "{\"ok\":true,\"checks\":[\"reporter message notifies assignee\",\"replay preserves original targets after reassignment\",\"no internal payload or reporter recipient\",\"read isolation\",\"own mark read\"]}\n"
+    },
+    {
+      "name": "test-login-budget",
+      "exitCode": 0,
+      "output": "{\"ok\":true,\"allowed\":10,\"blocked\":1,\"anonymousDenied\":true,\"windowMinutes\":15}\n"
+    },
+    {
+      "name": "test-mail-budget",
+      "exitCode": 0,
+      "output": "{\"ok\":true,\"allowed\":5,\"blocked\":1,\"windowMinutes\":15,\"anonymousBudgetMutationDenied\":true,\"noEmailSent\":true}\n"
+    },
+    {
+      "name": "check-services",
+      "exitCode": 0,
+      "output": "{\"check\":\"public-config\",\"ok\":true,\"detail\":\"Only presence is reported; no credentials are printed.\"}\n{\"check\":\"admin-config\",\"ok\":true,\"detail\":\"Required for Auth administration.\"}\n{\"check\":\"database-config\",\"ok\":true,\"detail\":\"Complete connection URI required; password alone is insufficient.\"}\n{\"check\":\"supabase-connectivity\",\"ok\":true,\"detail\":\"HTTP 200\"}\n{\"check\":\"invite-only\",\"ok\":true,\"detail\":\"Public signup must be disabled in Supabase Auth before account acceptance.\"}\n{\"check\":\"smtp-config\",\"ok\":true,\"detail\":\"No message is sent by this check.\"}\n{\"check\":\"smtp-connectivity\",\"ok\":true,\"detail\":\"Server authenticated; delivery not yet tested.\"}\n"
+    },
+    {
+      "name": "check-database",
+      "exitCode": 0,
+      "output": "{\"check\":\"database-connectivity\",\"ok\":true,\"version\":\"170011\",\"public_tables\":8}\n"
+    }
+  ]
+}
