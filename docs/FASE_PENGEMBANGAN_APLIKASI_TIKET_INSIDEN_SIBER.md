@@ -1,6 +1,6 @@
 # Fase Pengembangan Aplikasi Tiket Insiden Keamanan Siber Kampus
 
-> Pelaksanaan 18 Oktober 2026: Fase 00?05 selesai; Fase 06 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
+> Pelaksanaan 18 Oktober 2026: Fase 00?06 selesai; Fase 07 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
 
 Dokumen tugas untuk AI pengembang. Disusun berdasarkan kode dan PRD yang diperiksa pada **17 Oktober 2026**. Seluruh checklist di bawah merupakan pekerjaan yang perlu dikerjakan atau diverifikasi kembali, bukan klaim implementasi telah selesai.
 
@@ -312,13 +312,13 @@ Urutan utama: **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 0
 
 ### Tugas AI
 
-- [ ] F06-01 Hubungkan dashboard TI/admin ke query nyata. Urutkan tiket aktif yang belum ditriase, lalu Kritis/Tinggi/Sedang/Rendah, dengan tiket terlama dahulu dalam kelompok yang sama.
-- [ ] F06-02 Hubungkan form pencarian, filter, reset, dan pagination ke URL/query. Validasi parameter; hindari menyusun filter mentah dari input yang tidak dibatasi. Total mengikuti filter yang sama.
-- [ ] F06-03 Implementasikan claim tiket kosong secara atomik. Petugas hanya dapat mengambil untuk dirinya; dua petugas bersamaan menghasilkan satu pemenang dan satu respons konflik.
-- [ ] F06-04 Implementasikan penugasan/pengalihan admin. Target harus petugas aktif; alasan dan nilai sebelum/sesudah dicatat.
-- [ ] F06-05 Terapkan triase dengan urgensi dan alasan. Kategori insiden tidak otomatis menjadi tingkat urgensi. Tampilkan panduan singkat agar Belum Ditentukan tidak dianggap Rendah.
-- [ ] F06-06 Periksa sesi, role, petugas terkini, dan versi tiket di setiap mutasi. Petugas bukan pemilik boleh membaca sesuai kebijakan tetapi tidak mengubah penanganan.
-- [ ] F06-07 Simpan triase/penugasan, event, dan informasi notifikasi dalam transaksi atau outbox yang terdokumentasi. Hindari `Partial<Ticket>` sebagai kontrak input perubahan bebas.
+- [x] F06-01 Hubungkan dashboard TI/admin ke query nyata. Urutkan tiket aktif yang belum ditriase, lalu Kritis/Tinggi/Sedang/Rendah, dengan tiket terlama dahulu dalam kelompok yang sama.
+- [x] F06-02 Hubungkan form pencarian, filter, reset, dan pagination ke URL/query. Validasi parameter; hindari menyusun filter mentah dari input yang tidak dibatasi. Total mengikuti filter yang sama.
+- [x] F06-03 Implementasikan claim tiket kosong secara atomik. Petugas hanya dapat mengambil untuk dirinya; dua petugas bersamaan menghasilkan satu pemenang dan satu respons konflik.
+- [x] F06-04 Implementasikan penugasan/pengalihan admin. Target harus petugas aktif; alasan dan nilai sebelum/sesudah dicatat.
+- [x] F06-05 Terapkan triase dengan urgensi dan alasan. Kategori insiden tidak otomatis menjadi tingkat urgensi. Tampilkan panduan singkat agar Belum Ditentukan tidak dianggap Rendah.
+- [x] F06-06 Periksa sesi, role, petugas terkini, dan versi tiket di setiap mutasi. Petugas bukan pemilik boleh membaca sesuai kebijakan tetapi tidak mengubah penanganan.
+- [x] F06-07 Simpan triase/penugasan, event, dan informasi notifikasi dalam transaksi atau outbox yang terdokumentasi. Hindari `Partial<Ticket>` sebagai kontrak input perubahan bebas.
 
 **Keluaran:** antrean terhubung, pencarian/filter/pagination, claim, triase, assign, dan pengalihan.
 

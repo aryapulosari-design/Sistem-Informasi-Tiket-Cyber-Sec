@@ -10,8 +10,8 @@ Tanggal: 17 Oktober 2026 (Asia/Jakarta). Target A disetujui pengguna: Fase 00–
 | 03 | Selesai | Bootstrap admin aktif; undangan/reset melalui inbox nyata, login dan reuse ditolak; budget login diuji |
 | 04 | Selesai | Create RPC, validasi waktu, pagination, isolasi dan restart teruji |
 | 05 | Selesai | Validasi/decode, reservasi/finalisasi, kuota, privasi dan retry teruji |
-| 06 | Dikerjakan | Antrean berfilter, claim, triase dan assign |
-| 07 | Belum dimulai | Penanganan, penyelesaian, pesan |
+| 06 | Selesai | Antrean/filter/count, claim/triase dan pengalihan admin teruji |
+| 07 | Dikerjakan | Transisi, hasil, pesan dan reopen |
 | 08 | Belum dimulai | Hasil pelapor dan notifikasi |
 | 09 | Belum dimulai | UI dan konfigurasi kampus |
 | 10 | Belum dimulai | Verifikasi integrasi |
@@ -21,4 +21,4 @@ Laporan terperinci berada di `phases/`. Checklist dokumen induk hanya dicentang 
 
 ## Titik lanjut
 
-Fase 03 selesai setelah undangan dan reset pada alias sintetis benar-benar diterima inbox Gmail, dibuka melalui aplikasi, sandi ditetapkan, login berhasil, dan reuse ditolak. Admin awal manusia sudah dibuat aktif; pemilik menetapkan sandinya sendiri. Fase 04 selesai, termasuk restart dan sesi baru. Pengguna mengonfirmasi aktivasi admin dan sandi berhasil dibuat. Fase 05 selesai; lanjut Fase 06.
+Fase 03 selesai setelah undangan dan reset pada alias sintetis benar-benar diterima inbox Gmail, dibuka melalui aplikasi, sandi ditetapkan, login berhasil, dan reuse ditolak. Admin awal manusia sudah dibuat aktif; pemilik menetapkan sandinya sendiri. Fase 04 selesai, termasuk restart dan sesi baru. Pengguna mengonfirmasi aktivasi admin dan sandi berhasil dibuat. Fase 05?06 selesai; lanjut Fase 07.

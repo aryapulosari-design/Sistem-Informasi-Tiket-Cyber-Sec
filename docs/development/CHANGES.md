@@ -55,3 +55,8 @@
 - Gambar awal/susulan privat dengan validasi decode, reservasi/finalisasi dan kuota terkunci.
 - Endpoint baca terautentikasi dan inventaris/cleanup tercatat; tanpa URL publik.
 - 15 unit, integrasi fault/kuota/privasi dan browser lampiran lulus; hydration form diperbaiki.
+
+## 18 Oktober 2026 ? Fase 06
+
+- Antrean terurut, pencarian literal/filter/pagination/count dan statistik konsisten dengan RLS.
+- UI claim, triase dan assign admin memakai versi serta RPC atomik. Browser dan integrasi query lulus.

@@ -2,7 +2,9 @@ import 'server-only';
 import {z} from 'zod';
 import {getServerSupabase} from '@/lib/supabase/server';
 import {AppError} from '@/lib/errors';
-import type {CampusSettings,Ticket,TicketLog} from '@/types';
+import type {CampusSettings,Ticket,TicketLog,Profile} from '@/types';
+import {queueFilter} from '../queue-filter';
+import {localDateTimeToUtc} from '../time';
 
 export const ticketColumns='id,ticket_number,reporter_id,assigned_to,title,category,description,incident_time,incident_time_unknown,status,urgency,version,resolution_type,resolution_summary,duplicate_of,first_response_at,resolved_at,created_at,updated_at';
 export function databaseFailure(error:{code?:string}|null) {
@@ -30,3 +32,15 @@ export async function ownTickets(reporter:string,page:number) {
   databaseFailure(error);return {tickets:data as Ticket[],total:count||0};
 }
 export function pageNumber(value:unknown) {const parsed=z.coerce.number().int().min(1).max(100000).safeParse(value || 1);return parsed.success?parsed.data:1;}
+export async function staffMembers():Promise<Profile[]> {
+  const {data,error}=await (await getServerSupabase()).from('profiles').select('id,full_name,role,is_active').eq('role','tim_it').eq('is_active',true).order('full_name');
+  databaseFailure(error);return data as Profile[];
+}
+export async function searchTickets(filter:z.infer<typeof queueFilter>,own=false):Promise<{tickets:Ticket[];total:number;stats:{total:number;waiting:number;processing:number;critical:number;resolved:number}}> {
+  const tz=(await campusSettings()).timezone;
+  const from=filter.from?localDateTimeToUtc(filter.from+'T00:00',tz):'';
+  const nextDay=filter.to?new Date(Date.parse(filter.to+'T00:00Z')+86400000).toISOString().slice(0,10):'';
+  const to=nextDay?localDateTimeToUtc(nextDay+'T00:00',tz):'';
+  if(from&&to&&from>=to)throw new AppError('VALIDATION','Rentang tanggal tidak valid.');
+  const {data,error}=await (await getServerSupabase()).rpc('search_incidents',{p_filter:{...filter,from,to,own}});databaseFailure(error);return data;
+}
