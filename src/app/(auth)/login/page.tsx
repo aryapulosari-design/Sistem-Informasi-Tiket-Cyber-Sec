@@ -1,15 +1,17 @@
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
-import { DEMO_COOKIE } from '@/lib/supabase/client';
+import { DEMO_COOKIE, isDemoMode } from '@/lib/supabase/client';
 import type { UserRole } from '@/types';
 
-export default async function LoginPage({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
-  const callbackUrl = searchParams?.callbackUrl || '/lapor/dashboard';
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
+  await searchParams;
 
   const handleDemoLogin = async (formData: FormData) => {
     'use server';
+    if (!isDemoMode) throw new Error('Demo login tidak tersedia.');
     const role = formData.get('role') as UserRole;
-    cookies().set(DEMO_COOKIE, role, { path: '/', maxAge: 60 * 60 * 24 * 7 });
+    if (!['pelapor', 'tim_it', 'admin'].includes(role)) throw new Error('Role demo tidak valid.');
+    (await cookies()).set(DEMO_COOKIE, role, { path: '/', maxAge: 60 * 60 * 24 * 7 });
     if (role === 'pelapor') redirect('/lapor/dashboard');
     else if (role === 'tim_it') redirect('/it/dashboard');
     else if (role === 'admin') redirect('/admin/dashboard');
@@ -61,7 +63,7 @@ export default async function LoginPage({ searchParams }: { searchParams: { [key
             <p className="mt-2 text-slate-600">Silakan masuk menggunakan email kampus Anda</p>
           </div>
           
-          <div className="mb-6 grid gap-3">
+          {isDemoMode && <div className="mb-6 grid gap-3">
             <p className="text-xs font-medium text-slate-500">Demo Login (Untuk Presentasi)</p>
             <form action={handleDemoLogin}>
               <input type="hidden" name="role" value="pelapor" />
@@ -84,7 +86,7 @@ export default async function LoginPage({ searchParams }: { searchParams: { [key
                 Masuk sebagai Admin
               </button>
             </form>
-          </div>
+          </div>}
           
           <p className="text-center text-sm text-slate-600">
             Belum punya akun? <a href="#" className="font-medium text-emerald-600">Hubungi administrator</a>

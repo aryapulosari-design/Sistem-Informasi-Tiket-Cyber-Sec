@@ -6,13 +6,13 @@ import { getAllTickets, getDashboardStats } from '@/lib/db/queries';
 import { formatDate } from '@/lib/utils';
 import Link from 'next/link';
 
-export default async function ItDashboard({ searchParams }: { searchParams?: { status?: string; search?: string } }) {
+export default async function ItDashboard({ searchParams }: { searchParams: Promise<{ status?: string; search?: string }> }) {
   const profile = await auth.getProfile();
   if (!profile) redirect('/login');
   if (profile.role !== 'tim_it' && profile.role !== 'admin') redirect('/lapor/dashboard');
 
   const stats = await getDashboardStats();
-  const { tickets } = await getAllTickets({ status: searchParams?.status, search: searchParams?.search });
+  const { tickets } = await getAllTickets({ status: (await searchParams)?.status, search: (await searchParams)?.search });
 
   return (
     <div className="space-y-6">

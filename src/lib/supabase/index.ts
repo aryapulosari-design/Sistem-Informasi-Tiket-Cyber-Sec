@@ -1,2 +1,2 @@
-export { supabase, auth } from './client';
+export { getServerSupabase, auth } from './client';
 export { uploadToSupabase } from './storage';

@@ -8,15 +8,15 @@ import { Button } from '@/components/ui/button';
 import { URGENCIES, STATUSES } from '@/lib/design-system';
 import { cn } from '@/lib/utils';
 
-export default async function ItTicketDetailPage({ params }: { params: { id: string } }) {
+export default async function ItTicketDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const profile = await auth.getProfile();
   if (!profile) redirect('/login');
   if (profile.role !== 'tim_it' && profile.role !== 'admin') redirect('/lapor/dashboard');
 
-  const ticket = await getTicketById(params.id);
+  const ticket = await getTicketById((await params).id);
   if (!ticket) redirect('/it/dashboard');
 
-  const logs = await getTicketLogs(params.id);
+  const logs = await getTicketLogs((await params).id);
   const timItMembers = await getTimItMembers();
 
   const handleUpdateTicket = async (formData: FormData) => {

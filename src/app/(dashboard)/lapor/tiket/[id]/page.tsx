@@ -6,15 +6,15 @@ import { getTicketById, getTicketLogs, createTicketLog, updateTicket } from '@/l
 import { formatDate } from '@/lib/utils';
 import Link from 'next/link';
 
-export default async function TicketDetailPage({ params }: { params: { id: string } }) {
+export default async function TicketDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const profile = await auth.getProfile();
   if (!profile) redirect('/login');
 
-  const ticket = await getTicketById(params.id);
+  const ticket = await getTicketById((await params).id);
   if (!ticket) redirect('/lapor/dashboard');
   if (ticket.reporter_id !== profile.id) redirect('/lapor/dashboard');
 
-  const logs = await getTicketLogs(params.id);
+  const logs = await getTicketLogs((await params).id);
 
   const handleAddNote = async (formData: FormData): Promise<void> => {
     'use server';

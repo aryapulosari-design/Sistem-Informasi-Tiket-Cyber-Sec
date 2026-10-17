@@ -3,14 +3,14 @@
 //  - Supabase mode (real backend) when .env.local is configured
 //  - Demo mode (in-memory seed data) when Supabase is not configured
 
-import { supabase, isDemoMode } from '../supabase/client';
+import { getServerSupabase, isDemoMode } from '../supabase/client';
 import * as demo from '../demo/store';
 import type { Profile, Ticket, TicketLog } from '../../types';
 
 export async function getProfileByUserId(userId: string): Promise<Profile | null> {
   if (isDemoMode) return demo.findProfileById(userId);
 
-  const { data, error } = await supabase
+  const { data, error } = await (await getServerSupabase())
     .from('profiles')
     .select('*')
     .eq('id', userId)
@@ -21,14 +21,14 @@ export async function getProfileByUserId(userId: string): Promise<Profile | null
 export async function getTimItMembers(): Promise<Profile[]> {
   if (isDemoMode) return demo.listTimItMembers();
 
-  const { data, error } = await supabase.from('profiles').select('*').eq('role', 'tim_it');
+  const { data, error } = await (await getServerSupabase()).from('profiles').select('*').eq('role', 'tim_it');
   return error ? [] : (data as Profile[]);
 }
 
 export async function createTicket(data: demo.DemoNewTicket): Promise<Ticket> {
   if (isDemoMode) return demo.insertTicket(data);
 
-  const { data: ticket, error } = await supabase
+  const { data: ticket, error } = await (await getServerSupabase())
     .from('tickets')
     .insert([data])
     .select()
@@ -40,7 +40,7 @@ export async function createTicket(data: demo.DemoNewTicket): Promise<Ticket> {
 export async function getTicketById(ticketId: string): Promise<Ticket | null> {
   if (isDemoMode) return demo.findTicketById(ticketId);
 
-  const { data, error } = await supabase
+  const { data, error } = await (await getServerSupabase())
     .from('tickets')
     .select(
       `
@@ -62,7 +62,7 @@ export async function getTicketsByReporter(
     return { tickets, total: tickets.length };
   }
 
-  const { data, error } = await supabase
+  const { data, error } = await (await getServerSupabase())
     .from('tickets')
     .select('*, reporter:reporter_id (*)')
     .eq('reporter_id', reporterId)
@@ -81,7 +81,7 @@ export async function getAllTickets(filter?: {
     return { tickets, total: tickets.length };
   }
 
-  let query = supabase
+  let query = (await getServerSupabase())
     .from('tickets')
     .select(
       `
@@ -109,7 +109,7 @@ export async function updateTicket(ticketId: string, updates: Partial<Ticket>): 
     return updated;
   }
 
-  const { data, error } = await supabase
+  const { data, error } = await (await getServerSupabase())
     .from('tickets')
     .update(updates)
     .eq('id', ticketId)
@@ -122,7 +122,7 @@ export async function updateTicket(ticketId: string, updates: Partial<Ticket>): 
 export async function createTicketLog(data: demo.DemoNewLog): Promise<TicketLog> {
   if (isDemoMode) return demo.insertLog(data);
 
-  const { data: log, error } = await supabase
+  const { data: log, error } = await (await getServerSupabase())
     .from('ticket_logs')
     .insert([data])
     .select('*, changed_by_profile:changed_by (*)')
@@ -134,7 +134,7 @@ export async function createTicketLog(data: demo.DemoNewLog): Promise<TicketLog>
 export async function getTicketLogs(ticketId: string): Promise<TicketLog[]> {
   if (isDemoMode) return demo.listLogs(ticketId);
 
-  const { data, error } = await supabase
+  const { data, error } = await (await getServerSupabase())
     .from('ticket_logs')
     .select('*, changed_by_profile:changed_by (*)')
     .eq('ticket_id', ticketId)
@@ -145,7 +145,7 @@ export async function getTicketLogs(ticketId: string): Promise<TicketLog[]> {
 export async function getUnreadNotificationCount(userId: string): Promise<number> {
   if (isDemoMode) return demo.countUnreadNotifications(userId);
 
-  const { count, error } = await supabase
+  const { count, error } = await (await getServerSupabase())
     .from('notifications')
     .select('*', { count: 'exact', head: true })
     .eq('user_id', userId)
@@ -161,21 +161,21 @@ export async function getDashboardStats(): Promise<{
 }> {
   if (isDemoMode) return demo.computeStats();
 
-  const { count: total } = await supabase
+  const { count: total } = await (await getServerSupabase())
     .from('tickets')
     .select('*', { count: 'exact', head: true });
 
-  const { count: waiting } = await supabase
+  const { count: waiting } = await (await getServerSupabase())
     .from('tickets')
     .select('*', { count: 'exact', head: true })
     .eq('status', 'Diterima');
 
-  const { count: processing } = await supabase
+  const { count: processing } = await (await getServerSupabase())
     .from('tickets')
     .select('*', { count: 'exact', head: true })
     .eq('status', 'Diproses');
 
-  const { count: critical } = await supabase
+  const { count: critical } = await (await getServerSupabase())
     .from('tickets')
     .select('*', { count: 'exact', head: true })
     .eq('urgency', 'Kritis')

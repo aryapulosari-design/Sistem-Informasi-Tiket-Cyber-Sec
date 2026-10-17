@@ -7,3 +7,11 @@
 - Mempertahankan dokumen pengguna yang belum dilacak Git dan file environment lokal.
 - Memverifikasi endpoint settings Supabase development HTTP 200 tanpa mencetak key/token.
 - Belum ada fitur baru yang dinyatakan lulus.
+
+## 17 Oktober 2026 — Fase 01
+
+- Next 16.4.2, supabase-js 2.118.0 dan SSR 0.12.7; client cookie per request, browser dan admin terpisah.
+- Mode default real; konfigurasi hilang menimbulkan error dan produksi menolak demo/cookie demo.
+- Adaptasi async cookies/params/searchParams, proxy refresh, flat ESLint dan font sistem tanpa fetch build.
+- Kontrak validasi Zod, error aman, Vitest/Playwright serta preflight Auth/SMTP.
+- Lockfile install, lint, typecheck, 7 unit, production build dan smoke Chromium lulus. Belum ada klaim E2E akun/tiket.

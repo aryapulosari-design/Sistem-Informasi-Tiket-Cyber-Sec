@@ -5,8 +5,8 @@ Tanggal: 17 Oktober 2026 (Asia/Jakarta). Target A disetujui pengguna: Fase 00–
 | Fase | Status | Catatan |
 | --- | --- | --- |
 | 00 | Selesai | Audit dan hasil awal terverifikasi; build awal gagal unduhan font |
-| 01 | Dikerjakan | Mode eksplisit, pembaruan stack, pemisahan client dan alat uji |
-| 02 | Belum dimulai | Memerlukan koneksi PostgreSQL development |
+| 01 | Selesai | Lockfile install, lint/typecheck, 7 unit, build dan 1 smoke browser lulus |
+| 02 | Dikerjakan | DATABASE_URL terdeteksi; pemeriksaan koneksi dan migrasi aman |
 | 03 | Belum dimulai | Memerlukan akses admin Auth dan pengiriman email |
 | 04 | Belum dimulai | Pembuatan tiket persisten |
 | 05 | Belum dimulai | Lampiran privat |

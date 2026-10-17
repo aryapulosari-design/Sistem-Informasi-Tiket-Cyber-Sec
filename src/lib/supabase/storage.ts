@@ -1,4 +1,4 @@
-import { supabase, isDemoMode } from './client';
+import { getServerSupabase, isDemoMode } from './client';
 
 const PLACEHOLDER_DATA_URL = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
@@ -30,13 +30,13 @@ export async function uploadToSupabase(file: File): Promise<string> {
   const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
   const filePath = `evidence/${fileName}`;
 
-  const { error } = await supabase.storage
+  const { error } = await (await getServerSupabase()).storage
     .from('evidence')
     .upload(filePath, file, { contentType: file.type });
 
   if (error) throw error;
 
-  const { data: urlData } = supabase.storage.from('evidence').getPublicUrl(filePath);
+  const { data: urlData } = (await getServerSupabase()).storage.from('evidence').getPublicUrl(filePath);
 
   return urlData.publicUrl;
 }
