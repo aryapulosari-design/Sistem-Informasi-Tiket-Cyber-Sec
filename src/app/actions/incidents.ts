@@ -6,10 +6,14 @@ import {localDateTimeToUtc} from '@/lib/time';
 import {campusSettings,databaseFailure} from '@/lib/db/incidents';
 import {getServerSupabase} from '@/lib/supabase/server';
 import {AppError,publicError,type ActionResult} from '@/lib/errors';
+import {validateEvidence} from '@/lib/image-validation';
+import {saveEvidence} from '@/lib/supabase/storage';
 
 export async function createIncidentAction(form:FormData):Promise<ActionResult> {
   try {
-    await requireActor();
+    const actor=await requireActor();
+    const evidence=form.get('evidence');
+    if(evidence instanceof File && evidence.size>0)await validateEvidence(evidence);
     const unknown=form.get('incident_time_unknown')==='on';
     let time:string|null=null;
     if(!unknown) {
@@ -21,6 +25,7 @@ export async function createIncidentAction(form:FormData):Promise<ActionResult> 
     const {data,error}=await (await getServerSupabase()).rpc('create_incident',{p_input:input.data});
     databaseFailure(error);
     revalidatePath('/lapor/dashboard');
+    if(evidence instanceof File && evidence.size>0)await saveEvidence(actor.id,data.id,input.data.request_key,evidence);
     return {ok:true,message:`Laporan ${data.ticket_number} tersimpan.`,redirectTo:`/lapor/tiket/${data.id}`};
   }catch(error){return publicError(error);}
 }

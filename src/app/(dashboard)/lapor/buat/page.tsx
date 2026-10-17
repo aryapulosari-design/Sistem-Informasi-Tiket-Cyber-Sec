@@ -22,6 +22,9 @@ export default async function CreateTicketPage() {
         <label className="flex items-center gap-2"><input type="checkbox" name="incident_time_unknown"/>Tidak diketahui</label>
         <label className="block" htmlFor="description">Deskripsi kejadian (20?5.000 karakter)</label>
         <textarea className="w-full rounded border p-3" id="description" name="description" required minLength={20} maxLength={5000} rows={6}/>
+        <label className="block" htmlFor="evidence">Lampiran screenshot (opsional)</label>
+        <input className="block max-w-full" id="evidence" name="evidence" type="file" accept=".jpg,.jpeg,.png,.webp"/>
+        <p className="text-sm text-slate-600">Gambar statis maksimal 5 MiB / 25 megapiksel. Jika unggah gagal setelah tiket tersimpan, ulangi dengan isian dan gambar yang sama.</p>
       </ActionForm>
     </div>
   </div>;

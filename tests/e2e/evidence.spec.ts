@@ -1,0 +1,30 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {createClient} from '@supabase/supabase-js';
+import sharp from 'sharp';
+const require=createRequire(process.cwd()+'/package.json');require('@next/env').loadEnvConfig(process.cwd());
+test.use({trace:'off',video:'off'});
+const f=JSON.parse(readFileSync('.test-secrets/fixtures.json','utf8'));
+test('initial and follow-up images are private through app and direct storage',async({page,browser,baseURL})=>{
+ test.setTimeout(180000);
+ const bytes=await sharp({create:{width:320,height:180,channels:3,background:'#16a085'}}).png().toBuffer();
+ await page.goto('/login');await page.getByLabel('Email',{exact:true}).fill(f.accounts.pelaporA.email);await page.getByLabel('Sandi',{exact:true}).fill(f.accounts.pelaporA.password);await page.getByRole('button',{name:'Masuk',exact:true}).click();await expect(page).toHaveURL(/lapor\/dashboard$/);
+ await page.goto('/lapor/buat');await page.getByLabel('Judul laporan').fill('Dugaan phishing email akun sintetis');await page.getByLabel('Kategori insiden').selectOption('Phishing / Penipuan');await page.getByLabel('Tidak diketahui').check();await page.getByLabel('Deskripsi kejadian').fill('Data sintetis untuk demo alur inti. Tidak memuat insiden atau informasi pribadi nyata.');
+ await page.getByLabel('Lampiran screenshot').setInputFiles({name:'bukti.png',mimeType:'image/png',buffer:bytes});
+ await page.getByRole('button',{name:'Kirim Laporan'}).click();await expect(page).toHaveURL(/lapor\/tiket\/[a-f0-9-]+$/);
+ const id=page.url().split('/').at(-1)!;const number=await page.getByTestId('ticket-number').innerText();
+ await expect(page.getByRole('link',{name:/Buka bukti 1/})).toBeVisible();
+ // Spoofed type is rejected by server validation and does not add metadata.
+ await page.getByLabel('Lampiran gambar susulan').setInputFiles({name:'palsu.png',mimeType:'image/png',buffer:Buffer.from('<svg onload=alert(1) />')});await page.getByRole('button',{name:'Unggah bukti'}).click();await expect(page.getByRole('alert').filter({hasText:'isi gambar harus sesuai'})).toBeVisible();
+ await page.getByLabel('Lampiran gambar susulan').setInputFiles({name:'susulan.png',mimeType:'image/png',buffer:bytes});await page.getByRole('button',{name:'Unggah bukti'}).click();await expect(page.getByRole('status')).toContainText('Lampiran privat berhasil');await expect(page.getByRole('link',{name:/Buka bukti 2/})).toBeVisible();
+ const link=await page.getByRole('link',{name:/Buka bukti 1/}).getAttribute('href');const response=await page.request.get(link!);expect(response.status()).toBe(200);expect(response.headers()['cache-control']).toContain('no-store');expect(response.headers()['content-type']).toBe('image/png');
+ const owner=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,{auth:{persistSession:false}});await owner.auth.signInWithPassword(f.accounts.pelaporA);
+ const attachments=await owner.from('ticket_attachments').select('id,storage_path').eq('ticket_id',id);expect(attachments.error).toBeNull();expect(attachments.data).toHaveLength(2);
+ expect((await owner.storage.from('evidence').download(attachments.data![0].storage_path)).error).toBeNull();
+ expect((await owner.storage.from('evidence').upload(id+'/unvalidated.png',bytes,{contentType:'image/png'})).error).not.toBeNull();
+ const other=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,{auth:{persistSession:false}});await other.auth.signInWithPassword(f.accounts.pelaporB);expect((await other.storage.from('evidence').download(attachments.data![0].storage_path)).error).not.toBeNull();expect((await other.from('ticket_attachments').select('id').eq('ticket_id',id)).data).toHaveLength(0);
+ const context=await browser.newContext({baseURL});try {expect((await context.request.get(link!)).status()).toBe(403);const publicUrl=owner.storage.from('evidence').getPublicUrl(attachments.data![0].storage_path).data.publicUrl;expect((await context.request.get(publicUrl)).ok()).toBe(false);}finally{await context.close();}
+ mkdirSync('docs/evidence/fase-05',{recursive:true});await page.screenshot({path:'docs/evidence/fase-05/private-evidence.png',fullPage:true});
+ writeFileSync('.test-secrets/core-ticket.json',JSON.stringify({id,number,title:'Dugaan phishing email akun sintetis',attachmentId:attachments.data![0].id,storagePath:attachments.data![0].storage_path}));
+});

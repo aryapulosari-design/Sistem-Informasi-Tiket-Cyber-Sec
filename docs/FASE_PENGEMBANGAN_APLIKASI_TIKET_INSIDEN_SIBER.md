@@ -1,6 +1,6 @@
 # Fase Pengembangan Aplikasi Tiket Insiden Keamanan Siber Kampus
 
-> Pelaksanaan 17 Oktober 2026: Fase 00?04 selesai; Fase 05 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
+> Pelaksanaan 18 Oktober 2026: Fase 00?05 selesai; Fase 06 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
 
 Dokumen tugas untuk AI pengembang. Disusun berdasarkan kode dan PRD yang diperiksa pada **17 Oktober 2026**. Seluruh checklist di bawah merupakan pekerjaan yang perlu dikerjakan atau diverifikasi kembali, bukan klaim implementasi telah selesai.
 
@@ -287,12 +287,12 @@ Urutan utama: **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 0
 
 ### Tugas AI
 
-- [ ] F05-01 Buat/perbaiki bucket menjadi privat. Jika ada file lama, inventarisasi akses dan kebutuhan migrasinya; jangan menghapus file pengguna atau menganggap `ON CONFLICT DO NOTHING` sudah mengubah bucket publik menjadi privat.
-- [ ] F05-02 Validasi file di server: JPEG/PNG/WebP, maksimal 5 MiB, signature serta decode sesuai tipe, dan maksimal 25 megapiksel. Tolak SVG, PDF, arsip, executable, file rusak, dan nama/ekstensi yang menyesatkan.
-- [ ] F05-03 Buat path acak oleh server dan simpan metadata, bukan URL publik atau signed URL permanen. Batasi unggahan ke tiket yang berhak diakses; batas tiket adalah 10 lampiran aktif dan total 50 MiB sesuai PRD.
-- [ ] F05-04 Integrasikan satu lampiran pada pengiriman awal dan lampiran susulan. Pilih urutan upload/finalisasi yang jelas; gunakan status pending/finalized atau mekanisme setara.
-- [ ] F05-05 Tangani kegagalan lintas Storage/database: file tanpa metadata ditandai untuk pembersihan; kegagalan lampiran tidak boleh disembunyikan. Retry finalisasi tidak membuat tiket/lampiran ganda.
-- [ ] F05-06 Sajikan lampiran melalui endpoint terautentikasi atau signed URL pendek setelah otorisasi tiket. Jika memakai signed URL, gunakan masa berlaku maksimal 60 detik sesuai PRD dan dokumentasikan bahwa tautan dapat dipakai pemegangnya sampai kedaluwarsa.
+- [x] F05-01 Buat/perbaiki bucket menjadi privat. Jika ada file lama, inventarisasi akses dan kebutuhan migrasinya; jangan menghapus file pengguna atau menganggap `ON CONFLICT DO NOTHING` sudah mengubah bucket publik menjadi privat.
+- [x] F05-02 Validasi file di server: JPEG/PNG/WebP, maksimal 5 MiB, signature serta decode sesuai tipe, dan maksimal 25 megapiksel. Tolak SVG, PDF, arsip, executable, file rusak, dan nama/ekstensi yang menyesatkan.
+- [x] F05-03 Buat path acak oleh server dan simpan metadata, bukan URL publik atau signed URL permanen. Batasi unggahan ke tiket yang berhak diakses; batas tiket adalah 10 lampiran aktif dan total 50 MiB sesuai PRD.
+- [x] F05-04 Integrasikan satu lampiran pada pengiriman awal dan lampiran susulan. Pilih urutan upload/finalisasi yang jelas; gunakan status pending/finalized atau mekanisme setara.
+- [x] F05-05 Tangani kegagalan lintas Storage/database: file tanpa metadata ditandai untuk pembersihan; kegagalan lampiran tidak boleh disembunyikan. Retry finalisasi tidak membuat tiket/lampiran ganda.
+- [x] F05-06 Sajikan lampiran melalui endpoint terautentikasi atau signed URL pendek setelah otorisasi tiket. Jika memakai signed URL, gunakan masa berlaku maksimal 60 detik sesuai PRD dan dokumentasikan bahwa tautan dapat dipakai pemegangnya sampai kedaluwarsa.
 
 **Keluaran:** upload aman, metadata, penampil bukti terotorisasi, dan penanganan objek yatim.
 

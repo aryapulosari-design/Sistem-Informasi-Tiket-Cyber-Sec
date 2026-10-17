@@ -20,3 +20,13 @@ Nomor, pemilik dan log dipertahankan. Notes lama disalin menjadi pesan append-on
 ## Pemulihan
 
 Migrasi gagal: rollback transaksi, perbaiki file yang belum pernah di-commit ke ledger lalu jalankan ulang. Migrasi sudah committed: jangan edit checksum atau hapus ledger; buat migrasi perbaikan maju. Restore database/objek produksi tetap gap rilis tersendiri, tidak dibuktikan oleh rollback SQL pengujian.
+
+## Lampiran privat ? Fase 05
+
+- Validasi server memakai sharp 0.35.5: signature, ekstensi/MIME, decode penuh, gambar statis <=25 juta piksel dan <=5 MiB. Re-encode membuang metadata dan payload tambahan. Dokumentasi primer: https://sharp.pixelplumbing.com/api-input/ .
+- Server memverifikasi pengguna aktif, lalu validator terbatas menggunakan service role untuk reserve_evidence/finalize_evidence dan Storage.upload. Ini satu pengecualian terukur dari query pengguna: diperlukan agar client tidak dapat melewati validasi isi. Database memeriksa ulang profil/penugasan dan kuota di bawah row lock. Role admin tidak dipakai untuk query daftar/detail/download pengguna.
+- Reservasi metadata pending dibuat sebelum upload; path acak dibuat database. Retry dengan uploader/key/digest sama mengembalikan metadata yang sama; isi berbeda konflik. Finalisasi memeriksa keberadaan, ukuran/MIME objek, lalu state dan event dalam satu transaksi. Objek yang belum final tidak dapat diunduh pengguna melalui Storage.
+- Pembacaan memakai /api/evidence/UUID, sesi per request, RLS dan Storage.download dengan token pengguna. Cache private no-store, nosniff, CSP sandbox. Tidak membuat signed URL; tidak ada periode akses 60 detik setelah pencabutan sesi. Akses diperiksa pada setiap request; berkas yang sudah diunduh tetap berada pada penerima.
+- Batas reservasi pending+finalized: 10 gambar, 50 MiB per tiket; setiap gambar <=5 MiB. Lampiran pada tahap inti selalu publik untuk pihak yang berhak melihat tiket; lampiran internal per pesan belum disediakan.
+- node scripts/cleanup-evidence.mjs menginventarisasi tanpa mutasi; --apply memindahkan pending berumur >1 jam ke cleanup, menghapus objek tercatat tersebut, lalu metadata cleanup. Gagal delete tetap tercatat untuk retry. Objek tanpa metadata hanya dilaporkan; jangan menghapus berkas lama pengguna secara otomatis. Jalankan terjadwal oleh operator sebelum pilot; belum ada scheduler deployment pada target lokal.
+- Inventaris awal: metadata 0, objek tanpa metadata 0. Tidak ada berkas lama yang dimigrasi/dihapus.

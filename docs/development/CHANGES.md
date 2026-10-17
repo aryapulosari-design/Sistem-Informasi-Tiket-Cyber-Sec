@@ -49,3 +49,9 @@
 - Create RPC terotorisasi mengganti direct writes; UTC menurut zona kampus, validasi, error dan idempotensi.
 - Daftar/detail pemilik dengan total exact serta pagination; tidak menelan error sebagai nol.
 - Create UI, isolasi, login ulang dan restart lulus; 10 integrasi database, 13 unit, lint/typecheck/build lulus.
+
+## 18 Oktober 2026 ? Fase 05
+
+- Gambar awal/susulan privat dengan validasi decode, reservasi/finalisasi dan kuota terkunci.
+- Endpoint baca terautentikasi dan inventaris/cleanup tercatat; tanpa URL publik.
+- 15 unit, integrasi fault/kuota/privasi dan browser lampiran lulus; hydration form diperbaiki.
