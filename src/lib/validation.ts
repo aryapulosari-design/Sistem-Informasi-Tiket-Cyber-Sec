@@ -7,8 +7,9 @@ export const categories = [
   'Phishing / Penipuan', 'Akun Diretas / Akses Ilegal', 'Malware / Virus',
   'Website Error / Defaced', 'Kebocoran Data', 'Lainnya',
 ] as const;
+export const emailInput=z.string().trim().toLowerCase().pipe(z.email());
 export const loginInput = z.object({
-  email: z.email().trim().toLowerCase(),
+  email: emailInput,
   password: z.string().min(1).max(256),
 }).strict();
 export const ticketInput = z.object({

@@ -1,6 +1,6 @@
 # Matriks uji
 
-Tanggal baseline: 17 Oktober 2026. Semua skenario di bawah **Belum diuji** sampai laporan bukti menyatakan sebaliknya. Kredensial fixture hanya konfigurasi privat.
+Tanggal baseline: 17 Oktober 2026. Skenario alur tiket di bawah tetap **Belum diuji end-to-end** sampai laporan bukti menyatakan sebaliknya. Kontrak database terkait sudah diuji pada Fase 02; itu tidak menggantikan E2E UI. AUTH-01 sebagian terbukti pada Fase 03 melalui token langsung, tetapi pengiriman/penerimaan email masih terhambat. Kredensial fixture hanya konfigurasi privat.
 
 Identitas: pelapor A/B, tim TI A/B, admin, akun nonaktif, anonim. Browser context dan token masing-masing terpisah; service role hanya untuk setup fixture.
 

@@ -1,5 +1,5 @@
 // In-memory demo data store.
-// Used automatically when Supabase env vars are not configured (Demo Mode).
+// Used only when APP_MODE=demo is explicitly selected in development.
 // State lives on globalThis so every route bundle shares one instance
 // within the same Node.js server process.
 

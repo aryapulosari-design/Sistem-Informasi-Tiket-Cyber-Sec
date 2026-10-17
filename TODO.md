@@ -1,5 +1,7 @@
 # TODO / Changelog
 
+> Catatan historis implementasi/demo awal. Status backend nyata saat ini mengikuti [docs/development/STATUS.md](docs/development/STATUS.md); panduan mode dan setup telah diperbarui di README. Centang historis di bawah tidak menggantikan bukti pengujian per fase.
+
 Dokumen ini mencatat seluruh perubahan dan pekerjaan pada proyek
 UIN-CSIRT Ticketing System.
 

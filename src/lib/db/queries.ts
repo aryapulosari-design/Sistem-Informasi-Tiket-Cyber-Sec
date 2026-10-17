@@ -1,7 +1,7 @@
 // Database queries for UIN-CSIRT Ticketing System.
-// Every function transparently supports two modes:
-//  - Supabase mode (real backend) when .env.local is configured
-//  - Demo mode (in-memory seed data) when Supabase is not configured
+// Mode is explicit: real by default, in-memory only for APP_MODE=demo.
+// Real queries use a request-scoped cookie client. Legacy mutations below are
+// being migrated to validated RPCs in phases 04–08; direct writes are denied by grants.
 
 import { getServerSupabase, isDemoMode } from '../supabase/client';
 import * as demo from '../demo/store';

@@ -1,4 +1,4 @@
-export type ActionResult = { ok: boolean; message: string; fields?: Record<string, string> };
+export type ActionResult = { ok: boolean; message: string; fields?: Record<string, string>; redirectTo?: string };
 export class AppError extends Error {
   constructor(public code: 'VALIDATION' | 'FORBIDDEN' | 'CONFLICT' | 'SERVICE', message: string) { super(message); }
 }

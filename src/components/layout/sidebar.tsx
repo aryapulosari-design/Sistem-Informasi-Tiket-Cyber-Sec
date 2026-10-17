@@ -19,6 +19,7 @@ const sidebarItems = {
     { name: 'Dashboard', icon: LayoutDashboard, href: '/admin/dashboard' },
     { name: 'Statistik', icon: BarChart3, href: '/admin/statistik' },
     { name: 'Audit Log', icon: Clock, href: '/admin/audit-log' },
+    { name: 'Pengguna', icon: FileText, href: '/admin/pengguna' },
   ]
 };
 

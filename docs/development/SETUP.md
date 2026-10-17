@@ -13,6 +13,8 @@ Target: akun dan database nyata untuk demo dengan data sintetis. Fase yang belum
 9. `npm.cmd run dev` untuk development. `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd test`, `npm.cmd run build` untuk verifikasi. `npm.cmd start` untuk smoke test produksi lokal. Build tidak mengunduh font eksternal.
 10. Browser E2E: `npx.cmd playwright install chromium`, jalankan aplikasi real, lalu `npm.cmd run test:e2e`. Bukti skenario akun/database tambahan dibuat setelah fase terkait selesai.
 
-Migrasi/fixture/bootstrap akan ditambahkan di Fase 02–03. Jangan menjalankan schema.sql lama sebagai pengganti migrasi aman; file tersebut memiliki policy awal yang perlu diperbaiki.
+Migrasi/fixture/bootstrap tersedia pada Fase 02–03. Jangan menjalankan schema.sql lama sebagai pengganti runner migrasi aman; file tersebut merupakan referensi historis dengan policy awal.
+
+Migrasi/fixture kini tersedia: ikuti DATABASE-OPERATIONS.md. Bootstrap: `node scripts/bootstrap-admin.mjs --email alamat-admin` atau isi ADMIN_EMAIL/ADMIN_NAME. Jalankan setelah SMTP siap. Gmail memerlukan App Password yang valid dari akun EMAIL_USER; bentuk 16 huruf dengan spasi presentasi dinormalkan saat dibaca. Aktifkan pengamanan akun Google sesuai syarat penyedianya dan simpan sandi hanya di environment privat. Pendaftaran publik harus dinonaktifkan di Supabase Auth; mematikan tombol daftar pada UI tidak membatasi API Auth.
 
 Error service tidak boleh diubah menjadi data demo/kosong. Log hanya tipe error dan ID korelasi; jangan menyalin error mentah SMTP/Auth yang dapat memuat payload sensitif.

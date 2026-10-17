@@ -1,3 +1,4 @@
+import { requireActor } from '@/lib/authorization';
 import { redirect } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -21,6 +22,7 @@ export default async function ItTicketDetailPage({ params }: { params: Promise<{
 
   const handleUpdateTicket = async (formData: FormData) => {
     'use server';
+    const profile = await requireActor();
     
     const urgency = formData.get('urgency') as string;
     const assignedTo = formData.get('assigned_to') as string;

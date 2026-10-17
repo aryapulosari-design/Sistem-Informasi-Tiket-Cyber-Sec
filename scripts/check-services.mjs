@@ -1,5 +1,6 @@
 import nextEnv from '@next/env';
 import nodemailer from 'nodemailer';
+import { smtpOptions } from '../src/lib/mail-config.mjs';
 nextEnv.loadEnvConfig(process.cwd());
 const env = process.env;
 let failed = false;
@@ -24,12 +25,9 @@ if (env.NEXT_PUBLIC_SUPABASE_URL && key) {
 const mailReady = ['EMAIL_HOST', 'EMAIL_PORT', 'EMAIL_USER', 'EMAIL_PASS', 'EMAIL_FROM'].every(name => !!env[name]);
 report('smtp-config', mailReady, 'No message is sent by this check.');
 if (mailReady) {
-  const transport = nodemailer.createTransport({
-    host: env.EMAIL_HOST, port: Number(env.EMAIL_PORT), secure: Number(env.EMAIL_PORT) === 465,
-    auth: { user: env.EMAIL_USER, pass: env.EMAIL_PASS }, connectionTimeout: 15000, greetingTimeout: 15000, socketTimeout: 15000,
-  });
+  const transport = nodemailer.createTransport(smtpOptions(env));
   try { await transport.verify(); report('smtp-connectivity', true, 'Server authenticated; delivery not yet tested.'); }
-  catch (error) { report('smtp-connectivity', false, error.code || error.name); }
+  catch (error) { report('smtp-connectivity', false, `${error.code || error.name}${error.responseCode ? ` SMTP ${error.responseCode}` : ''}`); }
   finally { transport.close(); }
 }
 process.exitCode = failed ? 1 : 0;

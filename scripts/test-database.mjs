@@ -34,7 +34,7 @@ try {
   pass(current);
 
   current='safe profile trigger and metadata role';
-  const created=await admin.auth.admin.createUser({email:`qa-role-probe-${randomBytes(5).toString('hex')}@example.invalid`,password:randomBytes(24).toString('base64url'),email_confirm:true,user_metadata:{role:'admin',full_name:'QA Role Probe'}});
+  const created=await admin.auth.admin.createUser({email:`qa-role-probe-${randomBytes(5).toString('hex')}@example.invalid`,password:randomBytes(24).toString('base64url'),email_confirm:true,user_metadata:{role:'admin',full_name:'QA Role Probe'},app_metadata:{csirt_provisioned:true}});
   assert.equal(created.error,null); probe=created.data.user.id;
   assert.equal((await db.query('select role from public.profiles where id=$1',[probe])).rows[0].role,'pelapor');
   ok(await clients.pelaporA.auth.updateUser({data:{role:'admin'}}));

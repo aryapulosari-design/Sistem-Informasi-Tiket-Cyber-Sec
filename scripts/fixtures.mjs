@@ -19,7 +19,7 @@ try {
       const email = `qa-${name.toLowerCase()}-${randomBytes(5).toString('hex')}@example.invalid`;
       const password = randomBytes(24).toString('base64url');
       const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true,
-        user_metadata: { full_name: `QA ${name}`, role: 'admin' },
+        user_metadata: { full_name: `QA ${name}`, role: 'admin' }, app_metadata:{csirt_provisioned:true},
       });
       if (error || !data.user) throw Object.assign(new Error('Auth fixture creation failed'), { code: error?.code || 'AUTH_FIXTURE_FAILED' });
       stored.accounts[name] = { id: data.user.id, email, password };

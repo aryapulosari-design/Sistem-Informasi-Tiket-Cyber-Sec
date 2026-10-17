@@ -1,110 +1,66 @@
 # UIN-CSIRT Ticketing System
 
-Sistem Tiket Insiden Keamanan Siber Kampus (UIN Malang)
+Sistem Tiket Insiden Keamanan Siber - UIN Maulana Malik Ibrahim.
 
-## Status: BERJALAN ✅
+## Status pengembangan
 
-Aplikasi sudah berjalan di **http://localhost:3000** dan bisa langsung didemokan
-menggunakan tombol **Demo Login** di halaman login (mode demo dengan data contoh —
-tidak memerlukan konfigurasi Supabase untuk mencoba seluruh fitur).
+Hasil terverifikasi dicatat di [STATUS.md](docs/development/STATUS.md), laporan tiap fase, dan [bukti pengujian](docs/evidence/). Fase 00-02 selesai; Fase 03 sebagian karena konfigurasi email dan pendaftaran publik masih memerlukan perbaikan. Alur tiket pada UI dilanjutkan setelah prasyarat fase akun terpenuhi.
 
-## Cara Menjalankan
+## Menjalankan
 
-Double-click file **`start.bat`** di folder ini, atau lewat terminal:
+Gunakan Node 24 LTS, isi konfigurasi privat dari `.env.local.example`, lalu jalankan dari direktori repository:
 
-```bash
-cd C:\Users\Arya\uin-csirt-ticketing
-npm install      # sekali saja
-npm run dev
+```powershell
+npm.cmd ci
+npm.cmd run dev
 ```
 
-Lalu buka **http://localhost:3000** di browser.
+Buka http://localhost:3000. Panduan lengkap: [SETUP.md](docs/development/SETUP.md). Launcher `start.bat` menjalankan development server setelah dependensi dan konfigurasi siap.
 
-### Login Demo (Mode Presentasi)
+## Mode operasi
 
-| Tombol | Peran | Masuk ke |
-|--------|-------|----------|
-| Masuk sebagai Pelapor | pelapor | /lapor/dashboard |
-| Masuk sebagai Tim IT | tim_it | /it/dashboard |
-| Masuk sebagai Admin | admin | /admin/dashboard |
+- `APP_MODE=real` adalah default. URL dan publishable/anon key wajib tersedia; konfigurasi hilang menimbulkan error.
+- `APP_MODE=demo` hanya untuk development dengan data memori sintetis. Tombol demo hanya muncul pada mode eksplisit ini. Build/produksi menolak demo.
+- Bukti akun/database nyata menggunakan mode real. Password/token fixture hanya dalam direktori ignored `.test-secrets`, bukan repository.
 
-## Mode Operasi
+## Stack dan pemeriksaan
 
-Aplikasi memiliki dua mode otomatis:
+Next.js 16.4.2 App Router, React 18, TypeScript, Tailwind, Supabase PostgreSQL/Auth/private Storage, Nodemailer. Versi dan keterbatasan kompatibilitas tooling dicatat pada laporan Fase 01.
 
-1. **Demo Mode (aktif saat ini)** — berjalan tanpa konfigurasi `.env.local`.
-   Semua data (tiket, riwayat, notifikasi) berasal dari data contoh yang
-   tersimpan di memori server (`src/lib/demo/store.ts`). Cocok untuk presentasi
-   dan pengujian tanpa backend.
-2. **Supabase Mode** — aktif otomatis begitu `NEXT_PUBLIC_SUPABASE_URL` dan
-   `NEXT_PUBLIC_SUPABASE_ANON_KEY` diisi di `.env.local`. Seluruh aplikasi
-   langsung memakai backend Supabase asli (database, auth, storage).
-
-## 📋 Overview
-
-Sistem pelaporan & penanganan insiden siber untuk sivitas akademika UIN Malang.
-
-## 🚀 Tech Stack
-
-| Kategori | Teknologi |
-|----------|-----------|
-| **Frontend** | Next.js 14 (App Router), Tailwind CSS, Lucide Icons |
-| **Backend & DB** | Supabase (PostgreSQL, Auth, Storage) / Demo Mode |
-
-## 📂 Project Structure
-
-```
-uin-csirt-ticketing/
-├── src/app/                    # Next.js App Router pages
-│   ├── (auth)/login/           # Halaman login + tombol demo
-│   └── (dashboard)/            # Halaman dashboard per peran
-│       ├── lapor/              # Pelapor: dashboard, buat laporan, detail tiket
-│       ├── it/                 # Tim IT: dashboard, detail + triage tiket
-│       └── admin/              # Admin: dashboard, statistik, audit log
-├── src/components/             # Komponen UI (Card, Badge, Button, Navbar, Sidebar)
-├── src/lib/
-│   ├── supabase/               # Supabase client & storage helper
-│   ├── demo/                   # Data contoh untuk Demo Mode
-│   ├── db/                     # Query database (mendukung 2 mode)
-│   ├── design-system.ts        # Konstanta warna, kategori, urgensi, status
-│   └── utils.ts                # Utility functions
-├── src/types/                  # TypeScript types
-├── supabase-migrations/        # SQL schema untuk setup Supabase
-├── start.bat                   # Launcher dev server (double-click)
-├── .env.local.example          # Contoh konfigurasi Supabase
-├── README.md
-└── TODO.md
+```powershell
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+npm.cmd run check:services
 ```
 
-## 🎯 Features
+Browser: `npx.cmd playwright install chromium`, jalankan aplikasi, lalu `npm.cmd run test:e2e`. Untuk port berbeda, isi TEST_BASE_URL. Uji login/token menonaktifkan trace agar kredensial tidak direkam.
 
-### Pelapor
-- ✅ Login demo satu klik
-- ✅ Dashboard pribadi dengan ringkasan status (total, diproses, selesai)
-- ✅ Progress stepper visual per tiket (Diterima → Diproses → Selesai)
-- ✅ Form laporan insiden baru + upload lampiran screenshot
-- ✅ Halaman detail tiket: deskripsi, bukti, riwayat penanganan
-- ✅ Tambah keterangan/informasi susulan
-- ✅ Notifikasi (badge jumlah belum dibaca)
+## Database dan akun
 
-### Tim IT
-- ✅ Dashboard dengan kartu metrik (total, menunggu triage, diproses, kritis)
-- ✅ Tabel tiket dengan filter status & pencarian
-- ✅ Halaman triage: set urgensi, tugaskan petugas, update status, catatan tindakan
-- ✅ Riwayat penanganan lengkap dengan perubahan status
+Gunakan project development khusus dan konfigurasi privat DATABASE_URL serta kunci administratif. Jalankan migrasi melalui runner transaksi:
 
-### Admin
-- ✅ Monitoring seluruh tiket kampus
-- ✅ Kartu statistik + daftar tiket belum ditangani
-- ✅ Halaman statistik & audit log
+```powershell
+node scripts/check-database.mjs
+node scripts/migrate.mjs
+node scripts/fixtures.mjs
+node scripts/test-database.mjs
+```
 
-## 🗄️ Setup Supabase (Opsional — untuk backend asli)
+Ikuti [DATABASE-OPERATIONS.md](docs/development/DATABASE-OPERATIONS.md). Schema historis `supabase-migrations/schema.sql` merupakan referensi migrasi; instalasi memakai migrasi berurutan di subdirektori `migrations`. Bucket evidence bersifat privat.
 
-1. Buat project di https://supabase.com
-2. Jalankan SQL dari `supabase-migrations/schema.sql` di SQL Editor
-3. Buat Storage Bucket bernama `evidence` (public)
-4. Copy `.env.local.example` → `.env.local`, isi URL & anon key
-5. Restart dev server — aplikasi otomatis beralih ke mode Supabase
+Admin awal dibuat melalui CLI terbatas setelah SMTP siap. Isi ADMIN_EMAIL/ADMIN_NAME di environment atau gunakan `--email`. CLI mengirim tautan pengaturan sandi; tidak mencetak token/password:
+
+```powershell
+node scripts/bootstrap-admin.mjs --email alamat-admin-anda
+```
+
+Nonaktifkan public signup di Supabase Auth, gunakan email yang diundang, dan pastikan APP_URL sesuai origin aplikasi. Nodemailer memakai EMAIL_HOST/PORT/USER/PASS/FROM; Gmail membutuhkan App Password akun pengirim yang benar. SMTP accepted dan email diterima merupakan dua bukti yang berbeda.
+
+## Lingkup tahap berikutnya
+
+Form/antrean/detail tiket lama sedang dipindah ke RPC terotorisasi. Lampiran, triase/penugasan, penanganan, hasil pelapor/notifikasi, UI, uji menyeluruh dan paket demo dikerjakan pada Fase 04-11. Grafik/realtime/ekspor dan kesiapan produksi tetap mengikuti batas [dokumen fase](docs/FASE_PENGEMBANGAN_APLIKASI_TIKET_INSIDEN_SIBER.md) serta PRD.
 
 ## 👥 Team
 
@@ -113,10 +69,7 @@ uin-csirt-ticketing/
 - **UI/UX Designer**: Najwarizqa Aryandri (24060511060)
 - **Frontend & QA Testing**: Aldza Salwatul Aisy (240605110228)
 
-## 📅 Timeline
 
-**Duration**: 10 Minggu (Periode Akademik 2026)
+## Rencana waktu
 
----
-
-**UIN-CSIRT Ticketing System v1.0.0**
+PRD memakai rencana 12 minggu; nomor Fase 00-11 adalah urutan pekerjaan, bukan durasi mingguan. Bukti aktual, keputusan, isu, perubahan dan gap rilis berada di `docs/development/`.

@@ -1,3 +1,4 @@
+import { requireActor } from '@/lib/authorization';
 import { redirect } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -18,6 +19,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
 
   const handleAddNote = async (formData: FormData): Promise<void> => {
     'use server';
+    const profile = await requireActor();
     const note = formData.get('note') as string;
     if (!note?.trim()) return;
 

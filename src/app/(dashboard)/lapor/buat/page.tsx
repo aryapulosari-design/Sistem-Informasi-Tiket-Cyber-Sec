@@ -1,3 +1,4 @@
+import { requireActor } from '@/lib/authorization';
 import { redirect } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ export default async function CreateTicketPage() {
 
   const handleCreateTicket = async (formData: FormData): Promise<void> => {
     'use server';
+    const profile = await requireActor();
 
     const title = formData.get('title') as string;
     const category = formData.get('category') as string;

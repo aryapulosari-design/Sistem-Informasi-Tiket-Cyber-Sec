@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { ticketInput, messageInput } from '../../src/lib/validation';
+import { ticketInput, messageInput,loginInput } from '../../src/lib/validation';
 const valid = { title: 'Dugaan phishing uji', category: 'Lainnya', description: 'Deskripsi insiden sintetis untuk pengujian.', incident_time: null, incident_time_unknown: true, request_key: 'c588530c-2680-4c9a-973e-61611a172234' };
 describe('server input contract', () => {
+  it('normalizes account email before validating it',()=>{
+    expect(loginInput.parse({email:' USER@EXAMPLE.COM ',password:'test-only-password'}).email).toBe('user@example.com');
+  });
   it('accepts unknown time while rejecting unmarked missing time', () => {
     expect(ticketInput.safeParse(valid).success).toBe(true);
     expect(ticketInput.safeParse({ ...valid, incident_time_unknown: false }).success).toBe(false);

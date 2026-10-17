@@ -23,3 +23,11 @@
 - RLS dan grants menutup direct business writes serta data anonim/lintas pelapor/internal.
 - Migrasi 0003 memetakan konflik ke PT409, menghindari waktu tunggu panjang pada respons serialization-error sebelumnya.
 - Fresh/legacy rollback tests, pemasangan development dan 10 kelompok integrasi lulus. SMTP belum lulus.
+
+## 17 Oktober 2026 — Fase 03 (Sebagian)
+
+- Login nyata, callback, set/reset password, guard aktif, admin/pengguna, bootstrap dan Nodemailer.
+- Audit pengiriman serta budget email persisten; migrasi 0004–0006 dan koreksi provisioning Auth.
+- Perbaikan navigasi action, normalisasi email, validasi status aktif dan format Gmail App Password.
+- Lint/typecheck, 11 unit dan production build lulus. Sembilan skenario akun development dan empat production smoke lulus; public signup acceptance di-skip karena setting belum siap.
+- SMTP EAUTH 535 tetap terbuka; tidak ada klaim email diterima/admin awal siap. Fase 04–11 menunggu penutupan Fase 03.

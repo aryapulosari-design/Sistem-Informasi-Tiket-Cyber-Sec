@@ -1,3 +1,7 @@
+-- HISTORICAL REFERENCE ONLY. Do not run this file as current setup.
+-- Use node scripts/migrate.mjs: ordered migrations replace the legacy policies,
+-- public storage and metadata role handling below. Reapplying this historical
+-- script to a migrated database would reintroduce unsafe permissions.
 -- ============================================================
 -- UIN-CSIRT Ticketing System — Database Schema
 -- Cara pakai: buka Supabase Dashboard > SQL Editor > paste semua

@@ -2,9 +2,12 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { DEMO_COOKIE, isDemoMode } from '@/lib/supabase/client';
 import type { UserRole } from '@/types';
+import { ActionForm } from '@/components/ui/action-form';
+import { loginAction } from '@/app/actions/auth';
+import Link from 'next/link';
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
-  await searchParams;
+  const query=await searchParams;
 
   const handleDemoLogin = async (formData: FormData) => {
     'use server';
@@ -28,7 +31,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <h1 className="mb-4 text-4xl font-bold leading-tight">
           Portal Pelaporan & Respons Insiden Keamanan Siber Kampus
         </h1>
-        <p className="text-lg text-emerald-100">Sistem Tiket Insiden Keamanan Siber untuk Sivitas Akademika UIN Malang</p>
+        <p className="text-lg text-emerald-100">Sistem Tiket Insiden Keamanan Siber untuk Sivitas Akademika UIN Maulana Malik Ibrahim</p>
         <div className="mt-12 rounded-xl bg-emerald-900/30 p-6">
           <h3 className="mb-2 text-sm font-semibold uppercase tracking-wider text-emerald-300">Fitur Utama</h3>
           <ul className="space-y-2 text-sm text-emerald-100">
@@ -38,7 +41,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             </li>
             <li className="flex items-center gap-2">
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-              Tracking status tiket secara real-time
+              Pantau status dan riwayat tiket
             </li>
             <li className="flex items-center gap-2">
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
@@ -60,9 +63,17 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           
           <div className="mb-8 text-center lg:text-left">
             <h2 className="text-3xl font-bold text-slate-900">Masuk ke Akun Anda</h2>
-            <p className="mt-2 text-slate-600">Silakan masuk menggunakan email kampus Anda</p>
+            <p className="mt-2 text-slate-600">Masuk menggunakan email akun yang diundang administrator</p>
           </div>
           
+          {query.reason === 'invalid-link' && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-900">Tautan tidak valid, kedaluwarsa, atau sudah dipakai. Minta tautan baru melalui pemulihan sandi atau administrator.</p>}
+          {!isDemoMode && <ActionForm action={loginAction} submitLabel="Masuk" className="mb-6">
+            <label htmlFor="email" className="block text-sm font-medium text-slate-700">Email</label>
+            <input id="email" name="email" type="email" required autoComplete="username" className="w-full rounded-lg border p-3"/>
+            <label htmlFor="password" className="block text-sm font-medium text-slate-700">Sandi</label>
+            <input id="password" name="password" type="password" required autoComplete="current-password" className="w-full rounded-lg border p-3"/>
+            <Link href="/lupa-sandi" className="block text-sm text-emerald-700 underline">Lupa sandi?</Link>
+          </ActionForm>}
           {isDemoMode && <div className="mb-6 grid gap-3">
             <p className="text-xs font-medium text-slate-500">Demo Login (Untuk Presentasi)</p>
             <form action={handleDemoLogin}>
@@ -89,7 +100,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </div>}
           
           <p className="text-center text-sm text-slate-600">
-            Belum punya akun? <a href="#" className="font-medium text-emerald-600">Hubungi administrator</a>
+            Belum punya akun? <span className="font-medium text-emerald-600">Hubungi administrator kampus</span>
           </p>
         </div>
       </div>
