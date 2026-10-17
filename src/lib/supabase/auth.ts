@@ -16,7 +16,8 @@ export const auth = {
     const client = await getServerSupabase();
     const { data: { user }, error: identityError } = await client.auth.getUser();
     if (identityError) {
-      if (identityError.status && identityError.status < 500) return null;
+      if (identityError.status && [400,401,403].includes(identityError.status)) return null;
+      if (identityError.status===429) throw new Error('Layanan autentikasi sedang membatasi permintaan. Tunggu sebentar lalu muat ulang.');
       throw new Error('Layanan autentikasi tidak dapat dihubungi. Coba kembali.');
     }
     if (!user) return null;

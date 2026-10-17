@@ -102,6 +102,12 @@ try {
   ticket=ok(await clients.admin.rpc('handle_incident',{p_id:t.id,p_version:ticket.version,p_operation:'reopen',p_input:{note:'Admin membuka kembali untuk uji.'}}));
   assert.equal(ticket.status,'Diproses');
   const history=await clients.admin.from('ticket_logs').select('*').eq('ticket_id',t.id).eq('action_type','Dibuka kembali'); assert.ok(history.data[0].details.previous_resolution);
+  const reference=ok(await clients.pelaporB.rpc('create_incident',{p_input:{...createInput,request_key:randomUUID()}}));
+  rejected(await owner.rpc('handle_incident',{p_id:t.id,p_version:ticket.version,p_operation:'resolve',p_input:{note:'Acuan diri sendiri wajib ditolak.',resolution_type:'Duplikat',summary:'Pengujian validasi referensi duplikat.',duplicate_of:t.id}}));
+  ticket=ok(await owner.rpc('handle_incident',{p_id:t.id,p_version:ticket.version,p_operation:'resolve',p_input:{note:'Menutup sebagai duplikat tiket sintetis.',resolution_type:'Duplikat',summary:'Duplikat sudah dikaitkan dengan tiket referensi sintetis.',duplicate_of:reference.id}}));
+  const closed=ok(await clients.admin.from('ticket_logs').select('details').eq('ticket_id',t.id).eq('action_type','Tiket selesai').order('created_at',{ascending:false}).limit(1).single());assert.equal(closed.details.duplicate_of,reference.id);
+  ticket=ok(await clients.admin.rpc('handle_incident',{p_id:t.id,p_version:ticket.version,p_operation:'reopen',p_input:{note:'Membuka kembali duplikat untuk memeriksa riwayat lengkap.'}}));
+  const reopened=ok(await clients.admin.from('ticket_logs').select('details').eq('ticket_id',t.id).eq('action_type','Dibuka kembali').order('created_at',{ascending:false}).limit(1).single());assert.equal(reopened.details.previous_duplicate_of,reference.id);assert.equal(reopened.details.previous_resolution_type,'Duplikat');
   pass(current);
 
   current='admin account lifecycle, active session revocation and last admin';
@@ -131,5 +137,5 @@ finally {
   for(const name of ['petugasA','petugasB']) await db.query('update public.profiles set is_active=true where id=$1',[fixture.accounts[name].id]).catch(()=>{});
   await db.end().catch(()=>{});
   mkdirSync('docs/evidence/fase-02',{recursive:true});
-  writeFileSync('docs/evidence/fase-02/database-tests.json',JSON.stringify({date:'2026-10-17',environment:'development Supabase; ordinary user tokens except fixture setup and scoped fault injection',results},null,2));
+  writeFileSync('docs/evidence/fase-02/database-tests.json',JSON.stringify({date:new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date()),executedAt:new Date().toISOString(),environment:'development Supabase; ordinary user tokens except fixture setup and scoped fault injection',results},null,2));
 }

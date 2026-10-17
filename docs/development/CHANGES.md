@@ -60,3 +60,9 @@
 
 - Antrean terurut, pencarian literal/filter/pagination/count dan statistik konsisten dengan RLS.
 - UI claim, triase dan assign admin memakai versi serta RPC atomik. Browser dan integrasi query lulus.
+
+## 18 Oktober 2026 ? Fase 07
+
+- State machine terotorisasi, hasil dan duplikat, pesan append-only publik/internal serta reopen terhubung UI.
+- Respons pertama dari event publik dan riwayat semua siklus dipertahankan. Generic writes lama dihapus.
+- Browser retest, 10 kelompok integrasi, 15 unit, lint/typecheck lulus.

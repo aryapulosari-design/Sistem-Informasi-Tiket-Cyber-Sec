@@ -1,6 +1,6 @@
 # Fase Pengembangan Aplikasi Tiket Insiden Keamanan Siber Kampus
 
-> Pelaksanaan 18 Oktober 2026: Fase 00?06 selesai; Fase 07 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
+> Pelaksanaan 18 Oktober 2026: Fase 00?07 selesai; Fase 08 dikerjakan. Status dan bukti aktual di [development/STATUS.md](development/STATUS.md).
 
 Dokumen tugas untuk AI pengembang. Disusun berdasarkan kode dan PRD yang diperiksa pada **17 Oktober 2026**. Seluruh checklist di bawah merupakan pekerjaan yang perlu dikerjakan atau diverifikasi kembali, bukan klaim implementasi telah selesai.
 
@@ -336,13 +336,13 @@ Urutan utama: **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 0
 
 ### Tugas AI
 
-- [ ] F07-01 Implementasikan state machine sesuai tabel status. Jangan menyediakan dropdown bebas yang menerima semua pasangan status.
-- [ ] F07-02 Terapkan catatan tindakan 10–3.000 karakter. Penyelesaian wajib memuat jenis hasil dan ringkasan; duplikat wajib menyimpan acuan valid.
-- [ ] F07-03 Simpan status, ringkasan, waktu, versi, event, dan notifikasi/outbox terkait secara atomik. Kegagalan event harus membatalkan perubahan tiket.
-- [ ] F07-04 Catat waktu respons pertama pada tindakan publik pertama petugas, bukan saat halaman dibuka. Catat waktu penyelesaian; pembukaan kembali oleh admin tidak menghapus siklus penanganan lama.
-- [ ] F07-05 Buat pesan append-only dengan visibilitas publik/internal. Pelapor dapat menambah keterangan, termasuk setelah selesai, tanpa mengubah status sendiri. Ganti pola menimpa `reporter_additional_notes`.
-- [ ] F07-06 Filter isi pesan dan event pada server/database. Catatan internal tidak boleh masuk payload pelapor, bukan sekadar disembunyikan dengan CSS.
-- [ ] F07-07 Tangani error dan redirect dengan benar sesuai versi Next.js. Jangan menangkap redirect sebagai kegagalan biasa, menelan error, atau tetap menampilkan sukses setelah operasi gagal.
+- [x] F07-01 Implementasikan state machine sesuai tabel status. Jangan menyediakan dropdown bebas yang menerima semua pasangan status.
+- [x] F07-02 Terapkan catatan tindakan 10–3.000 karakter. Penyelesaian wajib memuat jenis hasil dan ringkasan; duplikat wajib menyimpan acuan valid.
+- [x] F07-03 Simpan status, ringkasan, waktu, versi, event, dan notifikasi/outbox terkait secara atomik. Kegagalan event harus membatalkan perubahan tiket.
+- [x] F07-04 Catat waktu respons pertama pada tindakan publik pertama petugas, bukan saat halaman dibuka. Catat waktu penyelesaian; pembukaan kembali oleh admin tidak menghapus siklus penanganan lama.
+- [x] F07-05 Buat pesan append-only dengan visibilitas publik/internal. Pelapor dapat menambah keterangan, termasuk setelah selesai, tanpa mengubah status sendiri. Ganti pola menimpa `reporter_additional_notes`.
+- [x] F07-06 Filter isi pesan dan event pada server/database. Catatan internal tidak boleh masuk payload pelapor, bukan sekadar disembunyikan dengan CSS.
+- [x] F07-07 Tangani error dan redirect dengan benar sesuai versi Next.js. Jangan menangkap redirect sebagai kegagalan biasa, menelan error, atau tetap menampilkan sukses setelah operasi gagal.
 
 **Keluaran:** transisi tervalidasi, catatan tindakan, pesan, penyelesaian, pembukaan kembali, serta riwayat konsisten.
 
