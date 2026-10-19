@@ -1,0 +1,16 @@
+{
+  "executedAt": "2026-10-19T03:48:04.349Z",
+  "ok": true,
+  "checks": [
+    "ticket quota 10/1h: concurrent N+1, replay at quota returns same",
+    "message quota 30/10m: concurrent N+1, replay at quota returns same",
+    "business identity isolation",
+    "followup missing object/ordinary role denied; message quota rolls back finalization event audit notifications",
+    "message window expiry; followup linked public message and retry dedupe",
+    "ticket rolling window expiry",
+    "admin audit filters pagination correlation; nonadmin denied; immutable; message bodies excluded",
+    "every event has exactly one audit"
+  ],
+  "humanAccountsUnchanged": true,
+  "syntheticActorsRetained": 2
+}

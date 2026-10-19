@@ -1,0 +1,38 @@
+{
+  "executedAt": "2026-10-19T03:47:28.891Z",
+  "scope": "Direct provider password endpoint, inactive synthetic account only; app action not used",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": 400,
+      "errorCode": "invalid_credentials"
+    },
+    {
+      "attempt": 2,
+      "status": 400,
+      "errorCode": "invalid_credentials"
+    },
+    {
+      "attempt": 3,
+      "status": 400,
+      "errorCode": "invalid_credentials"
+    },
+    {
+      "attempt": 4,
+      "status": 400,
+      "errorCode": "invalid_credentials"
+    },
+    {
+      "attempt": 5,
+      "status": 400,
+      "errorCode": "invalid_credentials"
+    },
+    {
+      "attempt": 6,
+      "status": 400,
+      "errorCode": "invalid_credentials"
+    }
+  ],
+  "matchesFiveFailureTarget": false,
+  "managementConfiguration": "Not available through service role; deployment/provider configuration remains open"
+}

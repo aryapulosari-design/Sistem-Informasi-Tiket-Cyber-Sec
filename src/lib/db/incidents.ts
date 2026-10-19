@@ -9,6 +9,7 @@ import {localDateTimeToUtc} from '../time';
 export const ticketColumns='id,ticket_number,reporter_id,assigned_to,title,category,description,incident_time,incident_time_unknown,status,urgency,version,resolution_type,resolution_summary,duplicate_of,first_response_at,resolved_at,created_at,updated_at';
 export function databaseFailure(error:{code?:string}|null) {
   if(!error)return;
+  if(error.code==='PT429')throw new AppError('VALIDATION','Batas pengiriman tercapai. Tunggu sampai jendela kuota berakhir sebelum mengirim lagi.');
   if(error.code==='PT409' || error.code==='40001')throw new AppError('CONFLICT','Data sudah berubah atau permintaan bertentangan. Muat ulang sebelum mencoba lagi.');
   if(error.code==='42501')throw new AppError('FORBIDDEN','Anda tidak berhak melakukan tindakan ini.');
   if(error.code==='22023')throw new AppError('VALIDATION','Data atau transisi ditolak. Periksa isian dan kondisi tiket terbaru.');

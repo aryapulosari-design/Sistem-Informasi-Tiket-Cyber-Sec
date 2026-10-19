@@ -30,3 +30,12 @@ Migrasi gagal: rollback transaksi, perbaiki file yang belum pernah di-commit ke 
 - Batas reservasi pending+finalized: 10 gambar, 50 MiB per tiket; setiap gambar <=5 MiB. Lampiran pada tahap inti selalu publik untuk pihak yang berhak melihat tiket; lampiran internal per pesan belum disediakan.
 - node scripts/cleanup-evidence.mjs menginventarisasi tanpa mutasi; --apply memindahkan pending berumur >1 jam ke cleanup, menghapus objek tercatat tersebut, lalu metadata cleanup. Gagal delete tetap tercatat untuk retry. Objek tanpa metadata hanya dilaporkan; jangan menghapus berkas lama pengguna secara otomatis. Jalankan terjadwal oleh operator sebelum pilot; belum ada scheduler deployment pada target lokal.
 - Inventaris awal: metadata 0, objek tanpa metadata 0. Tidak ada berkas lama yang dimigrasi/dihapus.
+
+
+## Fase14
+
+Migrasi0017 menambah policy/budget persisten,0018 audit event/korelasi dan pencarian admin,0019 mengaitkan finalisasi gambar susulan dengan pesan publik. Semua maju dan menjaga data lama. Lihat SECURITY-OPERATIONS.md.
+
+node scripts/test-last-admin.mjs menyalin fungsi terpasang dan tabel kosong ke schema QA acak, menguji race dalam transaksi/SET LOCAL role lalu menghapus schema itu; tidak mengubah admin manusia. node scripts/test-phase14.mjs membuat dua akun sintetis baru dan menyimpan manifest privat limits-fixtures.json; data uji dipertahankan untuk peninjauan. node scripts/test-provider-login-limit.mjs hanya enam sandi salah pada fixture nonaktif. node scripts/retention-inventory.mjs 365 count-only dan menulis audit tanpa menghapus data. Jangan menjalankan tes mutasi ini pada produksi.
+
+Format baris migrasi dikunci melalui .gitattributes: LF untuk migrasi umum, CRLF untuk0001/0003/0006 sesuai byte historis yang sudah tercatat ledger. Jangan menjalankan renormalize pada SQL lama atau mengganti checksum untuk mengatasi perbedaan checkout. Verifikasi19file cocok dengan policy dan migrate ulang menghasilkan applied=[]; lihat evidence/fase-14/migration-portability.json.

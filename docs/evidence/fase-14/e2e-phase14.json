@@ -1,0 +1,15 @@
+{
+  "executedAt": "2026-10-19T04:08:57.001Z",
+  "baseURL": "http://localhost:3000",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "phase14",
+      "files": [
+        "phase14.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 50
+    }
+  ]
+}

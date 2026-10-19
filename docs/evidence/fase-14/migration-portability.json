@@ -1,0 +1,9 @@
+{
+  "executedAt": "2026-10-19T04:12:07.909Z",
+  "ok": true,
+  "migrationsChecked": 19,
+  "workingBytesMatchGitEolPolicy": true,
+  "historicalSqlUnchanged": true,
+  "ledgerChecksumValidation": true,
+  "idempotentMigrationApplied": []
+}

@@ -1,0 +1,36 @@
+{
+  "executedAt": "2026-10-19T03:50:57.951Z",
+  "runtime": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "packages": []
+  },
+  "all": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 2,
+      "high": 7,
+      "critical": 0,
+      "total": 9
+    },
+    "packages": [
+      "@next/eslint-plugin-next",
+      "braces",
+      "chokidar",
+      "eslint-config-next",
+      "fast-glob",
+      "micromatch",
+      "postcss-nested",
+      "postcss-selector-parser",
+      "tailwindcss"
+    ]
+  },
+  "unusedRechartsRemoved": true
+}

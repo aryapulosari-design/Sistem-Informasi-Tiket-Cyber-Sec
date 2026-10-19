@@ -1,0 +1,16 @@
+{
+  "executedAt": "2026-10-19T04:09:41.423Z",
+  "baseURL": "http://localhost:3000",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "restart",
+      "files": [
+        "restart.spec.ts",
+        "persistence.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 41
+    }
+  ]
+}

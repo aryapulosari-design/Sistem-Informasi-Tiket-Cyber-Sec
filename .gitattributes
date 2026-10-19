@@ -1,0 +1,5 @@
+# Migration checksums use file bytes; preserve the three historical CRLF files.
+supabase-migrations/migrations/*.sql text eol=lf
+supabase-migrations/migrations/0001_baseline.sql text eol=crlf
+supabase-migrations/migrations/0003_http_conflicts.sql text eol=crlf
+supabase-migrations/migrations/0006_restore_auth_provisioning.sql text eol=crlf

@@ -1,0 +1,7 @@
+{
+  "executedAt": "2026-10-19T03:50:10.941Z",
+  "onlySyntheticPaginationRows": true,
+  "humanAccountsUnchanged": true,
+  "rowsBackdated": 22,
+  "reason": "Prepare historical pagination fixtures before testing live-user hourly quota; no rate-limit exemption or policy change"
+}

@@ -12,11 +12,12 @@ import { requireActor } from '@/lib/authorization';
 import { roleHome } from '@/lib/auth-links';
 import { verifyMail, sendAccountLink } from '@/lib/email';
 import {publicCampus} from '@/lib/campus';
+import {trustedClientIp} from '@/lib/server-config';
 
 async function mailBudget(email: string) {
   const secret=process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if(!secret) throw new AppError('SERVICE','Konfigurasi layanan akun belum lengkap.');
-  const ip=(await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
+  const ip=trustedClientIp(await headers(),process.env);
   const admin=getAdminSupabase();
   for(const value of [`email:${email}`,`origin:${ip}`]) {
     const digest=createHmac('sha256',secret).update(value).digest('hex');
@@ -32,14 +33,17 @@ export async function loginAction(data: FormData): Promise<ActionResult> {
     if(!input.success) return {ok:false,message:'Isi alamat email dan sandi dengan benar.'};
     const secret=process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
     if(!secret) throw new AppError('SERVICE','Layanan akun belum tersedia.');
-    const subject=createHmac('sha256',secret).update(`login:${input.data.email}`).digest('hex');
-    const budget=await getAdminSupabase().rpc('consume_login_budget',{p_subject:subject});
+    const digest=(value:string)=>createHmac('sha256',secret).update(value).digest('hex');
+    const admin=getAdminSupabase();
+    const budget=await admin.rpc('reserve_login_attempt',{p_email:digest('login:email:'+input.data.email),p_ip:digest('login:ip:'+trustedClientIp(await headers(),process.env))});
     if(budget.error) throw new AppError('SERVICE','Layanan akun belum tersedia.');
     if(!budget.data) return {ok:false,message:'Terlalu banyak percobaan masuk. Tunggu 15 menit lalu coba kembali.'};
     const client=await getServerSupabase();
     const {error}=await client.auth.signInWithPassword(input.data);
+    const profile=error?null:await auth.getProfile();
+    const finished=await admin.rpc('finish_login_attempt',{p_id:budget.data,p_failed:!!error||!profile});
+    if(finished.error){await client.auth.signOut();throw new AppError('SERVICE','Layanan akun belum tersedia.');}
     if(error) return {ok:false,message:error.status===429?'Terlalu banyak percobaan masuk. Tunggu beberapa menit.':'Email atau sandi tidak sesuai, atau akun belum dapat digunakan.'};
-    const profile=await auth.getProfile();
     if(!profile) {await client.auth.signOut(); return {ok:false,message:'Email atau sandi tidak sesuai, atau akun belum dapat digunakan.'};}
     home=roleHome(profile.role);
   } catch(error) {return publicError(error);}

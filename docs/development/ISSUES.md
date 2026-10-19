@@ -28,3 +28,14 @@ Temuan harness/config dan semua retest Fase 10 ada di docs/evidence/fase-10/find
 
 
 Fase 13: asumsi pagination10 dan gap statistik/filter ditutup. Ketergesaan assertion navigasi harness serta inferensi tipe kartu diperbaiki; retest lulus (phases/FASE-13.md).
+
+
+## Pembaruan Fase 14
+
+| ID | Temuan | Status |
+| --- | --- | --- |
+| AUTH14-OPEN | Limit app5 gagal berlaku, endpoint provider langsung keenam masih400 | Terbuka; konfigurasi provider/keputusan PRD eksplisit diperlukan, lihat SECURITY-OPERATIONS.md |
+| OPS14-OPEN | Retensi/kontak/jam belum ditetapkan | Pengguna meminta mempertahankan data; inventaris count-only/audit tersedia, tanpa penghapusan |
+| TOOL14-OPEN | Tooling9 temuan/peer/React 18 deprecation | Review DEPENDENCY-REVIEW.md; runtime 0, Recharts dihapus; bukan klaim audit bersih |
+
+AT02/AT15/kodeAT18 selesai Fase 14 development. Detail temuan harness dan retest: evidence/fase-14/findings.md.

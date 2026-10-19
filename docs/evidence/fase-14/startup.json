@@ -1,0 +1,45 @@
+{
+  "executedAt": "2026-10-19T04:07:07.077Z",
+  "results": [
+    {
+      "name": "missing real configuration",
+      "exitCode": 1,
+      "refusedStartup": true
+    },
+    {
+      "name": "explicit demo in production",
+      "exitCode": 1,
+      "refusedStartup": true
+    },
+    {
+      "name": "missing admin key",
+      "exitCode": 1,
+      "refusedStartup": true
+    },
+    {
+      "name": "missing SMTP password",
+      "exitCode": 1,
+      "refusedStartup": true
+    },
+    {
+      "name": "invalid SMTP port",
+      "exitCode": 1,
+      "refusedStartup": true
+    },
+    {
+      "name": "missing app origin",
+      "exitCode": 1,
+      "refusedStartup": true
+    },
+    {
+      "name": "unsafe remote origin",
+      "exitCode": 1,
+      "refusedStartup": true
+    },
+    {
+      "name": "missing trusted deployment proxy",
+      "exitCode": 1,
+      "refusedStartup": true
+    }
+  ]
+}

@@ -10,7 +10,8 @@ export async function uploadEvidenceAction(form:FormData):Promise<ActionResult> 
     const id=z.uuid().parse(form.get('ticket_id'));const key=z.uuid().parse(form.get('request_key'));
     const file=form.get('evidence');
     if(!(file instanceof File)||file.size===0)throw new AppError('VALIDATION','Pilih gambar bukti terlebih dahulu.');
-    await saveEvidence(actor.id,id,key,file);
+    const body=z.string().trim().min(1).max(3000).parse(form.get('evidence_body')||'Bukti gambar susulan.');
+    await saveEvidence(actor.id,id,key,file,body);
     revalidatePath('/lapor/tiket/'+id);revalidatePath('/it/tiket/'+id);
     return {ok:true,message:'Lampiran privat berhasil disimpan.'};
   }catch(error){return publicError(error);}

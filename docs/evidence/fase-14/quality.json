@@ -1,0 +1,58 @@
+{
+  "recordedAt": "2026-10-19T04:10:29.139Z",
+  "gitBaseline": "8b98ade",
+  "finalBuildId": "lBzaaXE5mS3XjOf7hYfMt",
+  "sourceSha256": "6d5b164debbf03e4b25189e503a6884ea5262cef8d21147e03d32cca2d242d0b",
+  "lockfileSha256": "c43fbb74d2dda32692c6894bdd8d2df6b16d867d3a358a01fd365d9662b911e9",
+  "environment": "Production localhost:3000; Supabase development; Chromium; synthetic accounts",
+  "lintExit": 0,
+  "buildExit": 0,
+  "typescriptExit": 0,
+  "unitTests": 23,
+  "unitExit": 0,
+  "regression": {
+    "initialBuildId": "Nn-pfWbazboMmmKgqBE4E",
+    "baseScenariosPassed": 30,
+    "finalTargetedScenariosPassed": 19,
+    "finalTargetedReports": [
+      "e2e-auth.json",
+      "e2e-phase14.json",
+      "e2e-restart.json"
+    ],
+    "finalAdjustment": "Inactive profile rejection also consumes failed-login slot; one inactive correct password plus four wrong passwords then cross-identity sixth request rejected"
+  },
+  "integration": {
+    "lastAdminRaces": 2,
+    "loginBudgetGroups": 5,
+    "businessAuditEvidenceGroups": 8,
+    "startupNegativeProcesses": 8,
+    "configurationBeforeAfterAndBackfill": true,
+    "retentionDryRunAudited": true
+  },
+  "restartCheckpoint": {
+    "identical": true,
+    "sha256": "41f89ac2b855051a8f6c2b56802470c501896335890336fbb5cd1edace3de6bc",
+    "scope": "Ticket/events/messages/attachments/notifications/audit checkpoint across stop/build/start before final login-only adjustment"
+  },
+  "dependencyAudit": {
+    "runtime": 0,
+    "tooling": 9
+  },
+  "secretScanOk": true,
+  "servicesOk": true,
+  "phase14CompletedTasks": 7,
+  "phase14TotalTasks": 9,
+  "open": [
+    "F14-03: direct provider login does not meet five-failure target; management configuration unavailable",
+    "F14-09: final retention/contact/service-hours not established; user requests preservation",
+    "Tooling audit nine findings retained after scope review"
+  ],
+  "deferredByUser": [
+    "15",
+    "16",
+    "17"
+  ],
+  "pilotAndHandover": "Templates only; actual phases18–19 not completed",
+  "historicalDeletionEnabled": false,
+  "migrationLineEndingsAndLedgerVerified": true
+}

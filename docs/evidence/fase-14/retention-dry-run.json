@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "auditRecorded": true,
+  "correlation_id": "698d9248-2b80-4875-90b1-cce45f202a90",
+  "details": {
+    "mode": "count-only",
+    "pending": 0,
+    "tickets": 143,
+    "messages": 87,
+    "operator": "trusted-cli",
+    "audit_events": 411,
+    "policyApproved": false,
+    "active_excluded": 136,
+    "deletionEnabled": false,
+    "review_age_days": 365,
+    "storage_objects": 19,
+    "attachment_metadata": 19,
+    "completed_for_review": 0
+  },
+  "created_at": "2026-10-19T03:50:26.235Z"
+}

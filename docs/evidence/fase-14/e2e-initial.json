@@ -1,0 +1,74 @@
+{
+  "executedAt": "2026-10-19T03:56:36.026Z",
+  "baseURL": "http://localhost:3000",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "auth",
+      "files": [
+        "login.spec.ts",
+        "auth.spec.ts",
+        "signup.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 82
+    },
+    {
+      "stage": "create",
+      "files": [
+        "create.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 48
+    },
+    {
+      "stage": "evidence",
+      "files": [
+        "evidence.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 30
+    },
+    {
+      "stage": "triage",
+      "files": [
+        "triage.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 40
+    },
+    {
+      "stage": "handling",
+      "files": [
+        "handling.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 66
+    },
+    {
+      "stage": "results",
+      "files": [
+        "results.spec.ts",
+        "polling.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 27
+    },
+    {
+      "stage": "queue",
+      "files": [
+        "queue.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 29
+    },
+    {
+      "stage": "phase14",
+      "files": [
+        "phase14.spec.ts"
+      ],
+      "exitCode": 1,
+      "seconds": 36
+    }
+  ]
+}

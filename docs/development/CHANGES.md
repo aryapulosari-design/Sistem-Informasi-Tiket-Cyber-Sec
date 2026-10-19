@@ -101,6 +101,15 @@
 
 ## 19 Oktober 2026 — Fase 13
 
-- Filter bersama pelapor/TI/admin, pagination20/100, default aktif, statistik penuh dan drilldown sesuai cakupan.
+- Filter bersama pelapor/TI/admin, pagination 20/100, default aktif, statistik penuh dan drilldown sesuai cakupan.
 - Metadata petugas dibatasi pemilik dan filter kebutuhan pengalihan otomatis; tidak mengubah penugasan historis.
 - Migrasi maju0016 dan fixture pagination sintetis; 19 unit, 7 kelompokDB, 15 browser serta lint/build/TypeScript lulus.
+
+
+## 19 Oktober 2026 — Fase 14 sebagian
+
+- Limit persisten login5 gagal/15 menit per akun/IP, tiket10/jam, pesan30/10 menit; replay tidak memakan kuota dua kali.
+- Audit event/config/korelasi/filter, hubungan gambar susulan/pesan publik, gate runtime dan panduan kategori/peninjauan.
+- Guard admin terisolasi dan integrasi/23 unit/30browser/startup negatif lulus; bukti serta retest di fase14.
+- Recharts tak digunakan dihapus; review tooling 9 temuan tetap terbuka. Provider Auth langsung belum memenuhi target, kebijakan final/kontak/jam belum ditetapkan; data dipertahankan sesuai arahan pengguna.
+- Persiapan pilot/serah-terima adalah template; Fase 15–17 ditunda,18–19 belum dilaksanakan.

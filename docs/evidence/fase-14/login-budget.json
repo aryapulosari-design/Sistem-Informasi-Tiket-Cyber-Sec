@@ -1,0 +1,11 @@
+{
+  "executedAt": "2026-10-19T03:47:41.126Z",
+  "ok": true,
+  "checks": [
+    "five concurrent pending/failures; sixth blocked per email and per IP",
+    "success does not consume failed quota; finish is idempotent",
+    "identity isolation",
+    "rolling window expiry",
+    "anonymous reserve/finish denied"
+  ]
+}

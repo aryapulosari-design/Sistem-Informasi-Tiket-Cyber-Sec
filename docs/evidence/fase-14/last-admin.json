@@ -1,0 +1,26 @@
+{
+  "executedAt": "2026-10-19T03:43:45.512Z",
+  "ok": true,
+  "results": [
+    {
+      "mode": "deactivate",
+      "oneWinner": true,
+      "oneLastAdminRejection": true,
+      "remainingActiveAdmins": 1,
+      "lastDemotionAndDeactivationDenied": true
+    },
+    {
+      "mode": "demote",
+      "oneWinner": true,
+      "oneLastAdminRejection": true,
+      "remainingActiveAdmins": 1,
+      "lastDemotionAndDeactivationDenied": true
+    }
+  ],
+  "hashes": {
+    "csirt_private.actor()": "0300c1bca3c4b2507e5f7a36744e5021717fa0d3d61c588d0249d55c7e4debc1",
+    "public.manage_account(uuid,text,boolean,text)": "805315e717051885ccedf6d81daa4ee16fed2e347da0ac496d79c85f39a06667"
+  },
+  "isolation": "Actual installed functions copied; only schema references and advisory lock namespace changed; synthetic profiles; schema removed",
+  "humanAccountsUnchanged": true
+}

@@ -11,6 +11,7 @@ export default async function CreateTicketPage() {
     <Link href="/lapor/dashboard" className="text-foreground underline">Kembali ke laporan saya</Link>
     <div><p className="page-eyebrow">Ruang kerja / Laporan baru</p><h1>Buat Laporan Insiden</h1><p className="page-description">Ceritakan kejadian yang Anda alami agar tim dapat menindaklanjutinya.</p></div>
     <div className="rounded-3xl border border-transparent bg-muted p-5">
+      <details className="mb-5 text-sm"><summary className="cursor-pointer font-semibold">Panduan kategori dan bantuan</summary><ul className="mt-3 list-disc space-y-2 pl-5"><li>Phishing / Penipuan: pesan atau tautan yang menipu dan meminta data.</li><li>Akun Diretas / Akses Ilegal: akun dipakai tanpa izin.</li><li>Malware / Virus: dugaan perangkat atau berkas berbahaya.</li><li>Website Error / Defaced: gangguan atau perubahan situs tanpa izin.</li><li>Kebocoran Data: data terpapar kepada pihak yang tidak berhak.</li><li>Lainnya: jelaskan kejadian jika kategori belum sesuai.</li></ul><p className="mt-3">Jangan sertakan sandi, OTP atau secret. Kontak bantuan: {campus.support_contact||'belum ditetapkan pengelola'}. Jam layanan: {campus.service_hours||'belum ditetapkan pengelola'}.</p></details>
       <ActionForm action={createIncidentAction} submitLabel="Kirim Laporan">
         <input type="hidden" name="request_key" value={crypto.randomUUID()}/>
         <label className="block" htmlFor="title">Judul laporan (10–150 karakter)</label>

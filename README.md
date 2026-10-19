@@ -44,7 +44,7 @@ Server development pada port yang sama perlu dihentikan sebelum npm.cmd start. B
 
 Next.js 16.4.2, React 18, TypeScript, Tailwind, Supabase Auth/PostgreSQL/private Storage, Nodemailer, Sharp; Vitest dan Playwright. APP_MODE=real adalah mode yang diuji. Konfigurasi tidak lengkap menimbulkan error, bukan fallback data demo. Mode demo memori lama hanya legacy development dan belum diregresi untuk seluruh alur baru; produksi menolaknya.
 
-Grafik/ekspor/realtime/email pembaruan/MFA lanjutan serta fitur P1/P2 lain ditunda. Batas FR/NFR/AT yang belum terpenuhi, termasuk rate limit PRD, audit lengkap, beban, restore dan deployment, tercatat pada RELEASE-GAPS. Nomor fase menunjukkan urutan pekerjaan, bukan durasi mingguan.
+Grafik/ekspor/realtime/email pembaruan/MFA lanjutan serta fitur P1/P2 lain ditunda. Antrean/filter/metrik lengkap tersedia sejak Fase13. Batas FR/NFR/AT yang belum terpenuhi, termasuk limit Auth langsung provider, kebijakan retensi, beban, restore dan deployment, tercatat pada RELEASE-GAPS. Nomor fase menunjukkan urutan pekerjaan, bukan durasi mingguan.
 
 ## Tim pada dokumen proyek
 
@@ -54,3 +54,6 @@ Daftar berikut mempertahankan identitas/peran yang sebelumnya ada pada repositor
 - System Analyst & Backend: Rahmat Rafi Indrayni (240605110157)
 - UI/UX Designer: Najwarizqa Aryandri (24060511060)
 - Frontend & QA Testing: Aldza Salwatul Aisy (240605110228)
+
+
+Pengerjaan lanjutan: Fase12–13 selesai; Fase14 dan batasnya dicatat pada laporan fase. Fase15–17 ditunda sesuai arahan pengguna. Panduan kontrol aplikasi: [SECURITY-OPERATIONS](docs/development/SECURITY-OPERATIONS.md); dokumen pilot/serah-terima adalah template, bukan hasil penerimaan.

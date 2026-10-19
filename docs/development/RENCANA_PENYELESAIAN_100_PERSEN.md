@@ -1,6 +1,6 @@
 # Rencana penyelesaian rilis pertama sampai 100 persen
 
-Tanggal: 19 Oktober 2026, Asia/Jakarta. Status: **Dikerjakan; Fase 12–13 selesai, Fase 14 dikerjakan; Fase 15–17 ditunda**. Dokumen ini tidak menyatakan fitur baru, pengujian, deployment, atau persetujuan sudah dilakukan.
+Tanggal: 19 Oktober 2026, Asia/Jakarta. Status: **Dikerjakan; Fase 12–13 selesai; Fase 14 sebagian (7/9 tugas); Fase 18–19 menunggu prasyarat; Fase 15–17 ditunda**. Checklist yang dicentang didukung laporan dan bukti fase; tugas terbuka serta persetujuan operasi tetap mengikuti keadaan sebenarnya.
 
 Dasar: [PRD](../PRD_Sistem_Tiket_Insiden_Siber_Kampus.md), [status Target A](STATUS.md), [gap rilis](RELEASE-GAPS.md), dan [perubahan UI terbaru](../UI-REDESIGN.md).
 
@@ -58,17 +58,19 @@ Persiapan lingkungan dan jadwal peserta dapat dilakukan pengguna sejak Fase 12 a
 
 ## 5. Fase 14 — Akun, pesan, pembatasan dan audit
 
-- [ ] F14-01 Uji guard admin aktif terakhir pada lingkungan terisolasi, termasuk dua perubahan role/nonaktif bersamaan. Buktikan minimal satu admin tetap aktif; jangan menonaktifkan admin manusia pada DB yang sedang dipakai.
-- [ ] F14-02 Lengkapi pembatas persisten sesuai usulan PRD: 5 login gagal per akun/IP dalam 15 menit, 10 tiket per pengguna/jam, 30 pesan per pengguna/10 menit. Nilai dapat dikonfigurasi; IP hanya dipercaya dari proxy yang dikonfigurasi. Uji konkurensi, jendela waktu, batas N/N+1 dan isolasi identitas.
+- [x] F14-01 Uji guard admin aktif terakhir pada lingkungan terisolasi, termasuk dua perubahan role/nonaktif bersamaan. Buktikan minimal satu admin tetap aktif; jangan menonaktifkan admin manusia pada DB yang sedang dipakai.
+- [x] F14-02 Lengkapi pembatas persisten sesuai usulan PRD: 5 login gagal per akun/IP dalam 15 menit, 10 tiket per pengguna/jam, 30 pesan per pengguna/10 menit. Nilai dapat dikonfigurasi; IP hanya dipercaya dari proxy yang dikonfigurasi. Uji konkurensi, jendela waktu, batas N/N+1 dan isolasi identitas.
 - [ ] F14-03 Pastikan retry/idempotensi tidak membuat tiket/pesan/notifikasi ganda atau menghabiskan kuota bisnis dua kali. Audit konfigurasi limit Supabase Auth dan uji jalur Auth langsung; jangan menganggap limit Server Action otomatis melindungi endpoint provider.
-- [ ] F14-04 Lengkapi audit pelaku, objek, jenis, waktu, nilai sebelum/sesudah dan ID korelasi; tambah filter/pagination. Buktikan hanya admin membaca audit menyeluruh dan pengguna aplikasi tidak dapat mengedit/menghapusnya. Isi rahasia tidak dicatat.
-- [ ] F14-05 Lengkapi hubungan gambar susulan dengan pesan publik sesuai FR05/10, memakai reservasi/finalisasi yang ada. Metadata lama tetap sah; jangan mengarang hubungan pesan historis. Uji kegagalan lintas layanan, retry dan quota.
-- [ ] F14-06 Pastikan isi serta visibilitas pesan dapat ditinjau sebelum dikirim dan pelapor dapat meminta peninjauan melalui pesan setelah Selesai. Gunakan form yang ada; layar preview atau tombol baru hanya bila memang diperlukan untuk memenuhi kebutuhan tersebut.
-- [ ] F14-07 Validasi seluruh konfigurasi wajib runtime saat startup: URL/public key, key server, origin aplikasi dan SMTP. Pisahkan variabel CLI seperti DATABASE_URL dari kebutuhan proses web. Build tidak perlu menghubungi SMTP/DB; readiness koneksi diuji terpisah dan tidak menampilkan rahasia.
-- [ ] F14-08 Tinjau dependensi runtime/tooling, dukungan React/Next dan peer lint. Perbaiki temuan keamanan yang relevan dengan pengujian kompatibilitas; jangan memakai audit fix --force sebagai pengganti review.
+- [x] F14-04 Lengkapi audit pelaku, objek, jenis, waktu, nilai sebelum/sesudah dan ID korelasi; tambah filter/pagination. Buktikan hanya admin membaca audit menyeluruh dan pengguna aplikasi tidak dapat mengedit/menghapusnya. Isi rahasia tidak dicatat.
+- [x] F14-05 Lengkapi hubungan gambar susulan dengan pesan publik sesuai FR05/10, memakai reservasi/finalisasi yang ada. Metadata lama tetap sah; jangan mengarang hubungan pesan historis. Uji kegagalan lintas layanan, retry dan quota.
+- [x] F14-06 Pastikan isi serta visibilitas pesan dapat ditinjau sebelum dikirim dan pelapor dapat meminta peninjauan melalui pesan setelah Selesai. Gunakan form yang ada; layar preview atau tombol baru hanya bila memang diperlukan untuk memenuhi kebutuhan tersebut.
+- [x] F14-07 Validasi seluruh konfigurasi wajib runtime saat startup: URL/public key, key server, origin aplikasi dan SMTP. Pisahkan variabel CLI seperti DATABASE_URL dari kebutuhan proses web. Build tidak perlu menghubungi SMTP/DB; readiness koneksi diuji terpisah dan tidak menampilkan rahasia.
+- [x] F14-08 Tinjau dependensi runtime/tooling, dukungan React/Next dan peer lint. Perbaiki temuan keamanan yang relevan dengan pengujian kompatibilitas; jangan memakai audit fix --force sebagai pengganti review.
 - [ ] F14-09 Lengkapi panduan kategori/kontak layanan dan prosedur retensi berdasarkan keputusan pengelola. Siapkan inventaris/dry-run serta audit; jangan mengaktifkan hapus permanen data historis sebelum kebijakan, backup dan kewenangan jelas.
 
 **Selesai jika:** AT02, AT15 dan bagian kode AT18 lulus; FR03/05/10/14, NFR03–05 terpenuhi; pembatas berlaku lintas proses dan jalur langsung diuji. Ketidakmampuan provider memenuhi usulan limit dicatat untuk penyelesaian teknis atau keputusan revisi PRD yang eksplisit, tidak ditutup diam-diam.
+
+**Hasil 19 Oktober:** F14-01/02/04–08 lulus dalam scope kode/local development. F14-03 masih terbuka karena percobaan Auth langsung keenam belum dibatasi provider; F14-09 menunggu kebijakan final/kontak/jam. Pengguna menyatakan belum ditetapkan dan meminta data dipertahankan. Inventaris dry-run tersedia; penghapusan tidak diaktifkan. Lihat [laporan Fase 14](phases/FASE-14.md). Fase 18–19 hanya dipersiapkan lewat template, belum dilaksanakan.
 
 ## 6. Fase 15 — Backup dan restore nyata
 

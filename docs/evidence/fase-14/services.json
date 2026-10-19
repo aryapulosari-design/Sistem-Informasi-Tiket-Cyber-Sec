@@ -1,0 +1,41 @@
+{
+  "executedAt": "2026-10-19T03:59:33.484Z",
+  "checks": [
+    {
+      "check": "public-config",
+      "ok": true,
+      "detail": "Only presence is reported; no credentials are printed."
+    },
+    {
+      "check": "admin-config",
+      "ok": true,
+      "detail": "Required for Auth administration."
+    },
+    {
+      "check": "database-config",
+      "ok": true,
+      "detail": "Complete connection URI required; password alone is insufficient."
+    },
+    {
+      "check": "supabase-connectivity",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "check": "invite-only",
+      "ok": true,
+      "detail": "Public signup must be disabled in Supabase Auth before account acceptance."
+    },
+    {
+      "check": "smtp-config",
+      "ok": true,
+      "detail": "No message is sent by this check."
+    },
+    {
+      "check": "smtp-connectivity",
+      "ok": true,
+      "detail": "Server authenticated; delivery not yet tested."
+    }
+  ],
+  "exitCode": 0
+}

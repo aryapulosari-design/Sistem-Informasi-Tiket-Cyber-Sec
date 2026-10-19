@@ -14,6 +14,8 @@ try {
   const rows=(await db.query(`select to_jsonb(t) as data from public.${table} t where ticket_id=$1 order by id`,[t.id])).rows.map(r=>r.data);
   data[table]=rows;counts[table]=rows.length;
  }
+ const audit=(await db.query('select to_jsonb(e) as data from public.audit_events e where target_id=$1 order by id',[t.id])).rows.map(r=>r.data);
+ data.audit_events=audit;counts.audit_events=audit.length;
  const snapshot={ticketId:t.id,number:t.number,status:ticket.status,version:ticket.version,counts,sha256:createHash('sha256').update(JSON.stringify(data)).digest('hex')};
  const compare=process.argv.includes('--compare');
  if(compare)assert.deepEqual(snapshot,JSON.parse(readFileSync('.test-secrets/restart-snapshot.json','utf8')));

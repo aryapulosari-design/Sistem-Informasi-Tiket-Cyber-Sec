@@ -69,7 +69,7 @@ npm.cmd run build
 npm.cmd start
 ```
 
-Buka http://localhost:3000. start.bat menjalankan development, bukan produksi. Konfigurasi publik hilang dan APP_MODE=demo pada produksi menyebabkan startup gagal. Kesiapan rahasia server/SMTP diperiksa melalui check:services; lihat batas pemeriksaan startup di RELEASE-GAPS.md.
+Buka http://localhost:3000. start.bat menjalankan development, bukan produksi. Konfigurasi publik/admin, APP_URL dan SMTP wajib saat startup real; demo produksi ditolak. Build memvalidasi konfigurasi publik tanpa menghubungi SMTP/DB. check:services memeriksa koneksi terpisah. Deployment remote memerlukan TRUSTED_IP_HEADER dari proxy yang menimpa header dan menutup akses langsung (SECURITY-OPERATIONS.md).
 
 ```powershell
 npm.cmd run lint
@@ -118,9 +118,12 @@ Fault injection dibatasi ke fixture/marker uji dan dipulihkan dalam finally. Jan
 ## Pemecahan masalah
 
 - SMTP 535/EAUTH: cocokkan EMAIL_USER dengan pemilik App Password; koreksi typo alamat, isi App Password privat, restart proses. check:services tidak mengirim email.
-- Login dibatasi: budget persisten aplikasi 10 percobaan/15 menit; tunggu jendela berakhir. Helper reset hanya untuk fixture uji, bukan bypass operator.
+- Login dibatasi: budget persisten aplikasi 5 login gagal per akun/IP dalam 15 menit; tunggu jendela berakhir. Helper reset hanya untuk fixture uji, bukan bypass operator.
 - Callback kembali ke login: periksa APP_URL, origin localhost/127.0.0.1, redirect provider, masa berlaku dan reuse tautan; minta tautan baru.
 - Error query/migrasi: periksa koneksi, versi ledger dan grants; error tidak diganti data kosong. Tombol Coba lagi mengambil ulang data setelah layanan pulih.
 - Lampiran: satu JPEG/PNG/WebP statis per kirim, <=5 MiB dan <=25 MP; total 10/50 MiB per tiket. cleanup-evidence.mjs default inventaris read-only; --apply hanya setelah operator meninjau prosedur DATABASE-OPERATIONS.md.
 - Port dipakai: hentikan proses server yang memang milik tugas ini atau pilih port lain beserta APP_URL/TEST_BASE_URL yang sama.
 - Mode demo memori lama bukan cadangan untuk alur baru dan belum diregresi; gunakan build lokal dengan Supabase nyata. Backend remote tetap memerlukan internet.
+
+
+Pembaruan Fase 14: kuota tiket10/jam dan pesan30/10menit, audit filter/korelasi, gambar susulan terkait pesan publik, serta inventaris retensi dry-run dijelaskan pada SECURITY-OPERATIONS.md. Konfigurasi Auth langsung provider masih gap, bukan otomatis terlindungi oleh Server Action.

@@ -10,6 +10,7 @@ const stages=[
  ['handling',['handling.spec.ts']],
  ['results',['results.spec.ts','polling.spec.ts']],
  ['queue',['queue.spec.ts']],
+ ['phase14',['phase14.spec.ts']],
  ['safety',['safety.spec.ts']],
  ['ui',['ui.spec.ts']],
 ];
