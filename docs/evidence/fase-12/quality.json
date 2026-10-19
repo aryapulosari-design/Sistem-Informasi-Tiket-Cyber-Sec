@@ -1,0 +1,14 @@
+{
+  "recordedAt": "2026-10-19T03:21:29.243Z",
+  "buildId": "5G_1Ci6ygTkHBVUI7KLNY",
+  "buildExit": 0,
+  "lintExit": 0,
+  "unitTests": 15,
+  "unitExit": 0,
+  "source": "Executed npm build/lint/test; build includes TypeScript check",
+  "publicSignupDisabled": true,
+  "smtpVerify": true,
+  "environment": "Production local localhost:3000; Supabase development; synthetic fixture data",
+  "phases15to17": "Deferred at user request",
+  "metadataEncodingFixed": true
+}

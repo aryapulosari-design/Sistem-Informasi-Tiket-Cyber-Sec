@@ -26,10 +26,10 @@ export function Button({
 }: ButtonProps) {
   const getVariantClasses = () => {
     switch (variant) {
-      case 'primary': return 'bg-[#059669] text-white hover:bg-[#047857]';
-      case 'secondary': return 'bg-slate-100 text-slate-900 hover:bg-slate-200';
-      case 'outline': return 'border border-slate-200 bg-white hover:bg-slate-100 hover:text-slate-900';
-      case 'ghost': return 'hover:bg-slate-100 hover:text-slate-900 text-slate-700';
+      case 'primary': return 'bg-primary text-white hover:bg-primary-hover';
+      case 'secondary': return 'bg-slate-100 text-foreground hover:bg-slate-200';
+      case 'outline': return 'border border-slate-200 bg-white hover:bg-slate-100 hover:text-foreground';
+      case 'ghost': return 'hover:bg-slate-100 hover:text-foreground text-[#474750]';
       case 'danger': return 'bg-red-600 text-white hover:bg-red-700';
       default: return '';
     }
@@ -45,7 +45,7 @@ export function Button({
   };
 
   const baseClasses = cn(
-    'inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+    'inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
     getVariantClasses(),
     getSizeClasses(),
     className

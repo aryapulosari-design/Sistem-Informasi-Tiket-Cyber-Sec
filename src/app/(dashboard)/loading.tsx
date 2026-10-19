@@ -1,1 +1,1 @@
-export default function Loading(){return <p role="status" className="rounded border bg-white p-6">Memuat data…</p>;}
+export default function Loading(){return <div role="status" className="surface space-y-5"><p className="text-sm text-muted-foreground">Memuat data…</p><div aria-hidden className="grid grid-cols-2 gap-4 motion-safe:animate-pulse"><div className="h-24 rounded-2xl bg-[#edecfe]"/><div className="h-24 rounded-2xl bg-[#e5f1ff]"/><div className="col-span-2 h-40 rounded-2xl bg-white"/></div></div>;}

@@ -7,7 +7,7 @@ interface CardProps {
 
 export function Card({ children, className }: CardProps) {
   return (
-    <div className={cn('rounded-lg border border-slate-200 bg-white text-slate-950 shadow-xs', className)}>
+    <div className={cn('rounded-3xl border border-transparent bg-muted text-foreground', className)}>
       {children}
     </div>
   );
@@ -22,7 +22,7 @@ export function CardTitle({ children, className }: { children: React.ReactNode; 
 }
 
 export function CardDescription({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <p className={cn('text-sm text-slate-500', className)}>{children}</p>;
+  return <p className={cn('text-sm text-muted-foreground', className)}>{children}</p>;
 }
 
 export function CardContent({ children, className }: { children: React.ReactNode; className?: string }) {

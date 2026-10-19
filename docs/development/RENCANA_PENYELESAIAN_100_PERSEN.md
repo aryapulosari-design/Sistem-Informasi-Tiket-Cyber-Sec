@@ -1,6 +1,6 @@
 # Rencana penyelesaian rilis pertama sampai 100 persen
 
-Tanggal: 19 Oktober 2026, Asia/Jakarta. Status: **Rencana; Fase 12–19 belum dimulai**. Dokumen ini tidak menyatakan fitur baru, pengujian, deployment, atau persetujuan sudah dilakukan.
+Tanggal: 19 Oktober 2026, Asia/Jakarta. Status: **Dikerjakan; Fase 12 selesai, Fase 13 dikerjakan; Fase 15–17 ditunda**. Dokumen ini tidak menyatakan fitur baru, pengujian, deployment, atau persetujuan sudah dilakukan.
 
 Dasar: [PRD](../PRD_Sistem_Tiket_Insiden_Siber_Kampus.md), [status Target A](STATUS.md), [gap rilis](RELEASE-GAPS.md), dan [perubahan UI terbaru](../UI-REDESIGN.md).
 
@@ -33,13 +33,15 @@ Syarat akhir:
 
 Persiapan lingkungan dan jadwal peserta dapat dilakukan pengguna sejak Fase 12 agar fase berikutnya tidak menunggu akses. Estimasi waktu kalender ditetapkan setelah akses staging, target restore, hosting dan jadwal peserta diketahui; rencana ini tidak menjanjikan tanggal selesai tanpa prasyarat tersebut.
 
+**Arahan pengguna 19 Oktober 2026:** Fase 15–17 ditunda. Pelaksanaan saat ini memprioritaskan Fase 12–14. Fase 15–17 tidak ditandai lulus; persiapan dokumen Fase 18–19 dapat dilakukan, sedangkan pilot, deployment dan kelulusan produksi menunggu prasyarat sebenarnya.
+
 ## 3. Fase 12 — Baseline UI terbaru
 
-- [ ] F12-01 Inventarisasi diff lokal, file baru, commit dan bukti UI. Pertahankan perubahan pengguna; jangan reset, menghapus, atau memasukkan semuanya ke satu commit tanpa pemeriksaan.
-- [ ] F12-02 Jalankan lint, typecheck, unit dan build terbaru. Jalankan pengujian redesign serta seluruh alur bisnis pada build tersebut, memakai context per role dan akun sintetis.
-- [ ] F12-03 Perbarui selector/test yang terdampak desain tanpa mengurangi assertion izin, transaksi atau persistensi. Pastikan menu mobile, keyboard, error dan field wajib tetap bekerja.
-- [ ] F12-04 Rekonsiliasi PRD dan RELEASE-GAPS dengan kode aktual. Catat build ID/commit, lingkungan, tanggal, hasil dan temuan; arsipkan bukti baru tanpa menimpa Fase 00–11.
-- [ ] F12-05 Perbaiki temuan penghambat, retest dan simpan perubahan yang sudah diperiksa secara terpisah. Tetapkan konfigurasi staging dan target restore yang dibutuhkan untuk fase berikutnya.
+- [x] F12-01 Inventarisasi diff lokal, file baru, commit dan bukti UI. Pertahankan perubahan pengguna; jangan reset, menghapus, atau memasukkan semuanya ke satu commit tanpa pemeriksaan.
+- [x] F12-02 Jalankan lint, typecheck, unit dan build terbaru. Jalankan pengujian redesign serta seluruh alur bisnis pada build tersebut, memakai context per role dan akun sintetis.
+- [x] F12-03 Perbarui selector/test yang terdampak desain tanpa mengurangi assertion izin, transaksi atau persistensi. Pastikan menu mobile, keyboard, error dan field wajib tetap bekerja.
+- [x] F12-04 Rekonsiliasi PRD dan RELEASE-GAPS dengan kode aktual. Catat build ID/commit, lingkungan, tanggal, hasil dan temuan; arsipkan bukti baru tanpa menimpa Fase 00–11.
+- [x] F12-05 Perbaiki temuan penghambat, retest dan simpan perubahan yang sudah diperiksa secara terpisah. Catat kebutuhan konfigurasi staging dan target restore; penyediaannya ditunda bersama Fase 15–17 sesuai arahan pengguna.
 
 **Selesai jika:** alur login → laporan bergambar → triase → proses → selesai → hasil pelapor, reopen, akses negatif dan restart lulus pada UI terbaru. Temuan kegagalan tidak disamarkan sebagai kelulusan versi lama.
 

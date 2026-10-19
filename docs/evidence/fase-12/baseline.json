@@ -1,0 +1,156 @@
+{
+  "recordedAt": "2026-10-19T02:57:01.233Z",
+  "baseCommit": "ef819a1f2165746d24576aa143651d4bc781cb34",
+  "files": [
+    {
+      "path": "src/app/(auth)/login/page.tsx",
+      "sha256": "7e6ac097f183ec18d61104cc640b4e07a5516c81fdd4df01df2e9817bc8bb7f7"
+    },
+    {
+      "path": "src/app/(auth)/lupa-sandi/page.tsx",
+      "sha256": "128dc9ce73fcbc9acda157da65ae91b25c4ae664dc9bb0666469a2cb1336e20d"
+    },
+    {
+      "path": "src/app/(dashboard)/admin/audit-log/page.tsx",
+      "sha256": "5b60ef85d3226385e08d0f81353d77daad65a29c53283fca8c593f831e0cd38c"
+    },
+    {
+      "path": "src/app/(dashboard)/admin/pengaturan/page.tsx",
+      "sha256": "4cff0e4728082887012c80caf6bb32da6d40c12c627ccc7e04d19c96770b948e"
+    },
+    {
+      "path": "src/app/(dashboard)/admin/pengguna/page.tsx",
+      "sha256": "aa2464748fb9f992823eb7063430147912f7db94e39f5567dd9e5d9d1b4ed1da"
+    },
+    {
+      "path": "src/app/(dashboard)/admin/statistik/page.tsx",
+      "sha256": "a1428524cb534940355ad928dc62bd834e02765ef932616834df297e94c353e8"
+    },
+    {
+      "path": "src/app/(dashboard)/error.tsx",
+      "sha256": "1a0ada06db980f7cad1ca75f520b989a826c23711ebc1b52f868ae382d5e98cd"
+    },
+    {
+      "path": "src/app/(dashboard)/it/tiket/[id]/page.tsx",
+      "sha256": "0264d52e518c07abffbefa45d0f836e5e509af3651904ed5dc1cba08902ec0f7"
+    },
+    {
+      "path": "src/app/(dashboard)/lapor/buat/page.tsx",
+      "sha256": "bd69a48f952deb8c84f88d2e28896524fec92d33b72628729225bcefaadcce93"
+    },
+    {
+      "path": "src/app/(dashboard)/lapor/dashboard/page.tsx",
+      "sha256": "3c96bd53ccdddd3984cd9583072a911af0aa78c1b36136e31c5a68d3a4901969"
+    },
+    {
+      "path": "src/app/(dashboard)/lapor/tiket/[id]/page.tsx",
+      "sha256": "586d0cd6377e7e821c7f9706215922e55439440c279d39146b14a0475d77574e"
+    },
+    {
+      "path": "src/app/(dashboard)/layout.tsx",
+      "sha256": "2d90700bea08ce7917f873b7abfee27289384738d316ab0c7d0feca03d07967a"
+    },
+    {
+      "path": "src/app/(dashboard)/loading.tsx",
+      "sha256": "ac47c0a270b671f9b0c43c99e0f7968179c0e7dc8aa966d5024677f51814ffe5"
+    },
+    {
+      "path": "src/app/(dashboard)/not-found.tsx",
+      "sha256": "4b50eba05f39167d8e383da409c4a151c8bd3a6278ce1ae11ebe5c0a27b09c3f"
+    },
+    {
+      "path": "src/app/(dashboard)/notifikasi/page.tsx",
+      "sha256": "d6a96c46377008561fe5e5968c4f07c51723630d78817bf79da5220074b6e537"
+    },
+    {
+      "path": "src/app/auth/set-password/page.tsx",
+      "sha256": "dc57e2c8b0a4cc6f86cb661def1868ef4628e98f15aca7f05161020b1fe76384"
+    },
+    {
+      "path": "src/app/global-error.tsx",
+      "sha256": "cb612a9d5caeaca9bd2ff885ea40fe6dcdb59bda07df1492fe53314f1954e524"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "32d9afb00c22f89026f634fefdc225d3b3db44e186c6b0bcd771ccae4b78d49f"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "ca0d92493acd5f3ec32e29af26fc4dd91ddf27aae26b0a7421053b391edd01a6"
+    },
+    {
+      "path": "src/components/evidence.tsx",
+      "sha256": "6881bb687f02eb5722b1185c8ca60a4045d43320a5d68ffcd0ac97d0d2e73685"
+    },
+    {
+      "path": "src/components/handling.tsx",
+      "sha256": "13af3c1ca6f4f1ac1c3ed9d2c1187228bda2ef9ed9c3d72164896a5a07fdd722"
+    },
+    {
+      "path": "src/components/layout/navbar.tsx",
+      "sha256": "d32090bf72117e7d0b8b33dc2fe5c0b36e4b7a68427a2dcaa4bbe1322707f98e"
+    },
+    {
+      "path": "src/components/layout/sidebar.tsx",
+      "sha256": "17b898c399a587af439042c58a391fb9cbca0d315276657070ce197ea8e0573a"
+    },
+    {
+      "path": "src/components/messages.tsx",
+      "sha256": "d8c6ae48f9daa87b67ff8663e662f16815b076bb90f1086cae50fa2aae227e55"
+    },
+    {
+      "path": "src/components/queue.tsx",
+      "sha256": "c706f38e24f38b05ab834eb485f6ca59ca067ae30851818c79e5ae5bec1f238c"
+    },
+    {
+      "path": "src/components/resolution.tsx",
+      "sha256": "87ac7a633b16e888708aaaf57a3e4d8afbdf1e8b79482dcb31467ce9390032a7"
+    },
+    {
+      "path": "src/components/ticket-history.tsx",
+      "sha256": "7a346d85841326f00d87e3900f1ac5b7a49069962f4e41559ecc40d37ea1fa06"
+    },
+    {
+      "path": "src/components/ticket-operations.tsx",
+      "sha256": "1dc9b33d3a1045b356fe640d1e42eed5f31bc61817a309b5127f3a4568870b8a"
+    },
+    {
+      "path": "src/components/ui/action-form.tsx",
+      "sha256": "44e9a8ca151c3c3d01e477977c8abb2e91a75c2ac4098e0180a485dd66008262"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "sha256": "8a2dc5a51e3bcf926402d4138b6f02e05b15d350e30cbc792153cd007beaecaf"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "sha256": "20194d17edfda8715f1b5a9be9b162a9b90d87929da45cf5ff1df43670efecaf"
+    },
+    {
+      "path": "src/lib/design-system.ts",
+      "sha256": "08e8ecb69ace0e15304ee4d83aaae252ab856071f59bdd78ba1365c2365c9a3b"
+    },
+    {
+      "path": "tailwind.config.ts",
+      "sha256": "591febe40b364883052d0b73ccb61336a10ee2fa5971153c60fd76eb29647229"
+    },
+    {
+      "path": "src/components/auth-shell.tsx",
+      "sha256": "82f4427be0ab40627adbf5aad3c0f1bcda1fc984a49fe0ced7d00127a79ede6c"
+    },
+    {
+      "path": "src/components/layout/activity-panel.tsx",
+      "sha256": "15def83f8e85f01ec9959e7a4ee5820601bbcc9a75349628b0b37e2f8ed32297"
+    },
+    {
+      "path": "src/components/overview.tsx",
+      "sha256": "db13d5c02cd7a364fd1a7bef2e8b99ef08626b2ce578a2684017b29c50ca036e"
+    },
+    {
+      "path": "tests/e2e/redesign.spec.ts",
+      "sha256": "5f4974f3aa3b9590c417fad73c7e0efa6a8f1737baff0b6485faa80a4a81b6cb"
+    }
+  ],
+  "userReviewDocumentPreserved": true,
+  "phases15to17": "Deferred by explicit user instruction"
+}

@@ -30,3 +30,9 @@ Pekerjaan berikutnya adalah gerbang produksi sesuai RELEASE-GAPS.md: penyelarasa
 ## Rencana lanjutan — 19 Oktober 2026
 
 [Rencana penyelesaian rilis pertama sampai 100 persen](RENCANA_PENYELESAIAN_100_PERSEN.md) membagi pekerjaan lanjutan menjadi Fase 12–19: regresi UI terbaru, kelengkapan fitur, keamanan/audit, backup/restore, beban/aksesibilitas, deployment, pilot dan serah terima. Seluruh fase lanjutan berstatus **Belum dimulai**; penyusunan rencana tidak menutup gap atau memberi bukti pengujian baru.
+
+Pelaksanaan 19 Oktober 2026: Fase 12 dikerjakan. Regresi build UI terbaru dimulai; perubahan lokal pengguna dipertahankan.
+
+Arahan pengguna 19 Oktober 2026: Fase 15–17 ditunda. Fase 12–14 tetap dilaksanakan; persiapan dokumen 18–19 tidak menggantikan pilot, pengujian layanan atau keputusan rilis.
+
+Fase 12 selesai: 32 browser pada build UI perbaikan, 15 unit, lint/build/TypeScript dan hash persistensi lulus. Lihat phases/FASE-12.md. Fase 13 dikerjakan.

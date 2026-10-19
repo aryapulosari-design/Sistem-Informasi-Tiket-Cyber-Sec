@@ -12,7 +12,7 @@ const stages=[
  ['safety',['safety.spec.ts']],
  ['ui',['ui.spec.ts']],
 ];
-const additionalStages=[['restart',['restart.spec.ts','persistence.spec.ts']],['demo-login',['demo-login.spec.ts']]];
+const additionalStages=[['restart',['restart.spec.ts','persistence.spec.ts']],['demo-login',['demo-login.spec.ts']],['redesign',['redesign.spec.ts']]];
 const from=process.argv[2]==='--from'?process.argv[3]:undefined;
 const core=process.argv[2]==='--core';
 const wanted=core?'core':from?'from-'+from:process.argv[2];

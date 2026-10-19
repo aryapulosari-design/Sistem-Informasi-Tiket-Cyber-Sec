@@ -48,6 +48,6 @@ export function ActionForm({ action, children, submitLabel, className = '', conf
       {result.fields && <ul>{Object.entries(result.fields).map(([field,text])=><li key={field}><a href={`#${field}`} className="underline">{text}</a></li>)}</ul>}
     </div>}
     <FieldErrors.Provider value={result?.fields||{}}><fieldset disabled={pending} className="space-y-4 min-w-0">{children}</fieldset></FieldErrors.Provider>
-    <button type="submit" disabled={pending||!hydrated} className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50">{pending?'Memproses…':submitLabel}</button>
+    <button type="submit" disabled={pending||!hydrated} className="min-h-11 max-w-full rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50">{pending?'Memproses…':submitLabel}</button>
   </form>;
 }

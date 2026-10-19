@@ -61,3 +61,5 @@ FR15/P1/P2: grafik, ekspor, email pembaruan, realtime/WebSocket, MFA lanjutan, S
 Bukti IBM, refleksi pribadi, kontribusi manusia dan penerimaan stakeholder harus disediakan manusia. Board eksternal tidak ditemukan/diubah; rencana sinkronisasi tersedia di BOARD-SYNC.md.
 
 Rencana penutupan gap disusun 19 Oktober 2026 pada [RENCANA_PENYELESAIAN_100_PERSEN.md](RENCANA_PENYELESAIAN_100_PERSEN.md). Fase 12–19 masih berupa rencana; status gap di atas tidak berubah menjadi selesai.
+
+Pembaruan 19 Oktober 2026: baseline UI terbaru lulus Fase 12 setelah perbaikan encoding metadata. Diagram status sederhana telah tersedia; grafik interaktif/tren lanjutan tetap P1. Fase 15–17 ditunda pengguna dan gap terkait tetap terbuka.

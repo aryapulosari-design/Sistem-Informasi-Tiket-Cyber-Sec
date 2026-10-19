@@ -91,3 +91,9 @@
 - Latihan build final localhost:3000 lulus 6 alur + 4 restart + 1 login; screenshot dan hash tiket 0085 tersimpan.
 - Board sync dan retrospective teknis disiapkan tanpa mengarang kontribusi/IBM/stakeholder.
 - Perubahan hanya harness, pengarsipan bukti dan dokumentasi; source aplikasi tetap build final Fase 10.
+
+## 19 Oktober 2026 — Fase 12
+
+- Baseline UI redesign diperiksa, dipertahankan dan diregresi pada build produksi.
+- Encoding title diperbaiki; 23 regresi + 5 redesign + 4 restart lulus, hash DB identik.
+- Bukti baru di fase-12; pengguna menunda Fase 15–17.

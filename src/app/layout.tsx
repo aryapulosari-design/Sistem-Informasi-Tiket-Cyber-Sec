@@ -9,7 +9,7 @@ export async function generateMetadata():Promise<Metadata>{const campus=await pu
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body className={cn('min-h-screen bg-[#F8FAFC] font-sans antialiased')}>
+      <body className={cn('min-h-screen bg-white font-sans antialiased')}>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:p-3">Lewati ke konten utama</a>
         {children}
       </body>

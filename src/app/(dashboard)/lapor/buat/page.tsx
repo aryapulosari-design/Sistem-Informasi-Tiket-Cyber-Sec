@@ -8,9 +8,9 @@ import {createIncidentAction} from '@/app/actions/incidents';
 export default async function CreateTicketPage() {
   await requirePageActor();const campus=await campusSettings();
   return <div className="mx-auto max-w-2xl space-y-6">
-    <Link href="/lapor/dashboard" className="text-emerald-700 underline">Kembali ke laporan saya</Link>
-    <h1 className="text-2xl font-bold">Buat Laporan Insiden</h1>
-    <div className="rounded-xl border bg-white p-5">
+    <Link href="/lapor/dashboard" className="text-foreground underline">Kembali ke laporan saya</Link>
+    <div><p className="page-eyebrow">Ruang kerja / Laporan baru</p><h1>Buat Laporan Insiden</h1><p className="page-description">Ceritakan kejadian yang Anda alami agar tim dapat menindaklanjutinya.</p></div>
+    <div className="rounded-3xl border border-transparent bg-muted p-5">
       <ActionForm action={createIncidentAction} submitLabel="Kirim Laporan">
         <input type="hidden" name="request_key" value={crypto.randomUUID()}/>
         <label className="block" htmlFor="title">Judul laporan (10–150 karakter)</label>
@@ -24,7 +24,7 @@ export default async function CreateTicketPage() {
         <textarea className="w-full rounded border p-3" id="description" name="description" aria-describedby="description-error" required minLength={20} maxLength={5000} rows={6}/><FieldError name="description"/>
         <label className="block" htmlFor="evidence">Lampiran screenshot (opsional)</label>
         <input className="block max-w-full" id="evidence" name="evidence" type="file" accept=".jpg,.jpeg,.png,.webp"/>
-        <p className="text-sm text-slate-600">Gambar statis maksimal 5 MiB / 25 megapiksel. Jika unggah gagal setelah tiket tersimpan, ulangi dengan isian dan gambar yang sama.</p>
+        <p className="text-sm text-muted-foreground">Gambar statis maksimal 5 MiB / 25 megapiksel. Jika unggah gagal setelah tiket tersimpan, ulangi dengan isian dan gambar yang sama.</p>
       </ActionForm>
     </div>
   </div>;

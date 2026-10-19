@@ -1,0 +1,15 @@
+{
+  "executedAt": "2026-10-19T03:19:00.755Z",
+  "baseURL": "http://localhost:3000",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "redesign",
+      "files": [
+        "redesign.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 185
+    }
+  ]
+}
