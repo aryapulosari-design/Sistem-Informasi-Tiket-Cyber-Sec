@@ -1,0 +1,13 @@
+{
+  "executedAt": "2026-10-19T03:26:28.712Z",
+  "checks": [
+    "active default excludes completed",
+    "twenty default hundred cap stable pagination",
+    "status urgency category assignee dates exact aggregates",
+    "literal filter injection",
+    "database filter validation",
+    "RLS reporter and assignee metadata isolation",
+    "inactive assignment automatically enters reassignment filter"
+  ],
+  "ok": true
+}

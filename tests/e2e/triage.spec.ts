@@ -15,5 +15,5 @@ test('staff finds, claims, triages and admin can reassign the same incident',asy
  await page.reload();await expect(page.getByRole('button',{name:'Simpan triase'})).toHaveCount(0);
  await admin.getByLabel('Petugas tujuan').selectOption(f.accounts.petugasA.id);await admin.getByLabel('Alasan penugasan/pengalihan').fill('Mengembalikan penugasan sintetis untuk demo penanganan berikutnya.');await admin.getByRole('button',{name:'Tetapkan petugas'}).click();await expect(admin.getByRole('status').filter({hasText:'Perubahan tersimpan'})).toBeVisible();
  }finally{await context.close();}
- await page.goto('/it/dashboard');await expect(page.locator('tbody tr')).toHaveCount(10);await page.getByRole('link',{name:'Berikutnya'}).click();await expect(page).toHaveURL(/page=2/);
+ await page.goto('/it/dashboard');await expect(page.locator('tbody tr')).toHaveCount(20);await page.getByRole('link',{name:'Berikutnya'}).click();await expect(page).toHaveURL(/page=2/);
 });

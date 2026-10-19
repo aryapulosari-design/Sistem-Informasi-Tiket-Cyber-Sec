@@ -25,3 +25,6 @@
 | APP-10-02 | Penugasan nonaktif terlabel kosong | Selesai; nama/nonaktif dipertahankan, tujuan assign aktif saja; UI dan pencabutan sesi lulus |
 
 Temuan harness/config dan semua retest Fase 10 ada di docs/evidence/fase-10/findings.md.
+
+
+Fase 13: asumsi pagination10 dan gap statistik/filter ditutup. Ketergesaan assertion navigasi harness serta inferensi tipe kartu diperbaiki; retest lulus (phases/FASE-13.md).

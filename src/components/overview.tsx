@@ -1,11 +1,12 @@
 import {ArrowUpRight,CheckCheck,Inbox,Ticket,Timer} from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
+import Link from 'next/link';
 
 export type IncidentStats={total:number;waiting:number;processing:number;critical:number;resolved:number};
 const tones=['bg-[#edecfe]','bg-[#e5f1ff]','bg-[#edecfe]','bg-[#e5f1ff]','bg-[#e3f5ef]'];
 
-export function StatCards({items}:{items:{label:string;value:number;hint:string;icon?:LucideIcon}[]}) {
-  return <dl className={`grid grid-cols-2 gap-3 sm:gap-5 ${items.length===5?'xl:grid-cols-5':'xl:grid-cols-4'}`}>{items.map(({label,value,hint,icon:Icon=Ticket},i)=><div key={label} className={`min-w-0 rounded-3xl p-4 sm:p-5 ${tones[i%tones.length]}`}><dt className="flex items-center justify-between gap-2 text-xs sm:text-sm"><span>{label}</span><Icon aria-hidden size={16} strokeWidth={1.5} className="shrink-0"/></dt><dd className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{value.toLocaleString('id-ID')}</dd><p className="mt-3 text-[11px] leading-relaxed text-[#5b5b69]">{hint}</p></div>)}</dl>;
+export function StatCards({items}:{items:{label:string;value:number;hint:string;href?:string;icon?:LucideIcon}[]}) {
+  return <dl className={`grid grid-cols-2 gap-3 sm:gap-5 ${items.length===5?'xl:grid-cols-5':'xl:grid-cols-4'}`}>{items.map(({label,value,hint,href,icon:Icon=Ticket},i)=><div key={label} className={`min-w-0 rounded-3xl p-4 sm:p-5 ${tones[i%tones.length]}`}><dt className="flex items-center justify-between gap-2 text-xs sm:text-sm"><span>{label}</span><Icon aria-hidden size={16} strokeWidth={1.5} className="shrink-0"/></dt><dd className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{href&&value>0?<Link href={href} aria-label={`Lihat tiket ${label}`} className="underline decoration-1 underline-offset-4">{value.toLocaleString('id-ID')}</Link>:value.toLocaleString('id-ID')}</dd><p className="mt-3 text-[11px] leading-relaxed text-[#5b5b69]">{hint}</p></div>)}</dl>;
 }
 
 export function OverviewCharts({stats,own=false}:{stats:IncidentStats;own?:boolean}) {

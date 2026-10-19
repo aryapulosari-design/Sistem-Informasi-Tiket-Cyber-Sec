@@ -1,0 +1,12 @@
+{
+  "recordedAt": "2026-10-19T03:41:39.275Z",
+  "buildId": "p7UpT-kF2sZ6RmHncfBFy",
+  "buildExit": 0,
+  "lintExit": 0,
+  "unitTests": 19,
+  "unitExit": 0,
+  "browserTests": 15,
+  "databaseGroups": 7,
+  "environment": "Production localhost:3000; Supabase development; synthetic fixtures",
+  "phases15to17": "Deferred by user"
+}

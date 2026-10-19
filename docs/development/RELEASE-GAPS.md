@@ -7,14 +7,14 @@
 | PRD | Yang tersedia / bukti | Selisih atau batas |
 | --- | --- | --- |
 | FR01–02 | Login/sesi/logout, undangan/reset inbox nyata; Fase 03/10 | Pengiriman konfigurasi deployment dan callback/domain produksi belum diuji |
-| FR03 | Role aman, akun nonaktif/sesi aktif ditolak, audit perubahan; assignment nonaktif tetap terlihat | Belum ada antrean pengalihan otomatis khusus; filter petugas nonaktif tersedia. Guard admin terakhir ada di SQL, tetapi cabang runner final dilewati karena multiadmin; perlu uji terisolasi |
+| FR03 | Role aman, akun nonaktif/sesi aktif ditolak, audit perubahan; assignment nonaktif tetap terlihat | Filter kebutuhan pengalihan otomatis tersedia sejak Fase 13; penugasan historis dipertahankan. Guard admin terakhir ada di SQL, tetapi cabang runner final dilewati karena multiadmin; perlu uji terisolasi |
 | FR04 | Validasi server/field, waktu unknown/UTC, nomor dan idempotensi; create/DB/unit | Panduan kanal bantuan dan penerimaan pengguna kampus perlu validasi stakeholder |
 | FR05 | Decode/re-encode, privat, quotas, pending/finalize/retry; Fase 05/10 | Gambar susulan memakai panel lampiran tiket terpisah, belum dikaitkan ke satu pesan publik. Cleanup CLI ada, scheduler/operator deployment belum disiapkan |
-| FR06 | Antrean TI/admin: search/filter/order/count/pagination nyata, error/empty terpisah | Halaman 10 baris, PRD default 20/maks 100. Daftar pelapor belum punya UI search/filter lengkap. Filter default masih mencakup Selesai di urutan bawah, belum terpisah secara default |
+| FR06 | Antrean TI/admin: search/filter/order/count/pagination nyata, error/empty terpisah | Ditutup Fase 13: default20/maks100, filter pelapor, antrean aktif default dan semua/Selesai eksplisit; browser/DB lulus |
 | FR07–09 | Claim atomik, versi, triase, assign, transisi, ringkasan/duplikat/reopen, respons pertama dari event; browser/DB | Latihan operator dan penerimaan keputusan urgensi belum dilakukan |
 | FR10–11 | Pesan append-only, internal terlindungi, teks aman, history semua siklus | Review sebelum kirim berupa textarea dan pilihan visibilitas; belum ada layar preview publik khusus atau tombol permintaan peninjauan tersendiri (pesan setelah Selesai tersedia) |
 | FR12 | Notifikasi atomik/dedupe, daftar/read isolation, polling <=60 detik halaman aktif | Belum uji beban/fan-out besar, background/halaman tidak aktif tidak dijanjikan realtime |
-| FR13 | Kartu total/status/triase/kritis dan agregasi nyata seluruh data sesuai akses/filter | Belum lengkap breakdown kategori/seluruh urgensi, kartu milik TI aktif, klik kartu menuju filter, serta periode/zona pada setiap ringkasan seperti PRD |
+| FR13 | Kartu total/status/triase/kritis dan agregasi nyata seluruh data sesuai akses/filter | Ditutup Fase 13: breakdown urgensi/kategori, milik TI aktif, drilldown dan periode/zona; count seluruh hasil serta pagination teruji |
 | FR14 | Audit akun/config nyata dan 20 event tiket terbaru, pagination akun; tanpa fitur edit/delete | Filter audit pelaku/objek/tanggal/tindakan belum ada; korelasi request dan kelengkapan audit retensi belum lengkap. Penerimaan audit menyeluruh belum diuji |
 | FR16 | Kampus/app/timezone/contact/hours admin, persisten, metadata/UI/email mengikuti; Fase 09/10 | Identitas/kontak/jam layanan aktual perlu persetujuan pemilik layanan |
 | NFR01–02 | Guard per request/action, RLS/grants, private Storage, akses negatif lewat token biasa; Fase 02–10 | Pemeriksaan deployment dan review keamanan independen belum dilakukan |
@@ -42,7 +42,7 @@ Lulus berarti skenario terukur pada development, tidak menutup batas FR/NFR di a
 | AT10 | Lulus transisi/ringkasan/duplikat/reopen |
 | AT11 | Lulus fault rollback dan replay notifikasi dedupe |
 | AT12 | Lulus internal tidak bocor di HTML/payload/query/notifikasi pelapor |
-| AT13 | Sebagian: exact total/filter/order lintas halaman lulus; kelengkapan UI/metrik FR06/13 belum penuh |
+| AT13 | Lulus development Fase 13: filter pelapor/TI/admin,20/100, defaultaktif, exact total/agregat/drilldown lintas halaman, pengalihan nonaktif, validasi dan RLS |
 | AT14 | Lulus penerima/read isolation/tautan/polling development |
 | AT15 | Sebagian: audit aktual tersedia; filter/correlation/kegiatan retensi dan penerimaan lengkap belum selesai |
 | AT16 | Sebagian: ukuran layar/keyboard Chromium lulus; beban/latensi/error-rate belum diuji |
@@ -63,3 +63,6 @@ Bukti IBM, refleksi pribadi, kontribusi manusia dan penerimaan stakeholder harus
 Rencana penutupan gap disusun 19 Oktober 2026 pada [RENCANA_PENYELESAIAN_100_PERSEN.md](RENCANA_PENYELESAIAN_100_PERSEN.md). Fase 12–19 masih berupa rencana; status gap di atas tidak berubah menjadi selesai.
 
 Pembaruan 19 Oktober 2026: baseline UI terbaru lulus Fase 12 setelah perbaikan encoding metadata. Diagram status sederhana telah tersedia; grafik interaktif/tren lanjutan tetap P1. Fase 15–17 ditunda pengguna dan gap terkait tetap terbuka.
+
+
+Fase 13 selesai 19 Oktober: AT menjadi 14 lulus, 4 sebagian (02/15/16/18), 1 belum (17) pada development; bukan kelulusan produksi. Baseline terbaru mengungguli baris historis di atas.

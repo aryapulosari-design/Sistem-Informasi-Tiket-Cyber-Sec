@@ -1,0 +1,23 @@
+{
+  "executedAt": "2026-10-19T03:41:11.810Z",
+  "baseURL": "http://localhost:3000",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "safety",
+      "files": [
+        "safety.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 54
+    },
+    {
+      "stage": "ui",
+      "files": [
+        "ui.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 104
+    }
+  ]
+}

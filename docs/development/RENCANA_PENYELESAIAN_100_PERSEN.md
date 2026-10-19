@@ -1,6 +1,6 @@
 # Rencana penyelesaian rilis pertama sampai 100 persen
 
-Tanggal: 19 Oktober 2026, Asia/Jakarta. Status: **Dikerjakan; Fase 12 selesai, Fase 13 dikerjakan; Fase 15–17 ditunda**. Dokumen ini tidak menyatakan fitur baru, pengujian, deployment, atau persetujuan sudah dilakukan.
+Tanggal: 19 Oktober 2026, Asia/Jakarta. Status: **Dikerjakan; Fase 12–13 selesai, Fase 14 dikerjakan; Fase 15–17 ditunda**. Dokumen ini tidak menyatakan fitur baru, pengujian, deployment, atau persetujuan sudah dilakukan.
 
 Dasar: [PRD](../PRD_Sistem_Tiket_Insiden_Siber_Kampus.md), [status Target A](STATUS.md), [gap rilis](RELEASE-GAPS.md), dan [perubahan UI terbaru](../UI-REDESIGN.md).
 
@@ -47,12 +47,12 @@ Persiapan lingkungan dan jadwal peserta dapat dilakukan pengguna sejak Fase 12 a
 
 ## 4. Fase 13 — Daftar, antrean dan metrik sesuai PRD
 
-- [ ] F13-01 Tambahkan pencarian/filter pada daftar pelapor dengan pembatasan pemilik tetap di query/RLS. Pertahankan filter ketika berpindah halaman.
-- [ ] F13-02 Gunakan pagination default 20, maksimum 100, tervalidasi server. Selaraskan RPC/query, seluruh pemanggil, perhitungan halaman, URL dan fixture/test yang masih mengasumsikan 10.
-- [ ] F13-03 Jadikan antrean aktif sebagai tampilan awal sesuai PRD; Selesai/semua tersedia melalui filter. Pertahankan prioritas triase dan urutan terlama yang stabil.
-- [ ] F13-04 Lengkapi statistik status, urgensi, kategori, belum ditugaskan dan tiket aktif milik TI. Kartu membuka filter terkait; periode serta zona waktu terlihat dan angka mengikuti cakupan yang sama.
-- [ ] F13-05 Tampilkan tiket petugas nonaktif dalam kebutuhan pengalihan admin secara otomatis lewat query/filter yang sesuai. Jangan mengganti petugas atau menghapus penugasan historis diam-diam.
-- [ ] F13-06 Uji data lintas halaman, total, urutan, kombinasi filter, hasil kosong/error, batas halaman dan pembacaan lintas pelapor. Gunakan query/agregasi yang sudah ada, hindari query per baris.
+- [x] F13-01 Tambahkan pencarian/filter pada daftar pelapor dengan pembatasan pemilik tetap di query/RLS. Pertahankan filter ketika berpindah halaman.
+- [x] F13-02 Gunakan pagination default 20, maksimum 100, tervalidasi server. Selaraskan RPC/query, seluruh pemanggil, perhitungan halaman, URL dan fixture/test yang masih mengasumsikan 10.
+- [x] F13-03 Jadikan antrean aktif sebagai tampilan awal sesuai PRD; Selesai/semua tersedia melalui filter. Pertahankan prioritas triase dan urutan terlama yang stabil.
+- [x] F13-04 Lengkapi statistik status, urgensi, kategori, belum ditugaskan dan tiket aktif milik TI. Kartu membuka filter terkait; periode serta zona waktu terlihat dan angka mengikuti cakupan yang sama.
+- [x] F13-05 Tampilkan tiket petugas nonaktif dalam kebutuhan pengalihan admin secara otomatis lewat query/filter yang sesuai. Jangan mengganti petugas atau menghapus penugasan historis diam-diam.
+- [x] F13-06 Uji data lintas halaman, total, urutan, kombinasi filter, hasil kosong/error, batas halaman dan pembacaan lintas pelapor. Gunakan query/agregasi yang sudah ada, hindari query per baris.
 
 **Selesai jika:** FR06/FR13 lengkap dan AT13 lulus di browser serta DB, termasuk statistik saat dataset lebih besar daripada satu halaman.
 

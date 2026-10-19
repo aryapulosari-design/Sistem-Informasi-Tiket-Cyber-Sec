@@ -29,3 +29,6 @@
 Sumber hasil: ../evidence/fase-10/suite-summary.json dan laporan per tahap. Total cakupan regresi browser 23 skenario ditambah 4 setelah restart, bukan satu klaim bahwa semua percobaan awal lulus. Kegagalan awal beserta perbaikan/retest disimpan di findings.md dan laporan awal. Integrasi database 10, lampiran 7, antrean 6, notifikasi 5 kelompok lulus; budget login/email diuji terpisah.
 
 Kelulusan Target A tidak berarti seluruh FR/NFR/AT PRD lulus produksi. Lihat RELEASE-GAPS.md. Uji admin terakhir pada test-database bersifat kondisional bila hanya ada satu admin aktif; cabang ini tidak dijalankan pada regresi final karena tersedia admin manusia dan fixture.
+
+
+19 Oktober — Fase 13: VIEW-02/AT13 lulus. Default20/maks100, filter pelapor, antrean aktif, metrik penuh/drilldown, periode/zona, pengalihan nonaktif dan RLS metadata: 7 kelompok DB, 3 browser antrean; regresi 6 inti+4 safety+2 UI lulus. Lihat phases/FASE-13.md dan evidence/fase-13.

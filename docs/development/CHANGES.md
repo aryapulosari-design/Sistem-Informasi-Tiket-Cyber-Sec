@@ -97,3 +97,10 @@
 - Baseline UI redesign diperiksa, dipertahankan dan diregresi pada build produksi.
 - Encoding title diperbaiki; 23 regresi + 5 redesign + 4 restart lulus, hash DB identik.
 - Bukti baru di fase-12; pengguna menunda Fase 15–17.
+
+
+## 19 Oktober 2026 — Fase 13
+
+- Filter bersama pelapor/TI/admin, pagination20/100, default aktif, statistik penuh dan drilldown sesuai cakupan.
+- Metadata petugas dibatasi pemilik dan filter kebutuhan pengalihan otomatis; tidak mengubah penugasan historis.
+- Migrasi maju0016 dan fixture pagination sintetis; 19 unit, 7 kelompokDB, 15 browser serta lint/build/TypeScript lulus.

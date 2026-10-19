@@ -9,6 +9,7 @@ const stages=[
  ['triage',['triage.spec.ts']],
  ['handling',['handling.spec.ts']],
  ['results',['results.spec.ts','polling.spec.ts']],
+ ['queue',['queue.spec.ts']],
  ['safety',['safety.spec.ts']],
  ['ui',['ui.spec.ts']],
 ];

@@ -1,0 +1,22 @@
+import {test,expect,type Page} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const f=JSON.parse(readFileSync('.test-secrets/fixtures.json','utf8'));
+async function login(page:Page,name:string){await page.goto('/login');await page.getByLabel('Email',{exact:true}).fill(f.accounts[name].email);await page.getByLabel('Sandi',{exact:true}).fill(f.accounts[name].password);await page.getByRole('button',{name:'Masuk',exact:true}).click();await expect(page).toHaveURL(/(lapor|it|admin)\/dashboard$/);}
+test('reporter filters and page size persist across pages and exact ticket search',async({page})=>{
+ test.setTimeout(120000);await login(page,'pelaporA');await expect(page.getByRole('combobox',{name:'Tiket per halaman'})).toHaveValue('20');
+ await page.getByRole('combobox',{name:'Kategori',exact:true}).selectOption('Lainnya');await page.getByRole('button',{name:'Terapkan filter'}).click();await expect(page.locator('main a[href^="/lapor/tiket/"]')).toHaveCount(20);
+ await page.getByRole('link',{name:'Berikutnya',exact:true}).click();await expect(page).toHaveURL(u=>u.searchParams.get('page')==='2');const p=new URL(page.url());expect(p.searchParams.get('category')).toBe('Lainnya');expect(p.searchParams.get('page')).toBe('2');expect(p.searchParams.get('status')).toBe('');
+ await page.getByRole('combobox',{name:'Tiket per halaman'}).selectOption('100');await page.getByRole('button',{name:'Terapkan filter'}).click();await expect(page.getByRole('navigation',{name:'Halaman laporan'})).toContainText('Halaman 1');await expect(page.getByRole('combobox',{name:'Tiket per halaman'})).toHaveValue('100');expect(await page.locator('main a[href^="/lapor/tiket/"]').count()).toBeLessThanOrEqual(100);
+ const t=JSON.parse(readFileSync('.test-secrets/core-ticket.json','utf8'));await page.getByRole('combobox',{name:'Kategori',exact:true}).selectOption('');await page.getByLabel('Cari nomor/judul').fill(t.number);await page.getByRole('button',{name:'Terapkan filter'}).click();await expect(page.locator('main a[href^="/lapor/tiket/"]')).toHaveCount(1);await expect(page.getByTestId('query-scope')).toContainText('Asia/Jakarta');await expect(page.getByRole('link',{name:'Lihat tiket Selesai'})).toHaveText('1');
+ await page.getByRole('link',{name:'Lihat tiket Selesai'}).click();expect(new URL(page.url()).searchParams.get('search')).toBe(t.number);await expect(page.locator('main a[href^="/lapor/tiket/"]')).toHaveCount(1);
+});
+test('staff active default and all-status pagination retain matching drilldown totals',async({page})=>{
+ test.setTimeout(120000);await login(page,'petugasA');await expect(page.getByRole('combobox',{name:'Status',exact:true})).toHaveValue('active');await expect(page.locator('tbody').getByText('Selesai',{exact:true})).toHaveCount(0);
+ await page.getByRole('combobox',{name:'Status',exact:true}).selectOption('');await page.getByRole('button',{name:'Terapkan filter'}).click();await expect(page.getByRole('link',{name:'Berikutnya',exact:true})).toHaveAttribute('href',/status=(?:&|$)/);await page.getByRole('link',{name:'Berikutnya',exact:true}).click();expect(new URL(page.url()).searchParams.get('status')).toBe('');await expect(page.getByRole('combobox',{name:'Status',exact:true})).toHaveValue('');
+ const category=page.getByRole('link',{name:'Kategori Lainnya',exact:true});const count=Number(await category.locator('strong').innerText());await category.click();await expect(page.getByRole('heading',{name:'Daftar Tiket ('+count+')',exact:true})).toBeVisible();expect(new URL(page.url()).searchParams.get('status')).toBe('');
+});
+test('admin summary links to filtered queue and rejects oversized page requests',async({page})=>{
+ await login(page,'admin');await page.goto('/admin/statistik');await expect(page.getByRole('heading',{name:'Ringkasan Insiden'})).toBeVisible();await expect(page.getByRole('combobox',{name:'Status',exact:true})).toHaveValue('');
+ const link=page.getByRole('link',{name:'Kategori Phishing / Penipuan',exact:true});const count=Number(await link.locator('strong').innerText());await link.click();await expect(page).toHaveURL(/admin\/dashboard\?/);await expect(page.getByRole('heading',{name:'Daftar Tiket ('+count+')',exact:true})).toBeVisible();expect(new URL(page.url()).searchParams.get('status')).toBe('');
+ await page.goto('/admin/dashboard?page_size=101');await expect(page.getByRole('alert').filter({hasText:'Parameter filter tidak valid'})).toBeVisible();
+});

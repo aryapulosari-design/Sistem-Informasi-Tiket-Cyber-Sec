@@ -27,10 +27,6 @@ export async function readHistory(id:string):Promise<TicketLog[]> {
   const {data,error}=await (await getServerSupabase()).from('ticket_logs').select('id,ticket_id,changed_by,action_type,action_note,visibility,new_status,new_urgency,details,created_at').eq('ticket_id',id).order('created_at').order('id');
   databaseFailure(error);return data as TicketLog[];
 }
-export async function ownTickets(reporter:string,page:number) {
-  const {data,error,count}=await (await getServerSupabase()).from('tickets').select(ticketColumns,{count:'exact'}).eq('reporter_id',reporter).order('created_at',{ascending:false}).order('id').range((page-1)*10,page*10-1);
-  databaseFailure(error);return {tickets:data as Ticket[],total:count||0};
-}
 export function pageNumber(value:unknown) {const parsed=z.coerce.number().int().min(1).max(100000).safeParse(value || 1);return parsed.success?parsed.data:1;}
 export async function staffMembers(activeOnly=true):Promise<Profile[]> {
   let query=(await getServerSupabase()).from('profiles').select('id,full_name,role,is_active').eq('role','tim_it').order('full_name');
@@ -41,7 +37,9 @@ export async function staffMembers(activeOnly=true):Promise<Profile[]> {
 export async function incidentPeople(id:string):Promise<Record<string,string>> {
   const {data,error}=await (await getServerSupabase()).rpc('incident_people',{p_id:id});databaseFailure(error);return data;
 }
-export async function searchTickets(filter:z.infer<typeof queueFilter>,own=false):Promise<{tickets:Ticket[];total:number;stats:{total:number;waiting:number;processing:number;critical:number;resolved:number}}> {
+export type QueueStats={total:number;received:number;waiting:number;processing:number;critical:number;resolved:number;unassigned:number;mine_active:number;needs_reassignment:number;by_urgency:Record<string,number>;by_category:Record<string,number>};
+export type QueueAssignee={id:string;full_name:string;is_active:boolean;eligible:boolean};
+export async function searchTickets(filter:z.infer<typeof queueFilter>,own=false):Promise<{tickets:Ticket[];total:number;page_size:number;assignees:QueueAssignee[];stats:QueueStats}> {
   const tz=(await campusSettings()).timezone;
   const from=filter.from?localDateTimeToUtc(filter.from+'T00:00',tz):'';
   const nextDay=filter.to?new Date(Date.parse(filter.to+'T00:00Z')+86400000).toISOString().slice(0,10):'';
