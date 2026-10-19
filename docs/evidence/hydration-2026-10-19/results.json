@@ -1,0 +1,42 @@
+{
+  "executedAt": "2026-10-19T04:18:50.104Z",
+  "gitBaseline": "f4cad13",
+  "reportedWarnings": 2,
+  "reportedExtraAttributes": [
+    "bis_skin_checked",
+    "bis_register",
+    "__processed_*"
+  ],
+  "sourceContainsExtraAttributes": false,
+  "serverHtmlContainsExtraAttributes": false,
+  "browser": "Playwright Chromium, fresh contexts without user extensions",
+  "checks": [
+    {
+      "baseURL": "http://localhost:3001",
+      "mode": "development Turbopack",
+      "passed": 1,
+      "hydrationErrors": 0,
+      "pageErrors": 0,
+      "seconds": 18.7
+    },
+    {
+      "baseURL": "http://localhost:3000",
+      "mode": "production",
+      "passed": 1,
+      "hydrationErrors": 0,
+      "pageErrors": 0,
+      "seconds": 13.7
+    }
+  ],
+  "coverage": [
+    "Login hydration and submit",
+    "Admin shared layout and queue",
+    "Dashboard document reload",
+    "Mobile menu client navigation to summary"
+  ],
+  "lintExit": 0,
+  "typecheckExit": 0,
+  "applicationSourceChanged": false,
+  "browserExtensionSettingsChanged": false,
+  "conclusion": "Reported mismatches contain injected DOM attributes absent from source and server HTML; no app hydration error reproduced in clean browser. User profile extension isolation remains necessary."
+}

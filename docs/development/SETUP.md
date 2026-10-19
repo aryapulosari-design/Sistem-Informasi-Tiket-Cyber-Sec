@@ -127,3 +127,20 @@ Fault injection dibatasi ke fixture/marker uji dan dipulihkan dalam finally. Jan
 
 
 Pembaruan Fase 14: kuota tiket10/jam dan pesan30/10menit, audit filter/korelasi, gambar susulan terkait pesan publik, serta inventaris retensi dry-run dijelaskan pada SECURITY-OPERATIONS.md. Konfigurasi Auth langsung provider masih gap, bukan otomatis terlindungi oleh Server Action.
+
+## Hydration warning akibat ekstensi browser
+
+Jika log menampilkan atribut tambahan bis_skin_checked, bis_register, atau __processed_*, periksa apakah ekstensi mengubah HTML sebelum React aktif. Dua laporan pengguna 19 Oktober 2026 memiliki pola ini di layout dan dashboard; atribut tersebut tidak ditemukan pada source maupun HTML server. Uji Chromium tanpa ekstensi pada development Turbopack localhost:3001 dan produksi localhost:3000 lulus tanpa hydration error.
+
+Untuk menghilangkan pemicunya pada browser pengguna:
+
+1. Buka aplikasi pada profil Tamu/browser tanpa ekstensi, lalu login kembali. Pastikan membuka port aplikasi yang sedang dipakai.
+2. Jika profil bersih normal, periksa ekstensi pada profil utama. Batasi akses ekstensi pengubah halaman ke localhost, atau identifikasi pemicunya satu per satu melalui halaman pengelolaan ekstensi. Tidak perlu mematikan perlindungan browser secara global.
+3. Muat ulang penuh dengan Ctrl+Shift+R setelah pengaturan akses diubah. Incognito hanya cocok bila ekstensi tersebut tidak diizinkan berjalan di Incognito.
+4. Jika masih terjadi pada profil bersih, simpan diff hydration terbaru; perbedaan text/class/value dari aplikasi memerlukan penelusuran tersendiri.
+
+Pemeriksaan otomatis: node scripts/test-e2e.mjs hydration (server harus sudah berjalan; TEST_BASE_URL mengikuti URL server). Test juga disertakan pada tahap ui regresi standar. Mencakup login, layout/antrean admin, reload, serta navigasi mobile ke ringkasan; memeriksa console hydration, JavaScript error dan atribut asing. Fixture hanya memakai akun sintetis yang sudah tersedia, tanpa perubahan tiket.
+
+Tidak menambahkan suppressHydrationWarning menyeluruh, mematikan SSR, atau menghapus atribut ekstensi lewat MutationObserver: perubahan tersebut menyamarkan/mengelilingi penyebab dan tidak mengendalikan ekstensi pengguna. Kode aplikasi tidak diubah karena masalah tidak tereproduksi pada browser bersih. Pengaturan ekstensi profil pribadi belum diubah oleh agen.
+
+Bukti: ../evidence/hydration-2026-10-19/results.json. Rujukan resmi: [Next.js hydration error](https://nextjs.org/docs/messages/react-hydration-error), yang mencantumkan modifikasi HTML oleh ekstensi sebagai salah satu penyebab.
