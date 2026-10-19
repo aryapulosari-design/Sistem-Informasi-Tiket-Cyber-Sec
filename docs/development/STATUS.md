@@ -26,3 +26,7 @@ Fase 00–11 selesai. Regresi produksi lokal Fase 10: 23 browser + 4 setelah res
 Aplikasi utama berjalan pada http://localhost:3000 dengan build produksi lokal dan Supabase nyata. Tiket demo INC-2026-0085, Selesai versi 10; panduan di DEMO.md. Setup, evidence, board sync dan retrospective teknis tersedia. Tidak ada deployment publik.
 
 Pekerjaan berikutnya adalah gerbang produksi sesuai RELEASE-GAPS.md: penyelarasan sisa P0, limit, audit/metrik/filter, backup/restore, beban, deployment/operasi dan validasi manusia. Board eksternal/IBM/refleksi/stakeholder belum diklaim selesai.
+
+## Rencana lanjutan — 19 Oktober 2026
+
+[Rencana penyelesaian rilis pertama sampai 100 persen](RENCANA_PENYELESAIAN_100_PERSEN.md) membagi pekerjaan lanjutan menjadi Fase 12–19: regresi UI terbaru, kelengkapan fitur, keamanan/audit, backup/restore, beban/aksesibilitas, deployment, pilot dan serah terima. Seluruh fase lanjutan berstatus **Belum dimulai**; penyusunan rencana tidak menutup gap atau memberi bukti pengujian baru.
