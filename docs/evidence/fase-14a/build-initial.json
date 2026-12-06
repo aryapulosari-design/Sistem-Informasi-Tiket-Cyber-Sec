@@ -1,0 +1,9 @@
+{
+  "executedAt": "2026-10-19T13:54:37.680Z",
+  "baselineCommit": "05e079b",
+  "buildId": "Ps2mA_tg2gK7yb4AGarqz",
+  "sourceHash": "087a79cd55bcc3b9152057c89f37a1b0958df168a3a9082d5e56326db905614b",
+  "baseURL": "http://localhost:3000",
+  "mode": "production-local",
+  "migration": "0020_reporter_queue_privacy.sql"
+}

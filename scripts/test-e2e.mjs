@@ -11,6 +11,7 @@ const stages=[
  ['results',['results.spec.ts','polling.spec.ts']],
  ['queue',['queue.spec.ts']],
  ['phase14',['phase14.spec.ts']],
+ ['reporter',['reporter-dashboard.spec.ts']],
  ['safety',['safety.spec.ts']],
  ['ui',['ui.spec.ts','hydration.spec.ts']],
 ];
@@ -21,7 +22,7 @@ const wanted=core?'core':from?'from-'+from:process.argv[2];
 const start=from?stages.findIndex(([name])=>name===from):-1;
 const selected=core?stages.filter(([name])=>['create','evidence','triage','handling','results'].includes(name)):from?(start<0?[]:stages.slice(start)):wanted?[...stages,...additionalStages].filter(([name])=>name===wanted):stages;
 if(!selected.length)throw new Error('Unknown stage');
-const phase=process.env.EVIDENCE_PHASE||'10';if(!/^\d{2}$/.test(phase))throw new Error('Invalid evidence phase');
+const phase=process.env.EVIDENCE_PHASE||'10';if(!/^\d{2}[a-z]?$/.test(phase))throw new Error('Invalid evidence phase');
 const results=[];const sanitize=s=>s.replace(/((?:token_hash|code|access_token|refresh_token)=)[^&\s"']+/g,'$1[REDACTED]');
 async function run(args) {
  return new Promise((resolve,reject)=>{

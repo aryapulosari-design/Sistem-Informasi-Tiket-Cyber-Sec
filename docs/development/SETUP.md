@@ -39,7 +39,7 @@ npm.cmd run check:services
 node scripts/migrate.mjs
 ```
 
-Runner menerapkan migrasi 0001–0015 berurutan, checksum ledger dan transaksi. Jangan menjalankan schema.sql historis sebagai setup dan jangan mengedit migrasi yang sudah terpasang. Migrasi ulang tanpa perubahan menjadi no-op. Detail operasi: DATABASE-OPERATIONS.md. test-migrations.mjs khusus database terpisah yang kosong; tidak digunakan pada database aktif dan tidak memerlukan reset database pengguna.
+Runner menerapkan seluruh migrasi berurutan (sampai 0020 pada Fase 14A), checksum ledger dan transaksi. Jangan menjalankan schema.sql historis sebagai setup dan jangan mengedit migrasi yang sudah terpasang. Migrasi ulang tanpa perubahan menjadi no-op. Detail operasi: DATABASE-OPERATIONS.md. test-migrations.mjs khusus database terpisah yang kosong; tidak digunakan pada database aktif dan tidak memerlukan reset database pengguna.
 
 ## Admin dan fixture
 
@@ -53,6 +53,14 @@ node scripts/fixtures.mjs
 Bootstrap membaca ADMIN_EMAIL/ADMIN_NAME. Alternatif --email berlaku bila ADMIN_EMAIL tidak diisi. Bootstrap adalah CLI terpercaya dengan hak admin; gunakan hanya untuk admin yang memang dituju. Pengulangan untuk email yang sudah ada membuat tautan recovery baru, sehingga tidak perlu dijalankan setiap startup. Pemilik membuka email saat APP_URL berjalan lalu menetapkan sandi sendiri. SMTP verify/accepted belum membuktikan penerimaan inbox; lakukan pemeriksaan inbox dan spam.
 
 Fixture berisi pelaporA/B, petugasA/B, admin, inactive dengan akun Auth nyata sintetis. Sandi acak hanya tersimpan pada .test-secrets/fixtures.json, ignored Git. Buka file privat itu secara lokal ketika demonstrasi; jangan salin ke laporan atau merekam layar sandi. Jangan menghapus manifest lalu membuat fixture ulang karena kehilangan hubungan dengan akun lama. Script menolak manifest project lain.
+
+Sebelum regresi browser lengkap atau tahap `reporter`, siapkan fixture Fase 14A pada project development yang sama, setelah aplikasi berjalan. PelaporA harus sudah memiliki lebih dari 20 tiket. Pada project baru yang belum memiliki data lintas halaman, jalankan `node scripts/test-e2e.mjs create` terlebih dahulu; tahap itu membuat satu laporan dan menyiapkan pagination bila diperlukan. Kemudian jalankan:
+
+```powershell
+node scripts/prepare-reporter-fixtures.mjs --development
+```
+
+Script memverifikasi manifest project, akun QA dan prasyarat pagination sebelum membuat fixture tambahan. Tiga akun dipertahankan di `.test-secrets/reporter-dashboard.json`: pelapor kosong, pelapor dengan satu laporan dan TI nonaktif. Akun satu laporan memiliki contoh pesan/riwayat publik dan internal. Tidak ada reset/penghapusan; jika akun kosong sudah dipakai melapor, script berhenti agar datanya tidak dihapus. Jangan memakai akun kosong ini untuk mengirim laporan manual. Tidak ada seed otomatis saat startup aplikasi.
 
 ## Menjalankan dan memeriksa
 
@@ -96,7 +104,7 @@ $env:EVIDENCE_PHASE='11'
 node scripts/test-e2e.mjs --core
 ```
 
---core melatih create/pagination, gambar, triase, penanganan dan hasil/polling secara berurutan. Selain tiket demo, tahap create menambah 12 tiket sintetis untuk pagination. Tahap individual: auth/create/evidence/triage/handling/results/safety/ui; --from handling melanjutkan dari sana. evidence membuat manifest tiket baru, sehingga triage dijalankan sesudah evidence, bukan pada tiket yang sudah diambil.
+--core melatih create/pagination, gambar, triase, penanganan dan hasil/polling secara berurutan. Tahap create membuat satu laporan dan hanya menambah 20 fixture pagination bila jumlah sebelumnya kurang dari 20; data lintas halaman yang sudah ada dipakai ulang. Tahap individual: auth/create/evidence/triage/handling/results/queue/phase14/reporter/safety/ui; --from handling melanjutkan dari sana. evidence membuat manifest tiket baru, sehingga triage dijalankan sesudah evidence, bukan pada tiket yang sudah diambil.
 
 Sesudah benar-benar stop/start server, jalankan node scripts/test-e2e.mjs restart. Script tidak merestart server secara otomatis. Snapshot hash opsional memakai snapshot-core-ticket.mjs sebelum stop dan --compare setelah start; laporan mengikuti EVIDENCE_PHASE (default fase-10). Jangan menjalankan pengujian browser dan integrasi fixture bersamaan karena keduanya mengubah penugasan/status akun.
 
@@ -106,6 +114,7 @@ Integrasi development, jalankan satu per satu:
 node scripts/test-database.mjs
 node scripts/test-evidence.mjs
 node scripts/test-queue.mjs
+node scripts/test-reporter-dashboard.mjs
 node scripts/test-notifications.mjs
 node scripts/test-login-budget.mjs
 node scripts/test-mail-budget.mjs

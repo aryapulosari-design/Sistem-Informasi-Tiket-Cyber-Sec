@@ -1,0 +1,58 @@
+{
+  "executedAt": "2026-10-19T14:20:10.749Z",
+  "tables": {
+    "tickets": {
+      "before": 165,
+      "after": 171,
+      "missing": 0,
+      "existingRowsChanged": 0
+    },
+    "ticket_logs": {
+      "before": 403,
+      "after": 446,
+      "missing": 0,
+      "existingRowsChanged": 0
+    },
+    "ticket_messages": {
+      "before": 97,
+      "after": 112,
+      "missing": 0,
+      "existingRowsChanged": 0
+    },
+    "ticket_attachments": {
+      "before": 21,
+      "after": 25,
+      "missing": 0,
+      "existingRowsChanged": 0
+    },
+    "notifications": {
+      "before": 1082,
+      "after": 1171,
+      "missing": 0,
+      "existingRowsChanged": 0
+    },
+    "audit_events": {
+      "before": 463,
+      "after": 516,
+      "missing": 0,
+      "existingRowsChanged": 0
+    },
+    "profiles": {
+      "before": 9,
+      "after": 12,
+      "missing": 0,
+      "existingRowsChanged": 0
+    }
+  },
+  "campusSettingsRestored": true,
+  "migrationChecksumAndFunctionBodiesMatch": true,
+  "faultInjectionRestored": true,
+  "counts": {
+    "all_tickets": 171,
+    "reporter_a": 153
+  },
+  "buildId": "2G2u5Yrq259wevbCFSicj",
+  "sourceMatchesBuild": true,
+  "nonFixtureProfilesUnchanged": true,
+  "ok": true
+}

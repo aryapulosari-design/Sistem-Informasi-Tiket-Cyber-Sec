@@ -1,6 +1,8 @@
 # Selisih terhadap PRD dan kesiapan rilis
 
-Pembaruan 19 Oktober 2026: Fase 12–13 selesai, Fase 14 sebagian; detail terbaru di phases/FASE-14.md. Fase 15–17 ditunda, Fase 18–19 belum dilaksanakan.
+Pembaruan 19 Oktober 2026: Fase 12–13 dan 14A selesai pada development, Fase 14 sebagian. Detail terbaru: [Fase 14A](phases/FASE-14A.md). Fase 15–17 ditunda, Fase 18–19 belum dilaksanakan.
+
+Fase 14A mempertahankan FR06/13 saat menyederhanakan halaman pribadi. Metadata status/kelayakan petugas dan filter kebutuhan pengalihan dibatasi di server untuk pelapor melalui migrasi 0020; `own` bukan sumber izin. Validasi mencakup 41 skenario browser, 23 unit dan 14 kelompok integrasi DB; seluruh baris awal pada tujuh tabel tetap identik. Batas operasional/provider di bawah dan penerimaan manusia tetap terbuka; hasil ini bukan audit keamanan independen seluruh aplikasi.
 
 Riwayat 18 Oktober 2026. Target A Fase 00–11 adalah demo alur inti dengan akun dan database nyata, data sintetis. Checklist produksi pada dokumen fase tetap terbuka sampai bukti di lingkungan tujuan tersedia. Tidak ada deployment publik atau persetujuan pilot yang diklaim.
 

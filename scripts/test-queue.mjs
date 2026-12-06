@@ -42,5 +42,5 @@ try{
 finally{
  if(deactivated){const restored=await operator.rpc('manage_account',{p_id:f.accounts.petugasB.id,p_role:'tim_it',p_active:true,p_reason:'Memulihkan fixture setelah uji antrean pengalihan.'});if(restored.error)safeDatabaseError(restored.error);}
  await db.end();
- const phase=process.env.EVIDENCE_PHASE||'13';assert.match(phase,/^\d{2}$/);const dir='docs/evidence/fase-'+phase;mkdirSync(dir,{recursive:true});writeFileSync(dir+'/queue-integration.json',JSON.stringify({executedAt:new Date().toISOString(),checks,ok:!process.exitCode},null,2));
+ const phase=process.env.EVIDENCE_PHASE||'13';assert.match(phase,/^\d{2}[a-z]?$/);const dir='docs/evidence/fase-'+phase;mkdirSync(dir,{recursive:true});writeFileSync(dir+'/queue-integration.json',JSON.stringify({executedAt:new Date().toISOString(),checks,ok:!process.exitCode},null,2));
 }

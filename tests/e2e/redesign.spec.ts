@@ -44,7 +44,9 @@ for(const [account,routes] of [
         if(route!=='/auth/set-password')await expect(page.getByRole('button',{name:'Keluar',exact:true})).toBeVisible();
       }
       await page.goto(routes[0]);
-      await expect(page.getByRole('region',{name:'Distribusi status tiket'})).toBeVisible();
+      await expect(page.getByRole('heading',{name:account==='pelaporA'?'Laporan Saya':account==='petugasA'?'Dashboard Tim IT':'Dashboard Admin',exact:true})).toBeVisible();
+      if(account==='pelaporA')await expect(page.getByRole('region',{name:'Distribusi status tiket'})).toHaveCount(0);
+      else await expect(page.getByRole('region',{name:'Distribusi status tiket'})).toBeVisible();
       if(width===360||width===1920)await page.screenshot({path:`${screenshots}/${account}-${width}.png`,fullPage:true});
     }
   });

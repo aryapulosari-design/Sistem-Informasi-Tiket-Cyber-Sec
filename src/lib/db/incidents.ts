@@ -38,8 +38,8 @@ export async function staffMembers(activeOnly=true):Promise<Profile[]> {
 export async function incidentPeople(id:string):Promise<Record<string,string>> {
   const {data,error}=await (await getServerSupabase()).rpc('incident_people',{p_id:id});databaseFailure(error);return data;
 }
-export type QueueStats={total:number;received:number;waiting:number;processing:number;critical:number;resolved:number;unassigned:number;mine_active:number;needs_reassignment:number;by_urgency:Record<string,number>;by_category:Record<string,number>};
-export type QueueAssignee={id:string;full_name:string;is_active:boolean;eligible:boolean};
+export type QueueStats={total:number;received:number;waiting:number;processing:number;critical:number;resolved:number;unassigned:number;mine_active:number;needs_reassignment?:number;by_urgency:Record<string,number>;by_category:Record<string,number>};
+export type QueueAssignee={id:string;full_name:string;is_active?:boolean;eligible?:boolean};
 export async function searchTickets(filter:z.infer<typeof queueFilter>,own=false):Promise<{tickets:Ticket[];total:number;page_size:number;assignees:QueueAssignee[];stats:QueueStats}> {
   const tz=(await campusSettings()).timezone;
   const from=filter.from?localDateTimeToUtc(filter.from+'T00:00',tz):'';

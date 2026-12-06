@@ -20,7 +20,7 @@ try {
  const compare=process.argv.includes('--compare');
  if(compare)assert.deepEqual(snapshot,JSON.parse(readFileSync('.test-secrets/restart-snapshot.json','utf8')));
  else writeFileSync('.test-secrets/restart-snapshot.json',JSON.stringify(snapshot));
- const phase=process.env.EVIDENCE_PHASE||'10';assert.match(phase,/^\d{2}$/);const directory='docs/evidence/fase-'+phase;
+ const phase=process.env.EVIDENCE_PHASE||'10';assert.match(phase,/^\d{2}[a-z]?$/);const directory='docs/evidence/fase-'+phase;
  mkdirSync(directory,{recursive:true});
  writeFileSync(directory+'/restart-db-'+(compare?'after':'before')+'.json',JSON.stringify({executedAt:new Date().toISOString(),...snapshot,...(compare?{identical:true}:{})},null,2));
  console.log(JSON.stringify({ok:true,compare,...snapshot}));

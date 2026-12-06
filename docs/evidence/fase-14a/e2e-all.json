@@ -1,0 +1,99 @@
+{
+  "executedAt": "2026-10-19T14:18:57.193Z",
+  "baseURL": "http://localhost:3000",
+  "ordinaryUserSessions": true,
+  "results": [
+    {
+      "stage": "auth",
+      "files": [
+        "login.spec.ts",
+        "auth.spec.ts",
+        "signup.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 82
+    },
+    {
+      "stage": "create",
+      "files": [
+        "create.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 35
+    },
+    {
+      "stage": "evidence",
+      "files": [
+        "evidence.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 55
+    },
+    {
+      "stage": "triage",
+      "files": [
+        "triage.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 48
+    },
+    {
+      "stage": "handling",
+      "files": [
+        "handling.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 87
+    },
+    {
+      "stage": "results",
+      "files": [
+        "results.spec.ts",
+        "polling.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 35
+    },
+    {
+      "stage": "queue",
+      "files": [
+        "queue.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 41
+    },
+    {
+      "stage": "phase14",
+      "files": [
+        "phase14.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 56
+    },
+    {
+      "stage": "reporter",
+      "files": [
+        "reporter-dashboard.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 67
+    },
+    {
+      "stage": "safety",
+      "files": [
+        "safety.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 68
+    },
+    {
+      "stage": "ui",
+      "files": [
+        "ui.spec.ts",
+        "hydration.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 120
+    }
+  ]
+}

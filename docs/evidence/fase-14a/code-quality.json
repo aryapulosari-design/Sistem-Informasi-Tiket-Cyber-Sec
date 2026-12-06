@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-10-19T14:10:26.017Z",
+  "buildId": "2G2u5Yrq259wevbCFSicj",
+  "sourceHash": "1aea08e3c5132301146227789a4d971cb1cb485eef1aaa2605cfa0a5db3b1ed3",
+  "checks": {
+    "lint": {
+      "exitCode": 0
+    },
+    "typecheck": {
+      "exitCode": 0
+    },
+    "unit": {
+      "exitCode": 0,
+      "files": 8,
+      "tests": 23
+    },
+    "productionBuild": {
+      "exitCode": 0
+    }
+  },
+  "targetedFilterRetest": {
+    "passed": 1,
+    "includes": [
+      "URL and selected status agree",
+      "all filters retained",
+      "browser back and forward",
+      "public message visible; internal content absent"
+    ]
+  }
+}

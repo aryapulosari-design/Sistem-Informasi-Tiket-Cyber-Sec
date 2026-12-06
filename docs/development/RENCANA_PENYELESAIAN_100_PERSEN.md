@@ -1,8 +1,10 @@
 # Rencana penyelesaian rilis pertama sampai 100 persen
 
-Tanggal: 19 Oktober 2026, Asia/Jakarta. Status: **Dikerjakan; Fase 12–13 selesai; Fase 14 sebagian (7/9 tugas); Fase 18–19 menunggu prasyarat; Fase 15–17 ditunda**. Checklist yang dicentang didukung laporan dan bukti fase; tugas terbuka serta persetujuan operasi tetap mengikuti keadaan sebenarnya.
+Tanggal: 19 Oktober 2026, Asia/Jakarta. Status: **Dikerjakan; Fase 12–13 dan 14A selesai; Fase 14 sebagian (7/9 tugas); Fase 18–19 menunggu prasyarat; Fase 15–17 ditunda**. Checklist yang dicentang didukung laporan dan bukti fase; tugas terbuka serta persetujuan operasi tetap mengikuti keadaan sebenarnya.
 
 Dasar: [PRD](../PRD_Sistem_Tiket_Insiden_Siber_Kampus.md), [status Target A](STATUS.md), [gap rilis](RELEASE-GAPS.md), dan [perubahan UI terbaru](../UI-REDESIGN.md).
+
+Tambahan 19 Oktober 2026: [Fase 14A — Perbaikan dashboard pelapor dan batas informasi](phases/FASE-14A.md) **selesai pada development (6/6 tahap)**. Fase tambahan ini tidak mengubah hasil fase sebelumnya atau penundaan Fase 15–17.
 
 ## 1. Arti selesai 100 persen
 
@@ -25,6 +27,7 @@ Syarat akhir:
 | 12 | Pastikan baseline UI terbaru stabil | Regresi build terbaru dan daftar selisih final | Kode dan fixture lokal tersedia |
 | 13 | Lengkapi antrean, daftar pelapor dan metrik | FR06/13 lengkap, AT13 ditutup | Fase 12 lulus |
 | 14 | Tutup gap akun, pesan, keamanan dan audit | Kontrol abuse, audit lengkap, startup aman | Fase 13; keputusan awal operasi dicatat |
+| 14A | Sederhanakan dashboard pelapor dan batasi informasi operasional | Daftar pribadi lebih mudah ditemukan, filter P0 dan isolasi data tetap teruji | Baseline lokal Fase 13–14 tersedia; tidak menunggu penutupan gap operasional Fase 14 |
 | 15 | Backup dan latihan restore | DB+Storage pulih, AT17 ditutup | Fase 14; staging/target restore tersedia |
 | 16 | Regresi final, beban dan aksesibilitas | AT16 dan seluruh regresi lulus | Fase 15; lingkungan beban terisolasi |
 | 17 | Verifikasi lingkungan deployment | Kandidat rilis HTTPS, SMTP, monitoring dan rollback teruji | Fase 16; akses hosting/domain |
@@ -71,6 +74,10 @@ Persiapan lingkungan dan jadwal peserta dapat dilakukan pengguna sejak Fase 12 a
 **Selesai jika:** AT02, AT15 dan bagian kode AT18 lulus; FR03/05/10/14, NFR03–05 terpenuhi; pembatas berlaku lintas proses dan jalur langsung diuji. Ketidakmampuan provider memenuhi usulan limit dicatat untuk penyelesaian teknis atau keputusan revisi PRD yang eksplisit, tidak ditutup diam-diam.
 
 **Hasil 19 Oktober:** F14-01/02/04–08 lulus dalam scope kode/local development. F14-03 masih terbuka karena percobaan Auth langsung keenam belum dibatasi provider; F14-09 menunggu kebijakan final/kontak/jam. Pengguna menyatakan belum ditetapkan dan meminta data dipertahankan. Inventaris dry-run tersedia; penghapusan tidak diaktifkan. Lihat [laporan Fase 14](phases/FASE-14.md). Fase 18–19 hanya dipersiapkan lewat template, belum dilaksanakan.
+
+### Tambahan: Fase 14A — Perbaikan dashboard pelapor
+
+Rincian urutan, enam tahap, batas perubahan dan bukti tersedia di [laporan Fase 14A](phases/FASE-14A.md). Halaman pribadi diringkas, filter FR06 dan metrik FR13 dipertahankan, metadata operasional dibatasi melalui migrasi 0020 berdasarkan sesi, dan nilai form diselaraskan dengan URL drilldown. Validasi: 41 skenario browser, 23 unit, 14 kelompok integrasi DB serta lint/TypeScript/build lulus. Riwayat awal tetap identik; data QA tambahan dipertahankan. [Panduan cek langsung](UJI_MANUAL_DASHBOARD_PELAPOR.md) tersedia. Checklist tambahan dicatat terpisah dari tugas Fase 14; penerimaan manusia dan gerbang produksi tetap terbuka.
 
 ## 6. Fase 15 — Backup dan restore nyata
 

@@ -1,0 +1,15 @@
+{
+  "executedAt": "2026-10-19T14:20:39.495Z",
+  "ok": true,
+  "ordinaryUserTokens": true,
+  "readOnly": true,
+  "checks": [
+    "many: owner totals, status metrics, own=false isolation, minimal assignees, operational filters denied, profiles/audit/notifications",
+    "other: owner totals, status metrics, own=false isolation, minimal assignees, operational filters denied, profiles/audit/notifications",
+    "empty: owner totals, status metrics, own=false isolation, minimal assignees, operational filters denied, profiles/audit/notifications",
+    "one: owner totals, status metrics, own=false isolation, minimal assignees, operational filters denied, profiles/audit/notifications",
+    "20/50/100 pagination, disjoint pages, all required filters and full-result aggregates",
+    "public message/people retained; internal messages/events and cross-owner tickets/people denied",
+    "TI/admin reassignment uses actual eligibility; personal-view parameter does not remove authorized operational access"
+  ]
+}

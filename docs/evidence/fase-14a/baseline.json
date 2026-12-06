@@ -1,0 +1,40 @@
+{
+  "executedAt": "2026-10-19T13:43:53.584Z",
+  "commit": "05e079b",
+  "counts": {
+    "total": 165,
+    "reporter_a": 149,
+    "reporter_b": 2
+  },
+  "reporterStatusCounts": {
+    "total": 149,
+    "received": 135,
+    "processing": 6,
+    "resolved": 8
+  },
+  "reporterAssigneeFields": [
+    "eligible",
+    "full_name",
+    "id",
+    "is_active"
+  ],
+  "historicalSnapshot": "private; IDs and hashes retained for end-of-phase comparison",
+  "filesReviewed": [
+    "Queue (four route callers)",
+    "OverviewCharts/StatCards",
+    "ActivityPanel/dashboard layout",
+    "searchTickets/queueFilter",
+    "incident_assignees/search_incidents/profiles RLS",
+    "queue/redesign/ui/hydration/safety tests"
+  ],
+  "roleContract": {
+    "reporter": "own tickets, public history/messages/images, related assignee IDs/names; no lifecycle flags or reassignment filter",
+    "staff": "operational metadata, reassignment and queue metrics retained",
+    "own": "personal view only; authorization uses authenticated DB role and RLS"
+  },
+  "guidesRead": [
+    "Next local server/client components",
+    "Next local Playwright",
+    "Next local error handling"
+  ]
+}

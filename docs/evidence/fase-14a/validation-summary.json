@@ -1,0 +1,28 @@
+{
+  "executedAt": "2026-10-19T14:25:38.666Z",
+  "ok": true,
+  "buildId": "2G2u5Yrq259wevbCFSicj",
+  "sourceHash": "1aea08e3c5132301146227789a4d971cb1cb485eef1aaa2605cfa0a5db3b1ed3",
+  "browser": {
+    "main": 36,
+    "redesign": 5,
+    "unique": 41,
+    "additionalTargetedRetests": 2,
+    "strictScreenshotRetest": 1
+  },
+  "unit": 23,
+  "databaseGroups": 14,
+  "historyPreserved": true,
+  "migrationAndFunctionDefinitionsMatch": true,
+  "secretsFound": 0,
+  "viewports": [
+    360,
+    768,
+    1280,
+    1920
+  ],
+  "manualUserAcceptance": "not yet performed; guide available at docs/development/UJI_MANUAL_DASHBOARD_PELAPOR.md",
+  "productionReadiness": "not claimed; deferred phases and existing gaps remain",
+  "documentationChecked": true,
+  "phaseTasksCompleted": 6
+}

@@ -1,0 +1,15 @@
+{
+  "executedAt": "2026-10-19T14:04:54.609Z",
+  "ok": true,
+  "setup": "explicit --development; fixture project and synthetic profile ownership verified",
+  "accountsRetained": 3,
+  "reporterCases": {
+    "empty": 0,
+    "one": 1,
+    "multi": 151
+  },
+  "inactiveStaff": true,
+  "publicAndInternalFixtures": true,
+  "existingAccountsAndTicketsPreserved": true,
+  "credentials": "private ignored file; not printed"
+}

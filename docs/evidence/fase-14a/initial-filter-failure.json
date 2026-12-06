@@ -1,0 +1,8 @@
+{
+  "executedAt": "2026-10-19T14:03:47.241Z",
+  "buildId": "Ps2mA_tg2gK7yb4AGarqz",
+  "linkStatus": "Diterima",
+  "urlStatus": "Diterima",
+  "displayedStatus": "",
+  "rootCause": "Uncontrolled GET select retains its previous value after client Link navigation; server filtering follows the new URL."
+}

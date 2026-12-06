@@ -1,6 +1,8 @@
 # Status pengembangan
 
-**Pembaruan terakhir: 19 Oktober 2026.** Fase 12–13 selesai. Fase 14 sebagian: 7/9 tugas selesai; limit Auth langsung provider dan kebijakan layanan/retensi final tetap terbuka. Fase 15–17 ditunda pengguna; 18–19 baru template persiapan. Laporan terbaru: phases/FASE-14.md. Bagian Target A di bawah merupakan riwayat 18 Oktober.
+**Pembaruan terakhir: 19 Oktober 2026.** Fase 12–13 dan 14A selesai pada development. Fase 14 sebagian: 7/9 tugas selesai; limit Auth langsung provider dan kebijakan layanan/retensi final tetap terbuka. Fase 15–17 ditunda pengguna; 18–19 baru template persiapan. Laporan terbaru: [Fase 14A](phases/FASE-14A.md). Bagian Target A di bawah merupakan riwayat 18 Oktober.
+
+**Hasil Fase 14A:** dashboard pribadi lebih ringkas, filter lanjutan lengkap, metadata akun petugas dibatasi di server, form drilldown mengikuti URL dan bantuan kosong diberi keterangan jujur. Migrasi 0020, 41 skenario browser, 23 unit, 14 kelompok integrasi DB dan lint/TypeScript/build lulus. Semua baris historis awal pada tujuh tabel tetap identik; enam tiket sintetis dan tiga akun QA tambahan dipertahankan. Aplikasi berjalan pada produksi lokal http://localhost:3000; [panduan pemeriksaan langsung](UJI_MANUAL_DASHBOARD_PELAPOR.md) tersedia. Ini tidak menutup gap Fase 14 atau menyatakan produksi 100 persen.
 
 Tanggal: 18 Oktober 2026 (Asia/Jakarta). Target A disetujui pengguna: Fase 00–11, data sintetis dan backend nyata. Dokumen ini merekam hasil aktual, bukan klaim kesiapan produksi.
 

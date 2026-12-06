@@ -24,16 +24,22 @@ test('lost action response and polling retry preserve one message and entered te
  await page.getByRole('button',{name:'Kirim pesan'}).click();await expect(page.getByRole('status').filter({hasText:'Pesan ditambahkan'})).toBeVisible();await expect(page.getByLabel('Pesan tambahan')).toHaveValue('');
  rows=await c.from('ticket_messages').select('id',{count:'exact'}).eq('ticket_id',t.id).eq('body',body);expect(rows.error).toBeNull();expect(rows.count).toBe(1);
 });
-test('database read failure is distinct from a real zero-result queue',async({page})=>{
+test('database read failure is distinct from genuine zero results in staff and personal queues',async({page})=>{
  test.setTimeout(120000);const db=database();let original:string|undefined,installed=false;
  const marker='QA_READ_FAILURE_'+randomUUID();expect(f.accounts.petugasA.id).toMatch(/^[a-f0-9-]{36}$/);
  try{
   await db.connect();original=(await db.query("select pg_get_functiondef('public.search_incidents(jsonb)'::regprocedure) as body")).rows[0].body;
   const anchor=' if public.current_user_role() is null then';expect(original).toContain(anchor);
-  const modified=original!.replace(anchor,` if auth.uid()='${f.accounts.petugasA.id}'::uuid and p_filter->>'search'='${marker}' then raise exception 'QA_READ_FAILURE' using errcode='XX000'; end if;\n`+anchor);
-  await db.query(modified);installed=true;
-  await login(page,'petugasA');await page.goto('/it/dashboard?search='+marker);await expect(page.getByRole('alert').filter({hasText:'Data belum dapat dimuat'})).toBeVisible();await expect(page.getByRole('heading',{name:'Daftar Tiket (0)'})).toHaveCount(0);
-  await db.query(original);installed=false;await page.getByRole('button',{name:'Coba lagi',exact:true}).click();await expect(page.getByRole('heading',{name:'Daftar Tiket (0)'})).toBeVisible();
+  expect(f.accounts.pelaporA.id).toMatch(/^[a-f0-9-]{36}$/);
+  const modified=original!.replace(anchor,` if auth.uid() in ('${f.accounts.petugasA.id}'::uuid,'${f.accounts.pelaporA.id}'::uuid) and p_filter->>'search'='${marker}' then raise exception 'QA_READ_FAILURE' using errcode='XX000'; end if;\n`+anchor);
+  for(const [name,path] of [['petugasA','/it/dashboard'],['pelaporA','/lapor/dashboard']]){
+   await db.query(modified);installed=true;
+   await login(page,name);await page.goto(path+'?search='+marker);await expect(page.getByRole('alert').filter({hasText:'Data belum dapat dimuat'})).toBeVisible();await expect(page.getByRole('heading',{name:'Daftar Tiket (0)'})).toHaveCount(0);await expect(page.getByText('Tidak ada laporan yang cocok dengan filter.',{exact:true})).toHaveCount(0);
+   await db.query(original);installed=false;await page.getByRole('button',{name:'Coba lagi',exact:true}).click();
+   if(name==='pelaporA')await expect(page.getByText('Tidak ada laporan yang cocok dengan filter.',{exact:true})).toBeVisible();
+   else await expect(page.getByRole('heading',{name:'Daftar Tiket (0)'})).toBeVisible();
+   await page.getByRole('button',{name:'Keluar',exact:true}).click();await expect(page).toHaveURL(/login$/);
+  }
  }finally{if(installed&&original)await db.query(original);await db.end();}
 });
 

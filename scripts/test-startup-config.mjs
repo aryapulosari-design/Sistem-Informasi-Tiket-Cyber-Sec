@@ -18,5 +18,5 @@ for(const [name,overrides,message] of [
  assert.notEqual(child.status,0);assert.ok((child.stdout+child.stderr).includes(message),name);
  results.push({name,exitCode:child.status,refusedStartup:true});
 }
-const phase=process.env.EVIDENCE_PHASE||'14';assert.match(phase,/^\d{2}$/);const dir='docs/evidence/fase-'+phase;mkdirSync(dir,{recursive:true});
+const phase=process.env.EVIDENCE_PHASE||'14';assert.match(phase,/^\d{2}[a-z]?$/);const dir='docs/evidence/fase-'+phase;mkdirSync(dir,{recursive:true});
 writeFileSync(dir+'/startup.json',JSON.stringify({executedAt:new Date().toISOString(),results},null,2));console.log(JSON.stringify({ok:true,results}));

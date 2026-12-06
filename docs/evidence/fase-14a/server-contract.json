@@ -1,0 +1,11 @@
+{
+  "executedAt": "2026-10-19T13:48:04.606Z",
+  "ok": true,
+  "migration": "0020_reporter_queue_privacy.sql",
+  "checks": [
+    "pelaporA: direct RPC/session role, personal and operational parameters",
+    "pelaporB: direct RPC/session role, personal and operational parameters",
+    "petugasA: direct RPC/session role, personal and operational parameters",
+    "admin: direct RPC/session role, personal and operational parameters"
+  ]
+}

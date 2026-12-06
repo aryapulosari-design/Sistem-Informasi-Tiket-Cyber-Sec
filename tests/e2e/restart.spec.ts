@@ -8,6 +8,6 @@ for(const [name,home,scope]of [['pelaporA','lapor','lapor'],['petugasA','it','it
   await page.goto('/'+scope+'/tiket/'+t.id);await expect(page.getByTestId('ticket-number')).toHaveText(t.number);await expect(page.getByText('Verifikasi lanjutan selesai; hasil pengamanan akun uji tetap valid.',{exact:true})).toBeVisible();expect((await page.request.get('/api/evidence/'+t.attachmentId)).status()).toBe(200);
   if(name==='pelaporA')expect(await page.content()).not.toContain('CATATAN_INTERNAL_QA_');
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.name));await page.reload();await expect(page.getByTestId('ticket-number')).toHaveText(t.number);expect(errors).toHaveLength(0);
-  const phase=process.env.EVIDENCE_PHASE||'10';if(!/^\d{2}$/.test(phase))throw new Error('Invalid evidence phase');const dir='docs/evidence/fase-'+phase;mkdirSync(dir,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:dir+'/restart-'+name+'.png',fullPage:true});
+  const phase=process.env.EVIDENCE_PHASE||'10';if(!/^\d{2}[a-z]?$/.test(phase))throw new Error('Invalid evidence phase');const dir='docs/evidence/fase-'+phase;mkdirSync(dir,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:dir+'/restart-'+name+'.png',fullPage:true});
  });
 }

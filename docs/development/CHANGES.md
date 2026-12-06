@@ -113,3 +113,17 @@
 - Guard admin terisolasi dan integrasi/23 unit/30browser/startup negatif lulus; bukti serta retest di fase14.
 - Recharts tak digunakan dihapus; review tooling 9 temuan tetap terbuka. Provider Auth langsung belum memenuhi target, kebijakan final/kontak/jam belum ditetapkan; data dipertahankan sesuai arahan pengguna.
 - Persiapan pilot/serah-terima adalah template; Fase 15–17 ditunda,18–19 belum dilaksanakan.
+
+## 19 Oktober 2026 — Rencana Fase 14A
+
+- Menambahkan [fase perbaikan dashboard pelapor](phases/FASE-14A.md) dalam enam tahap berurutan, dengan batas informasi per role, kriteria selesai dan matriks regresi.
+- Filter FR06, metrik FR13, hak akses dan seluruh data historis wajib dipertahankan; grafik pribadi serta istilah operasional menjadi sasaran penyederhanaan.
+- Saat penyusunan rencana, perubahan hanya dokumentasi dan implementasi belum dimulai (0/6). Hasil pelaksanaan dicatat pada entri berikut; gap Fase 14 dan penundaan Fase 15–17 tetap berlaku.
+
+## 19 Oktober 2026 — Pelaksanaan Fase 14A
+
+- Dashboard pribadi menampilkan kartu ringkas, pencarian/status dan daftar lebih awal. Filter P0 tersedia melalui panel lanjutan; grafik serta rincian operasional TI/admin dipertahankan.
+- Migrasi 0020 membatasi metadata petugas dan filter operasional berdasarkan sesi pelapor, termasuk saat `own=false`. Bantuan yang belum dikonfigurasi disebut belum ditetapkan.
+- Regresi menemukan select GET tertinggal setelah klik kartu. Form bersama diselaraskan dengan filter URL; retest mencakup kembali/maju. Test screenshot menunggu halaman siap; bukti gagal awal dipertahankan.
+- Build final `2G2u5Yrq259wevbCFSicj`: 36 regresi + 5 tata letak browser, 23 unit, 14 kelompok integrasi DB dan lint/TypeScript/build lulus; scan secret tanpa temuan. Seluruh baris awal pada tujuh tabel identik; enam tiket sintetis dan tiga akun QA baru dipertahankan.
+- Setup/runner/evidence mendukung Fase 14A dan [panduan cek langsung](UJI_MANUAL_DASHBOARD_PELAPOR.md) tersedia. Tidak ada dependensi baru, deployment, penghapusan riwayat atau klaim kelulusan produksi.

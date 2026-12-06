@@ -1,0 +1,4 @@
+developer_instructions = "Untuk setiap tugas yang mengubah kode proyek, ikuti bagian Pemakaian skill otomatis di AGENTS.md sebelum perubahan pertama. Pilih dan baca skill yang relevan tanpa menunggu pengguna menyebutkan namanya."
+
+[skills]
+include_instructions = true
