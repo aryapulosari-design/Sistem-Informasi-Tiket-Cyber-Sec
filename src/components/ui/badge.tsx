@@ -28,9 +28,8 @@ export function Badge({ children, variant = 'status', value }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold',
-        colors.pulse ? 'animate-pulse' : '',
-        `bg-[${colors.bg}] text-[${colors.text}] border-[${colors.border}]`
+        'inline-flex min-h-6 items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-tight',
+        colors.pulse && "gap-1.5 before:size-1.5 before:shrink-0 before:rounded-full before:bg-current before:content-['']"
       )}
       style={{
         backgroundColor: colors.bg,

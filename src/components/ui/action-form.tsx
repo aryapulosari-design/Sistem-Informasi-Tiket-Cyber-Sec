@@ -8,7 +8,7 @@ const serverReady=()=>false;
 const FieldErrors=createContext<Record<string,string>>({});
 export function FieldError({name}:{name:string}) {
   const message=useContext(FieldErrors)[name];
-  return <p id={`${name}-error`} hidden={!message} className="text-sm text-red-800">{message}</p>;
+  return <p id={`${name}-error`} hidden={!message} className="text-sm font-medium leading-snug text-red-800">{message}</p>;
 }
 
 export function ActionForm({ action, children, submitLabel, className = '', confirmMessage,resetAfterSuccess=false }: {
@@ -43,11 +43,11 @@ export function ActionForm({ action, children, submitLabel, className = '', conf
     finally {if(!navigating)setPending(false);}
   }
   return <form method="post" onSubmit={submit} className={`space-y-4 ${className}`} aria-busy={pending}>
-    {result && <div role={result.ok?'status':'alert'} className={`rounded-lg p-3 text-sm ${result.ok?'bg-emerald-50 text-emerald-900':'bg-red-50 text-red-900'}`}>
+    {result && <div role={result.ok?'status':'alert'} className={`rounded-xl border px-4 py-3 text-sm leading-relaxed ${result.ok?'border-emerald-200 bg-emerald-50 text-emerald-900':'border-red-200 bg-red-50 text-red-900'}`}>
       {result.message}
       {result.fields && <ul>{Object.entries(result.fields).map(([field,text])=><li key={field}><a href={`#${field}`} className="underline">{text}</a></li>)}</ul>}
     </div>}
-    <FieldErrors.Provider value={result?.fields||{}}><fieldset disabled={pending} className="space-y-4 min-w-0">{children}</fieldset></FieldErrors.Provider>
-    <button type="submit" disabled={pending||!hydrated} className="min-h-11 max-w-full rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50">{pending?'Memproses…':submitLabel}</button>
+    <FieldErrors.Provider value={result?.fields||{}}><fieldset disabled={pending} className="action-fields min-w-0">{children}</fieldset></FieldErrors.Provider>
+    <button type="submit" disabled={pending||!hydrated} className="primary-link">{pending?'Memproses…':submitLabel}</button>
   </form>;
 }

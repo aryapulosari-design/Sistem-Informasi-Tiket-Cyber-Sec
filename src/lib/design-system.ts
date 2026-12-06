@@ -29,10 +29,10 @@ export const COLORS: {
   statusDiterima: { bg: '#EFF6FF', text: '#1D4ED8', border: '#BFDBFE' },
   statusDiproses: { bg: '#FFFBEB', text: '#B45309', border: '#FDE68A' },
   statusSelesai: { bg: '#ECFDF5', text: '#047857', border: '#A7F3D0' },
-  urgencyBelumDitentukan: { bg: '#F1F5F9', text: '#64748B', border: '#EDEDF0' },
-  urgencyRendah: { bg: '#ECFDF5', text: '#059669', border: '#A7F3D0' },
-  urgencySedang: { bg: '#FEF3C7', text: '#D97706', border: '#FDE68A' },
-  urgencyTinggi: { bg: '#FEE2E2', text: '#DC2626', border: '#FECACA' },
+  urgencyBelumDitentukan: { bg: '#F1F5F9', text: '#475569', border: '#EDEDF0' },
+  urgencyRendah: { bg: '#ECFDF5', text: '#047857', border: '#A7F3D0' },
+  urgencySedang: { bg: '#FEF3C7', text: '#92400E', border: '#FDE68A' },
+  urgencyTinggi: { bg: '#FEE2E2', text: '#991B1B', border: '#FECACA' },
   urgencyKritis: { bg: '#FEF2F2', text: '#B91C1C', border: '#FECACA', pulse: true },
 };
 

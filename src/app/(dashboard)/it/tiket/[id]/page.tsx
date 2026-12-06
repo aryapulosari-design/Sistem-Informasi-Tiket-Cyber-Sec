@@ -16,7 +16,7 @@ export default async function StaffTicket({params}:{params:Promise<{id:string}>}
  const campus=await campusSettings();
  return <div className="mx-auto max-w-4xl space-y-5"><Link className="underline" href={actor.role==='admin'?'/admin/dashboard':'/it/dashboard'}>Kembali ke antrean</Link>
  <p className="font-mono" data-testid="ticket-number">{ticket.ticket_number}</p><h1 className="text-2xl font-bold break-words">{ticket.title}</h1><div><Badge value={ticket.status}>{ticket.status}</Badge> <Badge variant="urgency" value={ticket.urgency}>{ticket.urgency}</Badge></div>
- <section className="rounded-3xl border border-transparent bg-muted p-5"><h2 className="font-semibold">Laporan</h2><p>{ticket.category}</p><p>{formatDate(ticket.incident_time,campus.timezone)} ({campus.timezone})</p><p className="whitespace-pre-wrap break-words">{ticket.description}</p></section>
+ <section className="surface"><h2 className="font-semibold">Laporan</h2><p>{ticket.category}</p><p>{formatDate(ticket.incident_time,campus.timezone)} ({campus.timezone})</p><p className="whitespace-pre-wrap break-words">{ticket.description}</p></section>
  <TicketOperations ticket={ticket} actor={actor} staff={staff}/>
  <Handling ticket={ticket} actor={actor} staff={staff}/>
  <Resolution ticket={ticket}/>

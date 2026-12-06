@@ -24,66 +24,68 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   };
 
   return (
-    <div className="flex min-h-screen w-full">
-      <section className="relative m-5 hidden w-[46%] flex-col overflow-hidden rounded-[32px] bg-[#edecfe] p-10 text-foreground lg:flex xl:p-14">
-        <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/70"><ShieldCheck size={26} strokeWidth={1.5}/></span><span className="text-sm font-semibold">{campus.app_name}</span></div>
-        <div className="my-auto py-12"><p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-[#656078]">Bersama menjaga ruang digital</p><h1 className="max-w-xl text-4xl font-semibold leading-tight tracking-tight xl:text-5xl">Portal Pelaporan & Respons Insiden Keamanan Siber Kampus</h1><p className="mt-6 max-w-md text-sm leading-relaxed text-[#656078]">{campus.app_name} untuk sivitas akademika {campus.campus_name}</p>
-        <div className="mt-10 rounded-3xl bg-white/70 p-6"><div className="flex items-center justify-between"><span className="text-sm font-semibold">Satu portal, penanganan terarah.</span><ArrowUpRight size={18}/></div><ul className="mt-6 space-y-4 text-sm text-[#535063]">{['Laporan insiden siber secara mudah','Pantau status dan riwayat tiket','Dashboard untuk Tim IT dan Admin'].map(text=><li key={text} className="flex items-center gap-3"><CheckCheck size={17} className="shrink-0"/>{text}</li>)}</ul></div></div>
-        <p className="text-xs text-[#656078]">{campus.campus_name}</p>
+    <div className="flex min-h-screen min-h-svh w-full bg-[#f8f8fb]">
+      <section className="auth-hero relative m-4 hidden w-[46%] shrink-0 flex-col overflow-hidden rounded-[28px] border border-[#ded8f5] p-9 text-foreground lg:flex xl:p-12">
+        <div className="flex items-center gap-3"><span className="auth-mark size-11 bg-white/80"><ShieldCheck aria-hidden size={24} strokeWidth={1.75}/></span><span className="text-sm font-bold">{campus.app_name}</span></div>
+        <div className="my-auto py-12"><p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#50437b]">Bersama menjaga ruang digital</p><h1 className="max-w-xl text-pretty text-4xl font-bold leading-[1.13] tracking-tight xl:text-5xl">Portal Pelaporan & Respons Insiden Keamanan Siber Kampus</h1><p className="mt-5 max-w-md text-base leading-relaxed text-[#565068]">{campus.app_name} untuk sivitas akademika {campus.campus_name}</p>
+        <div className="mt-9 max-w-md rounded-2xl border border-white/80 bg-white/75 p-5 shadow-sm xl:p-6"><div className="flex items-center justify-between gap-3"><span className="text-sm font-bold">Satu portal, penanganan terarah.</span><ArrowUpRight aria-hidden size={18} className="shrink-0 text-[#50437b]"/></div><ul className="mt-5 space-y-3.5 text-sm text-[#535063]">{['Laporan insiden siber secara mudah','Pantau status dan riwayat tiket','Dashboard untuk Tim IT dan Admin'].map(text=><li key={text} className="flex items-center gap-3"><CheckCheck aria-hidden size={17} className="shrink-0 text-[#50437b]"/>{text}</li>)}</ul></div></div>
+        <p className="border-t border-[#d8d1ef] pt-4 text-xs font-medium text-[#565068]">{campus.campus_name}</p>
       </section>
 
-      <main tabIndex={-1} id="main" className="flex min-w-0 flex-1 items-center justify-center bg-white p-5 sm:p-8">
-        <div className="w-full max-w-md">
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#edecfe] text-foreground">
-              <span className="font-bold">{campusMark(campus.campus_name)}</span>
+      <main tabIndex={-1} id="main" className="flex min-w-0 flex-1 items-center justify-center p-4 sm:p-8">
+        <div className="surface w-full max-w-[29rem] px-5 py-7 sm:p-9">
+          <div className="mb-7 flex items-center gap-3 lg:hidden">
+            <div className="auth-mark size-10">
+              <span className="text-xs font-bold">{campusMark(campus.campus_name)}</span>
             </div>
-            <span className="text-lg font-semibold text-foreground">{campus.app_name}</span>
+            <span className="break-words text-sm font-bold text-foreground">{campus.app_name}</span>
           </div>
           
-          <div className="mb-8 text-center lg:text-left">
-            <h2 className="text-3xl font-semibold tracking-tight text-foreground">Masuk ke Akun Anda</h2>
-            <p className="mt-2 text-muted-foreground">Masuk menggunakan email akun yang diundang administrator</p>
+          <div className="mb-6">
+            <h2 className="text-pretty text-[1.75rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">Masuk ke Akun Anda</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Masuk menggunakan email akun yang diundang administrator</p>
           </div>
           
-          {query.reason === 'invalid-link' && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-900">Tautan tidak valid, kedaluwarsa, atau sudah dipakai. Minta tautan baru melalui pemulihan sandi atau administrator.</p>}
-          {!isDemoMode && <ActionForm action={loginAction} submitLabel="Masuk" className="mb-6">
-            <label htmlFor="email" className="block text-sm font-medium text-[#474750]">Email</label>
-            <input id="email" name="email" type="email" required autoComplete="username" className="w-full rounded-lg border p-3"/>
-            <label htmlFor="password" className="block text-sm font-medium text-[#474750]">Sandi</label>
-            <input id="password" name="password" type="password" required autoComplete="current-password" className="w-full rounded-lg border p-3"/>
-            <Link href="/lupa-sandi" className="block text-sm text-foreground underline">Lupa sandi?</Link>
+          {query.reason === 'invalid-link' && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-relaxed text-red-900">Tautan tidak valid, kedaluwarsa, atau sudah dipakai. Minta tautan baru melalui pemulihan sandi atau administrator.</p>}
+          {!isDemoMode && <ActionForm action={loginAction} submitLabel="Masuk" className="auth-form">
+            <label htmlFor="email" className="block">Email</label>
+            <input id="email" name="email" type="email" required autoComplete="username" className="block w-full"/>
+            <label htmlFor="password" className="block">Sandi</label>
+            <input id="password" name="password" type="password" required autoComplete="current-password" className="block w-full"/>
+            <Link href="/lupa-sandi" className="text-link ml-auto flex min-h-8 w-fit items-center text-sm">Lupa sandi?</Link>
           </ActionForm>}
           {isDemoMode && <div className="mb-6 grid gap-3">
             <p className="text-xs font-medium text-muted-foreground">Demo Login (Untuk Presentasi)</p>
             <form action={handleDemoLogin}>
               <input type="hidden" name="role" value="pelapor" />
-              <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-[#474750] hover:bg-slate-50">
+              <button type="submit" className="secondary-link w-full">
                 <div className="h-2 w-2 rounded-full bg-green-500" />
                 Masuk sebagai Pelapor
               </button>
             </form>
             <form action={handleDemoLogin}>
               <input type="hidden" name="role" value="tim_it" />
-              <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-[#474750] hover:bg-slate-50">
+              <button type="submit" className="secondary-link w-full">
                 <div className="h-2 w-2 rounded-full bg-blue-500" />
                 Masuk sebagai Tim IT
               </button>
             </form>
             <form action={handleDemoLogin}>
               <input type="hidden" name="role" value="admin" />
-              <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-[#474750] hover:bg-slate-50">
+              <button type="submit" className="secondary-link w-full">
                 <div className="h-2 w-2 rounded-full bg-red-500" />
                 Masuk sebagai Admin
               </button>
             </form>
           </div>}
           
-          <p className="text-center text-sm text-muted-foreground">
-            Belum punya akun? <span className="font-medium text-foreground">Hubungi administrator kampus</span>
-          </p>
-          <p className="mt-4 text-center text-sm text-muted-foreground">{campus.campus_name}</p>
-          {campus.support_contact&&<p className="mt-2 text-center text-sm">Bantuan: {campus.support_contact}</p>}
+          <div className="mt-6 border-t pt-5 text-center">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Belum punya akun? <span className="font-semibold text-foreground">Hubungi administrator kampus</span>
+            </p>
+            <p className="mt-3 text-xs text-muted-foreground">{campus.campus_name}</p>
+            {campus.support_contact&&<p className="mt-2 break-words text-sm">Bantuan: {campus.support_contact}</p>}
+          </div>
         </div>
       </main>
     </div>
